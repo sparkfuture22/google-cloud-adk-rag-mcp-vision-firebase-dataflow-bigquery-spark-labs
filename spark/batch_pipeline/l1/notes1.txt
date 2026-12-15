@@ -1,0 +1,150 @@
+Validate Data Quality for a Batch Data Pipeline Using Managed Spark
+https://www.skills.google/course_templates/53/labs/592810
+
+student-01-38cc222720bc@qwiklabs.net
+YzmN9Ze5g47r
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+
+export PROJECT_ID="qwiklabs-gcp-01-7e6c436191ef"
+echo $PROJECT_ID
+export REGION=us-east1
+echo $REGION
+
+gcloud auth application-default set-quota-project $PROJECT_ID
+gcloud config set project $PROJECT_ID
+
+gcloud config get-value project
+
+gcloud storage ls gs://$PROJECT_ID*
+
+## Download source data and preview the header and first 10 records
+gcloud storage cp customer_contacts_1000.csv gs://$PROJECT_ID-main-bucket/source/customer_contacts_1000.csv
+
+gcloud services enable dataproc.googleapis.com
+
+## Create the destination BigQuery dataset for validated customer records
+bq mk customer_data_clean
+
+## Upload the PySpark data quality script to the main Cloud Storage bucket
+gcloud storage cp customer_dq.py gs://$PROJECT_ID-main-bucket/scripts/
+
+
+## Define environment variables for the BigQuery target table, script URI, and VPC subnet
+export BQ_TABLE="valid_customers"  # Destination BigQuery table name
+export BQ_DATASET_TABLE="customer_data_clean.${BQ_TABLE}"  # Full dataset.table identifier
+export PYSPARK_SCRIPT_PATH="gs://$PROJECT_ID-main-bucket/scripts/customer_dq.py"  # Staged PySpark script URI
+export SUBNET_URI="projects/$PROJECT_ID/regions/$REGION/subnetworks/spark-subnet"  # Custom subnet with Private Google Access
+## Submit the PySpark batch job on Managed Spark runtime 2.3 and pass the target BigQuery table
+#Dataproc Serverless for Spark You do not create or manage a cluster.
+gcloud dataproc batches submit pyspark $PYSPARK_SCRIPT_PATH \
+    --version=2.3 \
+    --batch="customer-dq-job-$(date +%s)" \
+    --region=$REGION \
+    --subnet=$SUBNET_URI \
+    --deps-bucket=gs://$PROJECT_ID-main-bucket \
+    -- \
+    $BQ_DATASET_TABLE
+
+============================================================
+#Dataproc Cluster-based execution
+#You must have an existing Dataproc cluster.
+#The job is submitted to that cluster.
+PROJECT_ID=$(gcloud config get-value project) && \
+gcloud config set project $PROJECT_ID
+PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)')
+REGION=us-central1
+gcloud services enable dataproc.googleapis.com compute.googleapis.com bigquery.googleapis.com storage.googleapis.com
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member=serviceAccount:$PROJECT_NUMBER-compute@developer.gserviceaccount.com \
+  --role=roles/storage.admin \
+  --condition=None
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member=serviceAccount:$PROJECT_NUMBER-compute@developer.gserviceaccount.com \
+  --role=roles/dataproc.worker \
+  --condition=None
+
+gcloud compute networks subnets update default --region=$REGION  --enable-private-ip-google-access
+
+gcloud dataproc clusters create example-cluster --worker-boot-disk-size 500 --worker-machine-type=e2-standard-4 --master-machine-type=e2-standard-4 --region=$REGION
+
+gcloud dataproc jobs submit pyspark \
+    gs://bucket/job.py \
+    --cluster=example-cluster \
+    --region=$REGION
+
+gcloud dataproc jobs submit spark --cluster example-cluster \
+  --class org.apache.spark.examples.SparkPi \
+  --jars file:///usr/lib/spark/examples/jars/spark-examples.jar -- 1000
+
+============================================================
+
+## Count the validated customer records loaded into BigQuery
+bq query \
+  --use_legacy_sql=false \
+  'SELECT count(*) as total_clean_records FROM `customer_data_clean.valid_customers`;'
+816
+
+## Inspect 10 sample rows of validated customer data in BigQuery
+bq query \
+  --use_legacy_sql=false \
+  'SELECT * FROM `customer_data_clean.valid_customers` LIMIT 10;'
+
+## Download quarantined records from DLQ and preview header and first 10 rows
+gcloud storage cp gs://$PROJECT_ID-dlq-bucket/errors/*.csv ./errors.csv
+head -n 11 ./errors.csv
+cat errors.csv | wc -l
+185
+
+## Count the total lines (1 header row plus rejected records) in the DLQ CSV file
+gcloud storage cat gs://$PROJECT_ID-dlq-bucket/errors/*.csv | wc -l
+
+## Create the BigQuery dataset for quarantined records
+bq mk customer_data_quarantine
+
+## Load the quarantined CSV records from the DLQ bucket into BigQuery
+bq load --source_format=CSV --skip_leading_rows=1 --autodetect customer_data_quarantine.rejected_customers "gs://$PROJECT_ID-dlq-bucket/errors/*.csv"
+
+## Query and summarize the rejection reasons in the quarantine table
+bq query --use_legacy_sql=false \
+  'SELECT CASE WHEN id IS NULL THEN "missing_id" ELSE "invalid_email" END AS rejection_reason, COUNT(*) AS rejected_rows FROM `customer_data_quarantine.rejected_customers` GROUP BY rejection_reason ORDER BY rejected_rows DESC;'
+  | rejection_reason | rejected_rows |
++------------------+---------------+
+| invalid_email    |           113 |
+| missing_id       |            71 |
++------------------+---------------+
+
+####### Build Batch Pipelines in Cloud Data Fusion lab https://www.skills.google/course_templates/53/labs/592818
+gcloud config set project qwiklabs-gcp-04-de04e4928dc1
+bq query \
+  --use_legacy_sql=false \
+  'SELECT count(*) FROM `qwiklabs-gcp-04-de04e4928dc1.cymbal_finance.card_transactions`;'
+
+-- Summarize transaction count and total dollar volume by channel and status
+SELECT
+  channel,
+  status,
+  COUNT(*) AS transaction_count,
+  ROUND(SUM(amount), 2) AS total_amount
+FROM `cymbal_finance.card_transactions`
+GROUP BY channel, status
+ORDER BY channel, status;
+
+SELECT
+  channel,
+  COUNT(*) AS transaction_count,
+  ROUND(SUM(amount), 2) AS total_amount
+FROM `cymbal_finance.card_transactions`
+GROUP BY channel
+ORDER BY channel;
+
+SELECT
+  status,
+  COUNT(*) AS transaction_count,
+  ROUND(SUM(amount), 2) AS total_amount
+FROM `cymbal_finance.card_transactions`
+GROUP BY status
+ORDER BY status;
+

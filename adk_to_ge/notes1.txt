@@ -1,0 +1,38 @@
+
+gcloud storage cp -r gs://qwiklabs-gcp-00-cfd752beeeda-bucket/adk_to_ge .
+
+export PATH=$PATH:"/home/${USER}/.local/bin"
+python3 -m pip install -r adk_to_ge/requirements.txt
+gcloud config set project qwiklabs-gcp-00-cfd752beeeda
+
+cd ~/adk_to_ge
+cat << EOF > bigquery_agent/.env
+GOOGLE_GENAI_USE_VERTEXAI=TRUE
+GOOGLE_CLOUD_PROJECT=qwiklabs-gcp-00-cfd752beeeda
+GOOGLE_CLOUD_LOCATION=global
+MODEL=gemini-3.5-flash
+EOF
+
+adk deploy agent_engine \
+--display_name "BigQuery Pool Data Agent" \
+--project qwiklabs-gcp-00-cfd752beeeda \
+--region us-central1 \
+--staging_bucket gs://qwiklabs-gcp-00-cfd752beeeda-bucket \
+bigquery_agent
+
+Users will be redirected to this path after they have authenticated with Google. The path will be appended with the authorization code for access, and must have a protocol. It can’t contain URL fragments, relative paths, or wildcards, and can’t be a public IP address.
+
+Client ID
+450304664099-fks8fmdll66l5629ble07kn85vvrl5nu.apps.googleusercontent.com
+
+Cliwent secret
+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
+
+auth uri:
+https://accounts.google.com/o/oauth2/v2/auth?client_id=450304664099-fks8fmdll66l5629ble07kn85vvrl5nu.apps.googleusercontent.com&redirect_uri=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fstatic%2Foauth%2Foauth.html&include_granted_scopes=true&response_type=code&access_type=offline&prompt=consent&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fbigquery
+
+agent endpoint
+projects/450304664099/locations/us-central1/reasoningEngines/3359619626198630400
+
+zip -r adk_to_ge.zip ~/adk_to_ge
+

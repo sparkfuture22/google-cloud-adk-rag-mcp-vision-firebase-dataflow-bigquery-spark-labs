@@ -1,0 +1,70 @@
+student-04-3a499c2edfa1@qwiklabs.net
+Qy5ypd8FEFKS
+
+export PROJECT_ID="qwiklabs-gcp-01-c2177b7a8cb8"
+export PROJECT_ID=$(gcloud config get-value project)
+echo $PROJECT_ID
+export REGION=us-east4
+echo $REGION
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+
+gcloud auth application-default set-quota-project $PROJECT_ID
+gcloud config set project $PROJECT_ID
+
+gcloud services enable sqladmin.googleapis.com
+
+POSTGRES_INSTANCE=postgres-db
+DATASTREAM_IPS=35.245.110.238,34.85.182.28,34.150.213.121,34.150.171.115,34.145.160.237
+#default postgres sql database name is postgres
+gcloud sql instances create ${POSTGRES_INSTANCE} \
+    --database-version=POSTGRES_14 \
+    --cpu=2 --memory=10GB \
+    --authorized-networks=${DATASTREAM_IPS} \
+    --region=us-east4 \
+    --root-password pwd \
+    --database-flags="cloudsql.logical_decoding=on"
+
+
+
+
+Created [https://sqladmin.googleapis.com/sql/v1beta4/projects/qwiklabs-gcp-01-c2177b7a8cb8/instances/postgres-db].
+NAME: postgres-db
+DATABASE_VERSION: POSTGRES_14
+LOCATION: us-east4-b
+TIER: db-custom-2-10240
+PRIMARY_ADDRESS: 34.181.200.22
+PRIVATE_ADDRESS: -
+STATUS: RUNNABLE
+
+gcloud components install cloud-sql-proxy
+sudo apt update
+sudo apt install postgresql-client
+
+gcloud sql connect postgres-db --user=postgres 
+
+CREATE SCHEMA IF NOT EXISTS test;
+
+CREATE TABLE IF NOT EXISTS test.example_table (
+id  SERIAL PRIMARY KEY,
+text_col VARCHAR(50),
+int_col INT,
+date_col TIMESTAMP
+);
+
+ALTER TABLE test.example_table REPLICA IDENTITY DEFAULT;
+
+INSERT INTO test.example_table (text_col, int_col, date_col) VALUES
+('hello', 0, '2020-01-01 00:00:00'),
+('goodbye', 1, NULL),
+('name', -987, NOW()),
+('other', 2786, '2021-01-01 00:00:00');
+
+select * from test.example_table;
+
+#Configure the database for replication
+CREATE PUBLICATION test_publication FOR ALL TABLES;
+ALTER USER POSTGRES WITH REPLICATION;
+SELECT PG_CREATE_LOGICAL_REPLICATION_SLOT('test_replication', 'pgoutput');

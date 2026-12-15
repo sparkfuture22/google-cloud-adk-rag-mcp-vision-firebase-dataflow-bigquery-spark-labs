@@ -1,0 +1,213 @@
+Build an Agentic Pitch generator
+https://explore.qwiklabs.com/classrooms/21395/labs/115473
+
+deactivate
+echo $VIRTUAL_ENV
+which python
+
+git clone --filter=blob:none --no-checkout https://github.com/GoogleCloudPlatform/devrel-demos.git
+cd devrel-demos
+git sparse-checkout init --cone
+git sparse-checkout set codelabs/bwg-multi-agent-pitch-generator
+git checkout main
+cd codelabs/bwg-multi-agent-pitch-generator/
+
+cd /home/user1/projects/cline1/google-cloud-ai-labs/agentic_pitch_generator/devrel-demos/codelabs/bwg-multi-agent-pitch-generator
+export USER_EMAIL=student-03-3a46268b8d3b@qwiklabs.net
+export PROJECT_ID="qwiklabs-gcp-00-b7b24aed0916"
+echo $PROJECT_ID
+export REGION=us-east4
+echo $REGION
+
+password: p9l9LkdrE9TC
+
+#python -m venv pitch_venv
+#source pitch_venv/bin/activate
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project $PROJECT_ID
+gcloud config set project $PROJECT_ID
+
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'dataproc|bigquery|compute|storage|composer'
+
+chmod +x lab-setup.sh setenv.sh
+./lab-setup.sh
+
+source ./setenv.sh
+
+cd codelabs/bwg-multi-agent-pitch-generator/
+# this creates pyproject.toml
+agents-cli create pitch-generator \
+  --agent adk \
+  --agent-directory pitch_generator \
+  --deployment-target cloud_run \
+  --session-type in_memory \
+  --cicd-runner skip \
+  --region $REGION \
+  --auto-approve
+
+cd pitch-generator
+agents-cli update -y && agents-cli install && uv sync --upgrade-package google-adk
+
+agents-cli playground --port 8080
+Flying skateboards for cats
+===========creative director
+
+Concept Line:
+"Gravity was beneath them anyway."
+
+The Rationale:
+Cats already navigate the world with a combination of effortless physics-defiance and total contempt for everything on the ground—including us. By fusing futuristic skate culture with feline aloofness, the campaign treats the product not as a quirky toy, but as the inevitable evolution of an apex species. It leans into their natural god-complex: we didn't give them wings; we just removed the indignity of having to touch the floor.
+============
+
+
+===========copywriter
+Zero wheels. Zero friction. Because touching the floor was always beneath them.
+============
+
+===========assemble
+copywriter
+:
+"Zero wheels. Zero friction. Because touching the floor was always beneath them."
+creative_director
+:
+"**Concept Line:**  
+**"Gravity was beneath them anyway."**
+
+**The Rationale:**  
+Cats already navigate the world with a combination of effortless physics-defiance and total contempt for everything on the ground—including us. By fusing futuristic skate culture with feline aloofness, the campaign treats the product not as a quirky toy, but as the inevitable evolution of an apex species. It leans into their natural god-complex: we didn't give them wings; we just removed the indignity of having to touch the floor."
+============
+
+===========package
+"CONCEPT
+**Concept Line:**  
+**"Gravity was beneath them anyway."**
+
+**The Rationale:**  
+Cats already navigate the world with a combination of effortless physics-defiance and total contempt for everything on the ground—including us. By fusing futuristic skate culture with feline aloofness, the campaign treats the product not as a quirky toy, but as the inevitable evolution of an apex species. It leans into their natural god-complex: we didn't give them wings; we just removed the indignity of having to touch the floor.
+
+COPY
+Zero wheels. Zero friction. Because touching the floor was always beneath them."
+============
+
+cd ..
+agents-cli create visual-director \
+  --agent adk \
+  --agent-directory visual_director \
+  --deployment-target cloud_run \
+  --session-type in_memory \
+  --cicd-runner skip \
+  --region $REGION \
+  --auto-approve
+cd visual-director
+agents-cli update -y && agents-cli install && uv sync --upgrade-package google-adk
+
+mkdir -p visual_director/skills/brand-guidelines
+cp ~/devrel-demos/codelabs/bwg-multi-agent-pitch-generator/steps/step-3-visual_director-agent.py \
+~/devrel-demos/codelabs/bwg-multi-agent-pitch-generator/visual-director/visual_director/agent.py
+agents-cli playground --port 8080
+Nine lives. Zero gravity.
+
+APP_URL=http://localhost:8801 nohup uv run uvicorn visual_director.fast_api_app:app --port 8801 > /tmp/visual-director.log 2>&1 &
+
+sleep 10
+tail -2 /tmp/visual-director.log
+
+curl -s http://localhost:8801/a2a/visual_director/.well-known/agent-card.json | python3 -m json.tool
+
+curl -s -o /dev/null -w "visual director: %{http_code}\n" http://localhost:8801/a2a/visual_director/.well-known/agent-card.json
+
+cd ../pitch-generator
+
+bq mk --dataset --location=us-east4 --project_id=qwiklabs-gcp-00-b7b24aed0916 bwg
+export LOGS_BUCKET_NAME="qwiklabs-gcp-00-b7b24aed0916-bwg"
+
+fuser -k 8801/tcp 2>/dev/null || true
+fuser -k 8000/tcp 2>/dev/null || true
+
+ cd ../visual-director
+ agents-cli deploy \
+  --service-name visual-director \
+  --project qwiklabs-gcp-00-b7b24aed0916 \
+  --region us-east4 \
+  --no-confirm-project \
+  --max-instances 5 \
+  --update-env-vars "LOGS_BUCKET_NAME=$LOGS_BUCKET_NAME,GOOGLE_GENAI_USE_VERTEXAI=true,GOOGLE_CLOUD_PROJECT=$GOOGLE_CLOUD_PROJECT,GOOGLE_CLOUD_LOCATION=$GOOGLE_CLOUD_LOCATION,GOOGLE_CLOUD_REGION=$GOOGLE_CLOUD_REGION"
+
+cd ../pitch-generator
+source .env
+export VISUAL_DIRECTOR_URL=$(gcloud run services list \
+  --project qwiklabs-gcp-00-b7b24aed0916 \
+  --region us-east4 \
+  --flatten='spec.template.spec.containers[0].env' \
+  --filter='metadata.name=visual-director AND spec.template.spec.containers[0].env.name=APP_URL' \
+  --format='value(spec.template.spec.containers[0].env.value)')
+echo "Visual Director is at $VISUAL_DIRECTOR_URL"
+APP_URL=http://localhost:8000 nohup uv run uvicorn pitch_generator.fast_api_app:app --port 8000 > /tmp/visual-pitch_generator.log 2>&1 &
+
+cp ../solution/pitch-generator/call_agent.py .
+
+PITCH_GENERATOR_URL=http://localhost:8000 uv run python call_agent.py "Flying skateboards for cats" --save-image ./key_visual.png
+
+gcloud storage cp ./key_visual.png gs://qwiklabs-gcp-00-b7b24aed0916-bwg/key-visuals/cats.png
+
+PITCH_GENERATOR_URL=http://localhost:8000 uv run python call_agent.py "A commuter bike built for rainy cities" --save-image ./bike.png
+gcloud storage cp ./bike.png gs://qwiklabs-gcp-00-b7b24aed0916-bwg/key-visuals/bike.png
+
+
+SET @@location = 'us-east4';
+
+CREATE OR REPLACE TABLE bwg.key_visuals AS
+SELECT
+  campaign,
+  concept,
+  OBJ.FETCH_METADATA(
+    OBJ.MAKE_REF(uri, 'us-east4.pitch-connection')
+  ) AS key_visual
+FROM UNNEST([
+  STRUCT(
+    'cats' AS campaign,
+    'Flying skateboards for cats' AS concept,
+    'gs://qwiklabs-gcp-00-b7b24aed0916-bwg/key-visuals/cats.png' AS uri
+  ),
+  STRUCT(
+    'bike',
+    'A commuter bike built for rainy cities',
+    'gs://qwiklabs-gcp-00-b7b24aed0916-bwg/key-visuals/bike.png'
+  )
+]);
+
+SELECT campaign, concept, key_visual.uri, key_visual.details
+FROM bwg.key_visuals;
+
+
+CREATE OR REPLACE TABLE bwg.brand_review AS
+SELECT
+  campaign,
+  concept,
+  brand_fit,
+  IF(brand_fit >= 7, 'on brand', 'needs another pass') AS verdict
+FROM (
+  SELECT
+    campaign,
+    concept,
+    AI.SCORE(
+      ('''Score this campaign key visual from 1 to 10 on how closely it follows the house
+brand rules: deep indigo and slate palette with a single warm accent and nothing neon; one
+low raking light source with long shadows; the subject off-center with empty negative space
+opposite; a single photographic subject; and no text, logos, or watermarks in the frame.
+The campaign concept is: ''',
+          concept,
+          key_visual),
+      connection_id => 'us-east4.pitch-connection',
+      endpoint => 'gemini-3.5-flash'
+    ) AS brand_fit
+  FROM bwg.key_visuals
+);
+
+SELECT * FROM bwg.brand_review ORDER BY brand_fit DESC;

@@ -1,0 +1,44 @@
+AI-Assisted Data Science with BigQuery
+https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/use-cases/applying-llms-to-data/ai-assisted-data-science/ai-assisted-data-science.ipynb
+
+student-03-9a6062ac7a72@qwiklabs.net
+
+qwiklabs-gcp-01-a3fbe0a30559
+
+us-central1
+
+gcloud auth list
+
+gcloud config list project
+
+export PROJECT_ID=qwiklabs-gcp-01-a3fbe0a30559
+gcloud config set project $PROJECT_ID
+
+
+gcloud services enable bigquery.googleapis.com \
+                       bigqueryunified.googleapis.com \
+                       cloudaicompanion.googleapis.com \
+                       aiplatform.googleapis.com
+					   
+
+bucket_name = "drw001-data-science-with-notebooks"
+export BUCKET_NAME="drw001-data-science-with-notebooks"
+gcloud storage cp -r gs://$BUCKET_NAME/tabular/housing-data.csv .
+id,sale_status,price,sq_ft,year_built,city,zipcode,number_of_rooms,number_of_baths,acre_lot,house_uri
+1,For Sale,750000,2800,1985,San Diego,92101,6,3,0.5,gs://drw001-data-science-with-notebooks/images/house_images/house_1.jpg
+2,For Sale,450000,1850,2001,Austin,78704,4,2.5,0.2,gs://drw001-data-science-with-notebooks/images/house_images/house_2.jpg
+3,For Sale,325000,1500,1972,Phoenix,85003,3,2,0.35,gs://drw001-data-science-with-notebooks/images/house_images/house_3.jpg
+4,Sold,680000,2500,1998,Seattle,98101,5,3,0.75,gs://drw001-data-science-with-notebooks/images/house_images/house_4.jpg
+5,For Sale,895000,3200,2010,Denver,80203,7,4,1.5,gs://drw001-data-science-with-notebooks/images/house_images/house_5.jpg
+6,For Sale,275000,1200,1965,Indianapolis,46204,3,1.5,0.25,gs://drw001-data-science-with-notebooks/images/house_images/house_6.jpg
+7,For Sale,1200000,4500,2015,Boston,2108,9,5,2.5,gs://drw001-data-science-with-notebooks/images/house_images/house_7.jpg
+8,Sold,390000,1700,1989,Atlanta,30303,4,2,0.15,gs://drw001-data-science-with-notebooks/images/house_images/house_8.jpg
+9,For Sale,560000,2200,1995,Portland,97204,5,2.5,0.8,gs://drw001-data-science-with-notebooks/images/house_images/house_9.jpg
+10,For Sale,250000,1100,1960,Omaha,68102,2,1,0.4,gs://drw001-data-science-with-notebooks/images/house_images/house_10.jpg
+11,For Sale,1400000,5500,2018,San Francisco,94102,10,5.5,0.7,gs://drw001-data-science-with-notebooks/images/house_images/house_11.jpg
+12,Sold,800000,3000,2005,Dallas,75201,6,3.5,0.55,gs://drw001-data-science-with-notebooks/images/house_images/house_12.jpg
+13,For Sale,210000,950,1978,Boise,83702,2,1,0.3,gs://drw001-data-science-with-notebooks/images/house_images/house_13.jpg
+14,For Sale,725000,2900,1999,Charlotte,28202,6,3,1.2,gs://drw001-data-science-with-notebooks/images/house_images/house_14.jpg
+15,For Sale,185000,850,1968,Detroit,48226,2,1,0.1,gs://drw001-data-science-with-notebooks/images/house_images/house_15.jpg
+16,For Sale,950000,3800,2012,Nashville,37210,8,4.5,2,gs://drw001-data-science-with-notebooks/images/house_images/house_16.jpg
+17,Sold,480000,2000,1992,Columbus,43215,4,2.5,0.6,gs://drw001-data-science-with-notebooks/images/house_images/house_17.jpg

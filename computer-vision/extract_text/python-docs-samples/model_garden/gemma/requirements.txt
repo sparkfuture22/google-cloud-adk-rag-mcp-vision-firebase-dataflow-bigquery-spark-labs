@@ -1,0 +1,1 @@
+google-cloud-aiplatform[full]==1.157.0

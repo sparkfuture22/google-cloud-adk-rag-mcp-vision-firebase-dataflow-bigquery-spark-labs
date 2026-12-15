@@ -1,0 +1,86 @@
+Identifying Damaged Car Parts with Agent Platform for AutoML Vision Users
+https://www.skills.google/course_templates/18/labs/633143
+
+
+VISON API 
+It assigns labels to images and quickly classifies them into millions of predefined categories.
+ It detects objects and faces, reads printed and handwritten text, 
+ and builds valuable metadata into the image catalog.
+
+export BASE_DIR=$(pwd)
+echo ${BASE_DIR}
+export USER_EMAIL="student-02-d52adef9bf7e@qwiklabs.net"
+echo ${USER_EMAIL}
+export PROJECT_ID="qwiklabs-gcp-04-fc3828d9dff0"
+echo ${PROJECT_ID}
+export REGION="europe-west4"
+echo ${REGION}
+
+password: J1Xcaw4Tm31q
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project ${PROJECT_ID}
+gcloud config set project ${PROJECT_ID}
+gcloud config get-value project
+
+export PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format="value(projectNumber)")
+echo ${PROJECT_NUMBER}
+
+gcloud services enable aiplatform.googleapis.com
+
+gcloud projects list
+gcloud projects describe ${PROJECT_ID}
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'agent|dataproc|bigquery|compute|storage|composer'
+
+
+
+cd ${BASE_DIR}
+export BUCKET=${PROJECT_ID}
+export SOURCE_BUCKET="car_damage_lab_images"
+
+gcloud storage buckets create gs://${BUCKET} --project ${PROJECT_ID} \
+ -c standard    \
+ -l ${REGION}
+ 
+
+gcloud storage cp -r gs://${SOURCE_BUCKET}/${SOURCE_BUCKET}.zip . \
+&& unzip ${SOURCE_BUCKET}.zip \
+&& rm ${SOURCE_BUCKET}.zip
+gcloud storage cp -r ${SOURCE_BUCKET}/* gs://${BUCKET}
+
+gcloud storage cp gs://car_damage_lab_metadata/data.csv .
+cat ./data.csv | head -n 10
+sed -i -e "s/car_damage_lab_images/${BUCKET}/g" ./data.csv
+gcloud storage cp ./data.csv gs://${BUCKET}
+
+
+
+#AUTOML_PROXY=<automl-proxy url>
+export AUTOML_PROXY=https://automl-proxy-125928716553.us-central1.run.app
+
+#get Base64 string for the image using following
+https://elmah.io/tools/base64-image-encoder/
+
+INPUT_DATA_FILE=payload.json
+curl -X POST -H "Content-Type: application/json" $AUTOML_PROXY/v1 -d "@${INPUT_DATA_FILE}" > response.json
+
+curl -s -X POST -H "Content-Type: application/json" \
+--data-binary "@request_hood.json"  \
+${AUTOML_PROXY}/v1 > response_hood.json
+
+curl -s -X POST -H "Content-Type: application/json" \
+--data-binary "@request_engine_compartment.json"  \
+${AUTOML_PROXY}/v1 > response_engine_compartment.json
+
+curl -s -X POST -H "Content-Type: application/json" \
+--data-binary "@request_bumper.json"  \
+${AUTOML_PROXY}/v1 > response_bumper.json
+
+
+
+

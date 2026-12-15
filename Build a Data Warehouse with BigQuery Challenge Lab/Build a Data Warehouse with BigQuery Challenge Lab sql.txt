@@ -1,0 +1,65 @@
+task1
+=============
+CREATE OR REPLACE TABLE covid.oxford_policy_tracker
+PARTITION BY date
+OPTIONS (
+  partition_expiration_days = 2175
+)
+AS
+SELECT *
+FROM `bigquery-public-data.covid19_govt_response.oxford_policy_tracker`
+WHERE alpha_3_code NOT IN ('GBR','BRA','CAN','USA');
+
+task2
+==============
+UPDATE `covid_data.consolidate_covid_tracker_data` t
+SET mobility = STRUCT(
+    m.avg_retail      AS avg_retail,
+    m.avg_grocery     AS avg_grocery,
+    m.avg_parks       AS avg_parks,
+    m.avg_transit     AS avg_transit,
+    m.avg_workplace   AS avg_workplace,
+    m.avg_residential AS avg_residential
+)
+FROM (
+    SELECT
+        country_region,
+        date,
+        AVG(retail_and_recreation_percent_change_from_baseline) AS avg_retail,
+        AVG(grocery_and_pharmacy_percent_change_from_baseline) AS avg_grocery,
+        AVG(parks_percent_change_from_baseline) AS avg_parks,
+        AVG(transit_stations_percent_change_from_baseline) AS avg_transit,
+        AVG(workplaces_percent_change_from_baseline) AS avg_workplace,
+        AVG(residential_percent_change_from_baseline) AS avg_residential
+    FROM `bigquery-public-data.covid19_google_mobility.mobility_report`
+    GROUP BY country_region, date
+) m
+WHERE t.country_name = m.country_region
+  AND t.date = m.date;
+  
+task3:
+===============
+SELECT DISTINCT
+    country_name,
+    'population' AS missing_field
+FROM `covid_data.oxford_policy_tracker_worldwide`
+WHERE population IS NULL
+
+UNION ALL
+
+SELECT DISTINCT
+    country_name,
+    'country_area' AS missing_field
+FROM `covid_data.oxford_policy_tracker_worldwide`
+WHERE country_area IS NULL
+
+ORDER BY country_name;
+
+task4: 
+===========
+CREATE OR REPLACE TABLE `covid_data.pop_data_2019`
+LIKE `bigquery-public-data.covid19_ecdc.covid_19_geographic_distribution_worldwide`;
+
+INSERT INTO `covid_data.pop_data_2019`
+SELECT *
+FROM `bigquery-public-data.covid19_ecdc.covid_19_geographic_distribution_worldwide`;

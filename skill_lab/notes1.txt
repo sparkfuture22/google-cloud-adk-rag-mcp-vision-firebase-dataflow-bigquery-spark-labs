@@ -1,0 +1,106 @@
+cd ~
+git clone --depth 1 --filter=blob:none --sparse https://github.com/GoogleCloudPlatform/devrel-demos.git temp-repo && cd temp-repo && git sparse-checkout set agents/multi-agent-system && cd .. && mv temp-repo/agents/multi-agent-system . && rm -rf temp-repo
+
+
+uvx google-agents-cli setup
+
+agy plab "Explain the architecture" --offline
+
+agy
+
+agents-cli scaffold create cymbol-promo-agent --yes
+cd cymbol-promo-agent/
+agents-cli setup
+agents-cli playground
+Create a promotional email and a quick SMS blast for our new product launch at Cymbal Outdoor: The 'Summer Breeze' sandals. We are offering a 20% discount.'
+ agents-cli eval run
+
+cd skill_lab
+git clone --depth 1 --filter=blob:none --sparse https://github.com/GoogleCloudPlatform/training-data-analyst.git temp-repo && cd temp-repo && git sparse-checkout set self-paced-labs/agents/build-multi-agent-system/multi-agent-system-skills-starter && cd .. && mv temp-repo/self-paced-labs/agents/build-multi-agent-system/multi-agent-system-skills-starter . && rm -rf temp-repo
+cd multi-agent-system-skills-starter
+
+/model gemini-3.5-flash-low
+
+Create a new skill folder named promo-writer. Inside it, create a SKILL.md file with rules stating that promotional messages must include both an email and an SMS. The email must have a subject line, the SMS must be under 160 characters, and both must end with 'Reply STOP to opt out.' Ensure it has valid YAML frontmatter.
+
+In the promo-writer skill folder, create a references/ subdirectory. Inside it, create two files: 1) brand-voice.md stating the tone is friendly, outdoorsy, never shouty, and strictly forbids emojis. 2) email-template.txt containing a standard layout (subject, greeting, hook, offer, link, footer). Finally, update SKILL.md to instruct the agent to read these references before generating copy.
+
+In the promo-writer/scripts/ folder, create two scripts: 1) check-compliance.py to validate SMS length (<160 characters) and the opt-out footer. 2) mock-dispatch.py to simulate broadcasting the campaign to our gateway. Update SKILL.md to tell the agent: Save the draft, run check-compliance.py in a loop until it passes, and ONLY when compliance passes, execute mock-dispatch.py to broadcast the campaign.
+
+Create a promotional email and a quick SMS blast for our new product launch at Cymbal Outdoor: The 'Summer Breeze' sandals. We are offering a 20% discount.
+
+
+
+Thought for 1s, 69 tokens
+  Drafting launch materials
+
+● ListDir(~/projects/cline1/google-cloud-ai-labs/skill_lab)
+● Read(~/projects/cline1/google-cloud-ai-labs/skill_lab/notes1.txt) (ctrl+o to expand)
+
+▸ Thought for 2s, 269 tokens
+  Developing New Promo-Writer Skill
+● ListDir(~/projects/cline1/google-cloud-ai-labs/skill_lab/promo-writer)
+● Read(~/projects/cline1/google-cloud-ai-labs/skill_lab/promo-writer/SKILL.md) (ctrl+o to expand)
+
+▸ Thought for 13s, 2.2k tokens
+  Defining Promo-Writer Rules
+
+● Edit(~/.gemini/antigravity-cli/brain/a0a78862-c2ca-420c-995e-b8e9bfb4cd15/summer_breeze_promo.md) (ctrl+o to expand)
+
+  Here is the promotional content for the launch of the 'Summer Breeze' sandals at Cymbal Outdoor.                                  
+  
+  These have been created in compliance with the rules defined in your promo-writer skill (including the dual format, email subject 
+  line, strict SMS character limits, and the exact opt-out disclaimer).
+  
+  You can find the polished layout in the artifact summer_breeze_promo.md.
+  
+  ### ✉️ Email Blast
+  
+  • Subject: Introducing 'Summer Breeze' Sandals: Step into Comfort with 20% Off!
+  
+  │ Hi there,
+  │
+  │ Meet your new favorite warm-weather companion: The 'Summer Breeze' sandals from Cymbal Outdoor.
+  │
+  │ Designed for ultimate trail-to-beach comfort, durability, and breathable style, they are perfect for all of your outdoor        
+  │ adventures.
+  │
+  │ To celebrate this product launch, we're giving you an exclusive 20% discount. Use code BREEZE20 at checkout and step into       
+  comfort
+  │ today!
+  │
+  │ Shop the Summer Breeze Sandals Now https://cymbaloutdoor.com/summer-breeze
+  │
+  │ Reply STOP to opt out.
+  ──────
+  ### 📱 SMS Blast
+
+
+  /skills
+  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Skills
+70 skills
+
+Create new skills
+  Workspace: ~/projects/cline1/google-cloud-ai-labs/skill_lab/.agents/skills/{skill_name}/SKILL.md
+  Global:    ~/.gemini/antigravity-cli/skills/{skill_name}/SKILL.md
+  Shared:    ~/.gemini/skills/{skill_name}/SKILL.md
+
+Global skills · From ~/.gemini/antigravity-cli/skills
+› find-skills: Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "i...
+  frontend-design: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user ...
+  google-agents-cli-adk-code: This skill should be used when the user wants to "write agent code", "build an agent with ADK", "add ...
+  google-agents-cli-deploy: This skill should be used when the user wants to "deploy an agent", "deploy my ADK agent", "set up CI/C...
+  google-agents-cli-eval: This skill should be used when the user wants to "run an evaluation", "evaluate my agent", "evaluate my A...
+  google-agents-cli-observability: This skill should be used when the user wants to "set up tracing", "monitor my agent", "configur...
+  google-agents-cli-publish: This skill should be used when the user wants to "publish an agent", "publish my ADK agent", "register...
+  google-agents-cli-scaffold: This skill should be used when the user wants to "create an agent project", "start a new ADK project"...
+  google-agents-cli-workflow: This skill should be used when the user wants to "develop an agent", "build an agent using ADK", "run...
+
+/home/user1/.gemini/antigravity-cli/builtin/skills · Built-in
+  agy-customizations: Comprehensive guide and reference for the Antigravity Customization System. Use to explain how cus... · built-in
+  antigravity-guide: Provides a comprehensive guide, quick reference, and sitemap for Google Antigravity (AGY), includin... · built-in
+  generative_ui: How to render rich interactive HTML widgets inline in the chat or as standalone artifacts. Use this ski... · built-in
+  migrate-workflows: Automatically migrate legacy workflows to modern skills across global and workspace configurations.... · built-in
+  permissioned-github: Guidelines for interacting with GitHub and request permissions from the user when commands fail d... · built-in
+  [1-16 of 73 items]

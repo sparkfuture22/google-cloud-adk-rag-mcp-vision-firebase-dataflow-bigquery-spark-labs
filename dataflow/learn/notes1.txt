@@ -1,0 +1,5 @@
+cd /home/user1/projects/cline1/google-cloud-ai-labs/data-agent-kit/dataflow/learn
+git clone https://github.com/vigneshSs-07/Cloud-AI-Analytics.git
+
+python3 -m venv .venv
+source .venv/bin/activate

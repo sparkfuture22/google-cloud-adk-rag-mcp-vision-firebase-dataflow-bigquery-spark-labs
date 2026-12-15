@@ -1,0 +1,68 @@
+{
+  "responses": [
+    {
+      "labelAnnotations": [
+        {
+          "mid": "/m/02wbm",
+          "description": "Food",
+          "score": 0.9799234,
+          "topicality": 0.12348032
+        },
+        {
+          "mid": "/m/01dk8s",
+          "description": "Powdered sugar",
+          "score": 0.92635614,
+          "topicality": 0.25099865
+        },
+        {
+          "mid": "/m/07xgrh",
+          "description": "Ingredient",
+          "score": 0.9256894,
+          "topicality": 0.014812939
+        },
+        {
+          "mid": "/m/0bp3f6m",
+          "description": "Fried food",
+          "score": 0.88878727,
+          "topicality": 0.00138306
+        },
+        {
+          "mid": "/m/0gzznm",
+          "description": "Powder",
+          "score": 0.85906696,
+          "topicality": 0.0008921148
+        },
+        {
+          "mid": "/m/0p57p",
+          "description": "Recipe",
+          "score": 0.8280787,
+          "topicality": 0.20497432
+        },
+        {
+          "mid": "/m/0357y_",
+          "description": "Fried dough",
+          "score": 0.8026399,
+          "topicality": 0.16953143
+        },
+        {
+          "mid": "/m/01mtb",
+          "description": "Cooking",
+          "score": 0.7816938,
+          "topicality": 0.032325312
+        },
+        {
+          "mid": "/m/01wydv",
+          "description": "Beignet",
+          "score": 0.72127205,
+          "topicality": 0.5745623
+        },
+        {
+          "mid": "/m/0fkw3",
+          "description": "Flour",
+          "score": 0.70182043,
+          "topicality": 0.008596397
+        }
+      ]
+    }
+  ]
+}

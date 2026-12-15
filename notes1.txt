@@ -1,0 +1,102 @@
+
+gh auth login
+
+gh auth status
+
+sudo apt-get update
+sudo apt-get install --only-upgrade gh
+
+gh repo create google-cloud-ai-labs --private
+git init
+
+sudo apt-get update && sudo -A apt-get install -y git-lfs
+git lfs install
+git lfs track "*.csv"
+git lfs track "*.zip"
+git add .gitattributes
+
+git add .gitignore 
+#please generate  README.md based on labs content under folder /home/user1/projects/google-cloud-ai-labs
+git add README.md
+
+git add .
+git status 
+
+git commit -m "Initial commit"
+git branch -M main
+
+git remote add origin https://github.com/sparkfuture22/google-cloud-ai-labs.git
+#git remote set-url origin https://github.com/sparkfuture22/google-cloud-ai-labs.git
+git remote -v
+
+
+
+
+gh repo edit sparkfuture22/google-cloud-ai-labs --visibility public 
+
+gh repo view sparkfuture22/google-cloud-ai-labs --json licenseInfo
+
+gh repo edit sparkfuture22/test1 --visibility public 
+
+gh repo edit sparkfuture22/test1 --visibility private
+
+gh repo rename google-cloud-ai-labs --repo sparkfuture22/google_labs
+google-cloud-adk-rag-mcp-vision-bigquery-spark-labs
+
+gh repo view sparkfuture22/test1 --json licenseInfo
+
+To remove every staged file from the index while keeping the files on disk:
+git rm --cached -r -f -- .
+git gc --prune=now
+du -sh .git
+
+
+
+sudo -A apt-get update && sudo -A apt-get install -y git-lfs
+git lfs install
+git lfs track "*.csv"
+git lfs track "*.zip"
+git add .gitattributes
+
+git add .gitignore 
+
+please generate  README.md based on labs content under folder /home/user1/projects/google-cloud-ai-labs
+git add README.md
+
+git add .
+
+git commit -m "Initial commit"
+git branch -M main
+
+git remote add origin https://github.com/sparkfuture22/google-cloud-ai-labs.git
+#git remote set-url origin https://github.com/sparkfuture22/google-cloud-ai-labs.git
+git remote -v
+
+du -sh .git
+git count-objects -vH
+git push --dry-run --porcelain origin main
+
+git push -u origin main
+
+#git size in gb
+gh api 'repos/sparkfuture22/google-cloud-ai-labs/git/trees/main?recursive=1' \
+  --jq '([.tree[] | select(.type=="blob") | .size] | add) / 1073741824'
+1.07 gb
+
+git status
+git diff --cached --stat
+
+add .gitignore under /home/user1/projects/google-cloud-ai-labs
+
+what is current size of /home/user1/projects/google-cloud-ai-labs
+
+du -sh
+du -sh /home/user1/projects/google-cloud-ai-labs
+
+time rsync -ahP --info=progress2 --no-o --no-g --no-perms --no-times \
+  /home/user1/projects/google-cloud-ai-labs \
+  /mnt/d/myspace/code_backup/
+
+
+
+

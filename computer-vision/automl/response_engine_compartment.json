@@ -1,0 +1,1 @@
+{"predictions":[{"displayNames":["engine_compartment"],"ids":["5419751198540431360"],"confidences":[0.985487759]}],"deployedModelId":"4271461936421404672","model":"projects/1030115194620/locations/us-central1/models/2143634257791156224","modelDisplayName":"damaged_car_parts_vertex","modelVersionId":"1"}

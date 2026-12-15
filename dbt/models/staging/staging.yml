@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Minimal order attributes used to calculate monthly channel AOV.
+    columns:
+      - name: order_id
+        description: Unique identifier for an order.
+        data_tests:
+          - not_null
+          - unique
+      - name: order_date
+        description: Date the order was placed.
+        data_tests:
+          - not_null
+      - name: channel
+        description: Order channel, mapped from the source order_type.
+        data_tests:
+          - not_null
+      - name: customer_id
+        description: Customer identifier used to join the Cloud SQL customer profile.
+  - name: stg_order_items
+    description: Order-item prices represented as exact NUMERIC values for aggregation.
+    columns:
+      - name: order_id
+        description: Order identifier; intentionally non-unique at the line-item grain.
+        data_tests:
+          - not_null
+      - name: line_total
+        description: Discounted order-item total converted from FLOAT64 to NUMERIC.
+        data_tests:
+          - not_null
+  - name: stg_customers
+    description: Customer type from the Cloud SQL customers table via BigQuery federation.
+    columns:
+      - name: customer_id
+        description: Cloud SQL customer identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_type
+        description: Cloud SQL customer classification.
+        data_tests:
+          - not_null
+  - name: stg_pet_profiles
+    description: Pet attributes and dietary needs from Cloud SQL via BigQuery federation.
+    columns:
+      - name: pet_id
+        description: Cloud SQL pet identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: Customer identifier associated with the pet profile.
+        data_tests:
+          - not_null
+      - name: dietary_needs
+        description: Pet-specific dietary needs recorded in Cloud SQL.

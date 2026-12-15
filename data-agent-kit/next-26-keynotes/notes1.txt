@@ -1,0 +1,46 @@
+git clone --depth 1 --filter=blob:none --sparse https://github.com/GoogleCloudPlatform/next-26-keynotes.git
+
+cd next-26-keynotes
+
+git sparse-checkout set genkey/data-cloud-demo
+
+cd genkey/data-cloud-demo
+unzip parquet.zip 
+
+PRINCIPAL="user:user@example.com"
+PRINCIPAL="group:data-team@example.com"
+PRINCIPAL="principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/subject/SUBJECT"
+
+PROJECT_ID="your-project-id"
+PRINCIPAL="serviceAccount:my-sa@${PROJECT_ID}.iam.gserviceaccount.com"
+
+for ROLE in \
+  roles/biglake.viewer \
+  roles/bigquery.user \
+  roles/bigquery.dataEditor \
+  roles/biglake.editor \
+  roles/biglake.metadataViewer \
+  roles/bigquery.connectionUser \
+  roles/storage.objectUser \
+  roles/storage.objectViewer \
+  roles/storage.objectCreator \
+  roles/storage.admin
+do
+  gcloud projects add-iam-policy-binding $PROJECT_ID \
+    --member="$PRINCIPAL" \
+    --role="$ROLE"
+done
+
+
+gcloud projects get-iam-policy $PROJECT_ID \
+  --flatten="bindings[].members" \
+  --filter="bindings.members:$PRINCIPAL"
+
+
+  =====
+gcloud projects get-iam-policy $PROJECT_ID > policy.yaml
+gcloud projects set-iam-policy $PROJECT_ID policy.yaml
+
+gcloud storage buckets add-iam-policy-binding gs:/$BUCKET_NAME \
+  --member="$PRINCIPAL" \
+  --role="roles/storage.objectViewer"

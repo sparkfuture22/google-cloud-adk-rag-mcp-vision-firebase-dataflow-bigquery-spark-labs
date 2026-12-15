@@ -1,0 +1,74 @@
+export PATH=$PATH:"/home/${USER}/.local/bin"
+python3 -m pip install -r adk_tools/requirements.txt
+
+AI Applications
+
+cd ~/adk_tools
+cat << EOF > langchain_tool_agent/.env
+GOOGLE_GENAI_USE_VERTEXAI=TRUE
+GOOGLE_CLOUD_PROJECT=qwiklabs-gcp-03-2f07423444e6
+GOOGLE_CLOUD_LOCATION=global
+MODEL=gemini-2.5-flash
+EOF
+
+cp langchain_tool_agent/.env function_tool_agent/.env
+cp langchain_tool_agent/.env vertexai_search_tool_agent/.env
+
+#adk_tools/langchaintool_agent
+    tools = [
+        # Use the LangchainTool wrapper...
+        LangchainTool(
+            # to pass in a LangChain tool.
+            # In this case, the WikipediaQueryRun tool,
+            # which requires the WikipediaAPIWrapper as
+            # part of the tool.
+            tool=WikipediaQueryRun(
+                api_wrapper=WikipediaAPIWrapper(),
+                handle_tool_error=True,
+            )
+        ),
+    ]
+
+
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev"
+
+
+cd ~/adk_tools
+gcloud storage cp \
+  "gs://qwiklabs-gcp-03-2f07423444e6-bucket/planet-search-docs/Persephone Analysis Report.pdf" \
+  "gs://qwiklabs-gcp-03-2f07423444e6-bucket/planet-search-docs/PlanetCon_Persephone.docx" \
+  .
+
+#adk_tools/function_tool_agent
+tools=[get_date, write_journal_entry]
+cd ~/adk_tools
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev" --reload_agents
+hello
+It's been a good day. I did a cool ADK lab,
+
+#adk_tools/vertexai_search_tool_agent
+from google.adk.tools import VertexAiSearchTool
+tools=[vertexai_search_tool]
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev" --reload_agents
+Is the new planet Persephone suitable for habitation?
+
+A)
+    tools=[vertexai_search_tool, get_date]
+What is today's date?
+
+B)
+vertexai_search_agent = Agent(
+    name="vertexai_search_agent",
+    model=Gemini(model=os.getenv("MODEL"), retry_options=RETRY_OPTIONS),
+    instruction="Use your search tool to look up facts.",
+    tools=[vertexai_search_tool]
+)
+    tools=[
+        AgentTool(vertexai_search_agent, skip_summarization=False),
+        get_date
+    ]
+What is today's date?
+When is the PlanetCon conference?
+
+cd ~
+zip -r adk_tools.zip adk_tools

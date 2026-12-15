@@ -1,0 +1,97 @@
+Build Streaming Data Pipelines from Pub/Sub to BigQuery Using gcloud dataflow
+https://www.skills.google/focuses/153948?catalog_rank=%7B%22rank%22%3A2%2C%22num_filters%22%3A0%2C%22has_search%22%3Atrue%7D&parent=catalog&search_id=104681715
+
+student-04-3a499c2edfa1@qwiklabs.net
+Qy5ypd8FEFKS
+
+export PROJECT_ID="qwiklabs-gcp-01-c2177b7a8cb8"
+export PROJECT_ID=$(gcloud config get-value project)
+echo $PROJECT_ID
+export REGION=us-east4
+echo $REGION
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+
+gcloud auth application-default set-quota-project $PROJECT_ID
+gcloud config set project $PROJECT_ID
+
+gcloud storage ls gs://dataflow-templates/latest/PubSub_to_BigQuery
+gcloud storage cp -r gs://dataflow-templates/latest/PubSub_to_BigQuery .
+gcloud storage buckets create gs://${PROJECT_ID}-dataflow-staging --location=$REGION --uniform-bucket-level-access
+gcloud storage ls gs://${PROJECT_ID}-dataflow-staging
+
+
+
+bq mk --table --schema 'device_id:STRING, timestamp:TIMESTAMP, temperature:FLOAT, humidity:FLOAT' $PROJECT_ID:sensor_data.smart_devices
+gcloud dataflow jobs run sensor-data-ingest --gcs-location="gs://dataflow-templates/latest/PubSub_to_BigQuery" --region="$REGION" --staging-location="gs://${PROJECT_ID}-dataflow-staging/staging" --parameters="inputTopic=projects/${PROJECT_ID}/topics/sensor_readings,outputTableSpec=${PROJECT_ID}:sensor_data.smart_devices"
+gcloud dataflow jobs list --region=$REGION
+gcloud dataflow jobs describe "26-10-31_07_02_01-13960619833450953031" --region=$REGION
+
+bq mk --table --schema 'device_id:STRING, timestamp:TIMESTAMP, temperature:FLOAT, humidity:FLOAT' "$PROJECT_ID:sensor_data.high_priority_sensor_data"
+gcloud dataflow jobs run sensor-data-high-priority --gcs-location="gs://dataflow-templates/latest/PubSub_to_BigQuery" --region="$REGION" --staging-location="gs://${PROJECT_ID}-dataflow-staging/staging1" --parameters="inputTopic=projects/${PROJECT_ID}/topics/sensor_readings,outputTableSpec=${PROJECT_ID}:sensor_data.high_priority_sensor_data"
+gcloud dataflow jobs list --region=$REGION
+
+bq show --schema $PROJECT_ID:sensor_data.smart_devices
+bq ls "$PROJECT_ID:sensor_data"
+bq query --use_legacy_sql=false "SELECT * FROM \`${PROJECT_ID}.sensor_data.smart_devices\` LIMIT 2"
+
+bq query --use_legacy_sql=false --destination_table="${PROJECT_ID}:sensor_data.high_temp_devices1" "SELECT * FROM \`${PROJECT_ID}.sensor_data.smart_devices\` LIMIT 2"
+
+
+==============================================```
+gcloud pubsub topics create sensor_readings
+
+gcloud pubsub topics publish sensor_readings \
+  --message='{"device_id":"D1","temperature":28, "humidity":10.1, "timestamp": "2026-10-31T10:00:00Z"}'
+
+gcloud pubsub subscriptions create test-sub --topic-project=$PROJECT_ID  --topic=sensor_readings
+
+gcloud pubsub topics list
+gcloud pubsub subscriptions list
+
+bq mk --table --schema 'device_id:STRING, timestamp:TIMESTAMP, temperature:FLOAT, humidity:FLOAT' $PROJECT_ID:sensor_data.smart_devices
+
+gcloud iam service-accounts list
+gcloud iam service-accounts create dak-readonly \
+  --display-name="DAK Read Only"
+  
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="serviceAccount:qwiklabs-gcp-04-9fbbf5f452fe@qwiklabs-gcp-04-9fbbf5f452fe.iam.gserviceaccount.com" \
+  --role="roles/storage.admin"
+
+gcloud projects add-iam-policy-binding $PROJECT_ID --member="serviceAccount:qwiklabs-gcp-04-9fbbf5f452fe@qwiklabs-gcp-04-9fbbf5f452fe.iam.gserviceaccount.com" --role="roles/storage.admin"
+
+gcloud projects add-iam-policy-binding $PROJECT_ID --member="serviceAccount:266475997149-compute@developer.gserviceaccount.com" --role="roles/storage.admin"
+
+
+
+gcloud storage buckets create gs://dataflow-staging-$REGION-593555931613
+
+
+
+
+
+gcloud dataflow jobs run sensor-data-ingest \
+  --gcs-location=gs://dataflow-templates/latest/PubSub_to_BigQuery \
+  --region=$REGION \
+  --staging-location=gs://${PROJECT_ID}-dataflow-staging/staging \
+  --parameters \
+inputTopic=projects/${PROJECT_ID}/topics/sensor_readings,outputTableSpec=${PROJECT_ID}:sensor_data.smart_devices
+
+
+gcloud dataflow jobs run sensor-data-ingest --gcs-location=gs://dataflow-templates/latest/PubSub_to_BigQuery --region=$REGION --staging-location=gs://${PROJECT_ID}-dataflow-staging/staging --parameters inputTopic=projects/${PROJECT_ID}/topics/sensor_readings,outputTableSpec=${PROJECT_ID}:sensor_data.smart_devices
+
+gcloud dataflow jobs list --region=$REGION
+
+gcloud dataflow jobs run sensor-data-ingest --gcs-location=gs://dataflow-templates/latest/PubSub_to_BigQuery --region=$REGION 
+--parameters inputTopic=projects/$PROJECT_ID/topics/sensor_readings,outputTableSpec=$PROJECT_ID:sensor_data.smart_devices
+ERROR: (gcloud.dataflow.jobs.run) FAILED_PRECONDITION: Failed to stat default staging bucket dataflow-staging-$REGION-593555931613: 
+Calling GetBucket with file "/bigstore/dataflow-staging-$REGION-593555931613": cloud.bigstore.ResponseCode.ErrorCode::ACCESS_DENIED: 
+service-593555931613@dataflow-service-producer-prod.iam.gserviceaccount.com does not have storage.buckets.get access to the Google Cloud Storage bucket. 
+Permission 'storage.buckets.get' denied on resource '//storage.googleapis.com/projects/_/buckets/dataflow-staging-$REGION-593555931613' (or it may not exist). 
+service-593555931613@dataflow-service-producer-prod.iam.gserviceaccount.com does not have storage.buckets.get access to the Google Cloud Storage bucket. 
+Permission 'storage.buckets.get' denied on resource '//storage.googleapis.com/projects/_/buckets/dataflow-staging-$REGION-593555931613' (or it may not exist). 
+[google.rpc.error_details_ext] { message: "service-593555931613@dataflow-service-producer-prod.iam.gserviceaccount.com does not have storage.buckets.get access 
+to the Google Cloud Storage bucket. Permission \'storage.buckets.get\' denied on resource \'//storage.googleapis.com/projects/_/buckets/dataflow-staging-$REGION-593555931613\' (or it may not exist)." } [blobstore2.GcsErrorDetails] { xml_code: "AccessDenied" msg: "service-593555931613@dataflow-service-producer-prod.iam.gserviceaccount.com does not have storage.buckets.get access to the Google Cloud Storage bucket. Permission \'storage.buckets.get\' denied on resource \'//storage.googleapis.com/projects/_/buckets/dataflow-staging-$REGION-593555931613\' (or it may not exist)." http_code: 403 details { first: "Details" second: "service-593555931613@dataflow-service-producer-prod.iam.gserviceaccount.com does not have storage.buckets.get access to the Google Cloud Storage bucket. Permission \'storage.buckets.get\' denied on resource \'//storage.googleapis.com/projects/_/buckets/dataflow-staging-$REGION-593555931613\' (or it may not exist)." } } [cloud.bigstore.GcsLatencyInfo] { requests { method: "/FrontendBucketsService.Get" deadline { seconds: 9 nanos: 987348223 } start { seconds: 1793448014 nanos: 638658351 } end { seconds: 1793448014 nanos: 742821639 } status { code: 1 space: "cloud.bigstore.ResponseCode.ErrorCode" message: "service-593555931613@dataflow-service-producer-prod.iam.gserviceaccount.com does not have storage.buckets.get access to the Google Cloud Storage bucket. Permission \'storage.buckets.get\' denied on resource \'//storage.googleapis.com/projects/_/buckets/dataflow-staging-$REGION-593555931613\' (or it may not exist). service-593555931613@dataflow-service-producer-prod.iam.gserviceaccount.com does not have storage.buckets.get access to the Google Cloud Storage bucket. Permission \'storage.buckets.get\' denied on resource \'//storage.googleapis.com/projects/_/buckets/dataflow-staging-$REGION-593555931613\' (or it may not exist)." canonical_code: 7 } } requests { method: "/BackendBucketsService.Get" deadline { seconds: 9 nanos: 981550529 } start { seconds: 1793448014 nanos: 639504134 } end { seconds: 1793448014 nanos: 742521519 } status { code: 1 space: "cloud.bigstore.ResponseCode.ErrorCode" message: "service-593555931613@dataflow-service-producer-prod.iam.gserviceaccount.com does not have storage.buckets.get access to the Google Cloud Storage bucket. Permission \'storage.buckets.get\' denied on resource \'//storage.googleapis.com/projects/_/buckets/dataflow-staging-$REGION-593555931613\' (or it may not exist). service-593555931613@dataflow-service-producer-prod.iam.gserviceaccount.com does not have storage.buckets.get access to the Google Cloud Storage bucket. Permission \'storage.buckets.get\' denied on resource \'//storage.googleapis.com/projects/_/buckets/dataflow-staging-$REGION-593555931613\' (or it may not exist)." canonical_code: 7 } } requests { method: "/BucketMdService.LookupBucket" deadline { seconds: 4 nanos: 999962770 } start { seconds: 1793448014 nanos: 641378209 } end { seconds: 1793448014 nanos: 643346538 } status { } metadata_spanner_stats { read_walltime_millis: 0 read_cpu_millis: 0 read_scheduler_delay_millis: 0 read_throttle_delay_millis: 0 read_per_service_limit_queue_delay_millis: 0 read_locking_delay_millis: 0 read_client_overhead_delay_millis: 0 read_client_flow_control_delay_millis: 0 read_io_delay_millis: 0 } elapsed_time_isolator_metrics { } sunspot_verdict: VERDICT_CAT_UNKNOWN } requests { method: "BucketLookupDelay" deadline { seconds: 315576000000 nanos: 999999999 } start { seconds: 1793448014 nanos: 641242899 } end { seconds: 1793448014 nanos: 643460218 } elapsed_time_isolator_metrics { } } requests { method: "/AccessService.CheckGetBucket" deadline { seconds: 9 nanos: 970776171 } start { seconds: 1793448014 nanos: 643578298 } end { seconds: 1793448014 nanos: 742065485 } status { } } }

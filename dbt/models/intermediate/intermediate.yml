@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_customer_pets
+    description: One ordered array of pet profiles per customer.
+    columns:
+      - name: customer_id
+        description: Cloud SQL customer identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: pets
+        description: Customer pets, including dietary needs for product recommendations.

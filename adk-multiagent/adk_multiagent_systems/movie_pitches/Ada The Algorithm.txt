@@ -1,0 +1,21 @@
+Logline: A brilliant young woman, stifled by the rigid expectations of 19th-century society, defies her poetic legacy and embraces the logic of mathematics to envision a revolutionary machine, becoming the world's first computer programmer and forever changing the future of technology.
+
+Three-Act Plot Outline:
+
+Act I: The Cage of Expectations
+*   Introduction to Ada: Introduce Ada Lovelace as a child, brilliant and curious, but constantly battling her mother's attempts to suppress her "Byronic" imagination and steer her towards mathematics and logic to avoid her father's perceived madness. Show her early fascination with machines and numbers.
+*   Societal Constraints: Highlight the limitations placed on women in 19th-century England, particularly in intellectual pursuits. Ada feels stifled by the expectations of marriage and domesticity.
+*   Meeting Babbage: Ada, now a young woman, meets Charles Babbage and is immediately captivated by his Analytical Engine. This encounter sparks a deep intellectual connection and a sense of purpose she hasn't found elsewhere. Her mother, while encouraging her mathematical pursuits, is wary of Babbage's unconventional nature.
+*   Initial Collaboration & Doubt: Ada begins to study Babbage's work, but faces skepticism from others, including Babbage himself, who initially sees her as a mere assistant. She struggles to articulate her unique vision for the machine beyond pure calculation.
+
+Act II: The Poetical Science
+*   Deepening Understanding: Ada immerses herself in Babbage's designs, translating Menabrea's article. Through this process, she begins to see the Analytical Engine not just as a calculator, but as a machine capable of manipulating symbols, creating music, and processing complex ideas – her "poetical science."
+*   Developing the Program: She works tirelessly on her notes, developing the algorithm for Bernoulli numbers, which becomes the world's first computer program. This is a period of intense intellectual discovery and creative output.
+*   Challenges and Setbacks: Babbage's funding issues and his own perfectionism threaten the Analytical Engine's completion. Ada faces personal struggles, including her health and the societal pressure to conform. She might also face intellectual dismissal from male peers who cannot grasp her advanced concepts.
+*   Championing the Vision: Ada becomes the engine's most ardent champion, not just for its mechanical prowess, but for its philosophical implications. She tries to convince Babbage and others of its broader potential, often clashing with Babbage's more pragmatic view.
+
+Act III: Legacy Unveiled
+*   The Unfinished Dream: Despite Ada's groundbreaking work, the Analytical Engine remains largely unbuilt due to financial and technical challenges. Ada grapples with the possibility that her vision may never be fully realized in her lifetime.
+*   Illness and Determination: Ada's health deteriorates, but her intellectual fire remains. She continues to refine her ideas, knowing the importance of documenting her insights for future generations.
+*   The Enduring Impact: Ada's notes are published, initially met with limited understanding, but they plant the seeds for future technological advancements. The film ends with a sense of her enduring legacy, perhaps showing a glimpse of the future where her ideas are finally understood and implemented, solidifying her place as the first computer programmer and a visionary ahead of her time.
+*   Resolution: While the machine itself isn't built, Ada's intellectual contribution is secured. Her "poetical science" is recognized as a foundational concept for modern computing.

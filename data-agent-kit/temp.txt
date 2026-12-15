@@ -1,0 +1,424 @@
+====================================================================================
+./setup.sh
+[OK]    Auto-generated secure Cloud SQL password.
+[INFO]  Writing environment variables to /home/user1/projects/cline1/google-cloud-ai-labs/devrel-demos/codelabs/agentic-data-labs/scripts/../.env...
+
+╔══════════════════════════════════════════════════════╗
+║   DAK Codelab: The Cymbal Pets Investigation         ║
+║   Setting up environment...                          ║
+╚══════════════════════════════════════════════════════╝
+
+[INFO]  Project:       qwiklabs-gcp-03-469634fad568
+[INFO]  Region:        us-central1
+[INFO]  Source data:   gs://sample-data-and-media/cymbal-pets/parquet
+[INFO]  GCS bucket:    gs://qwiklabs-gcp-03-469634fad568-cymbal-pets-raw
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Step 1: Enabling required APIs
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[INFO]  Enabling iam.googleapis.com...
+[INFO]  Enabling bigquery.googleapis.com...
+[INFO]  Enabling sqladmin.googleapis.com...
+[INFO]  Enabling storage.googleapis.com...
+[INFO]  Enabling dataplex.googleapis.com...
+[INFO]  Enabling bigqueryconnection.googleapis.com...
+[INFO]  Enabling cloudresourcemanager.googleapis.com...
+[INFO]  Enabling servicenetworking.googleapis.com...
+[INFO]  Enabling compute.googleapis.com...
+[INFO]  Enabling biglake.googleapis.com...
+[INFO]  Enabling notebooks.googleapis.com...
+[INFO]  Enabling datacatalog.googleapis.com...
+[INFO]  Enabling dataproc.googleapis.com...
+[INFO]  Enabling dataform.googleapis.com...
+[INFO]  Enabling discoveryengine.googleapis.com...
+[INFO]  Enabling metastore.googleapis.com...
+[INFO]  Enabling serviceusage.googleapis.com...
+[INFO]  Enabling secretmanager.googleapis.com...
+[INFO]  Enabling aiplatform.googleapis.com...
+[INFO]  Enabling composer.googleapis.com...
+[OK]    All APIs enabled.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Step 2: Creating GCS bucket
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Creating gs://qwiklabs-gcp-03-469634fad568-cymbal-pets-raw/...
+[OK]    Created bucket gs://qwiklabs-gcp-03-469634fad568-cymbal-pets-raw
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Step 3: Creating BigQuery dataset and loading base tables from Parquet
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Dataset 'qwiklabs-gcp-03-469634fad568:cymbal_pets' successfully created.
+[OK]    Dataset cymbal_pets ready.
+[INFO]  Loading customers from PARQUET...
+Created qwiklabs-gcp-03-469634fad568.cymbal_pets.customers
+
+[OK]    customers loaded.
+[INFO]  Loading orders from PARQUET...
+Created qwiklabs-gcp-03-469634fad568.cymbal_pets.orders
+
+[OK]    orders loaded.
+[INFO]  Loading order_items from PARQUET...
+Created qwiklabs-gcp-03-469634fad568.cymbal_pets.order_items
+
+[OK]    order_items loaded.
+[INFO]  Loading products from PARQUET...
+Created qwiklabs-gcp-03-469634fad568.cymbal_pets.products
+
+[OK]    products loaded.
+[INFO]  Loading pet_profiles from PARQUET...
+Created qwiklabs-gcp-03-469634fad568.cymbal_pets.pet_profiles
+
+[OK]    pet_profiles loaded.
+[OK]    All base tables loaded.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Step 4: Starting Cloud SQL instance provisioning (background)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[INFO]  Spawning background worker process (setup_sql.sh)...
+[INFO]  Cloud SQL background setup started (PID: 26919). Logs are written to /tmp/cloudsql_setup.log
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Step 5: Augmenting data with B2B mystery narrative
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[INFO]  Adding new columns to tables...
+Altered qwiklabs-gcp-03-469634fad568.cymbal_pets.customers
+
+Altered qwiklabs-gcp-03-469634fad568.cymbal_pets.orders
+
+Altered qwiklabs-gcp-03-469634fad568.cymbal_pets.products
+
+[INFO]  Adding column descriptions to clarify line vs unit price...
+Altered qwiklabs-gcp-03-469634fad568.cymbal_pets.order_items
+
+[OK]    Columns and descriptions added.
+[INFO]  Backfilling existing customers as 'Individual'...
+Number of affected rows: 92000
+
+[INFO]  Setting product costs (55-70% of price)...
+Number of affected rows: 206
+
+[INFO]  Fixing pet dietary needs with realistic values...
+Number of affected rows: 7667
+
+[OK]    Pet dietary needs fixed.
+[INFO]  Ensuring 100 B2B customers are present...
+Number of affected rows: 100
+
+[OK]    B2B customers ensured.
+[INFO]  Ensuring ~25,000 B2B-Wholesale orders are present...
+Number of affected rows: 25000
+
+[OK]    B2B orders ensured.
+[INFO]  Ensuring B2B order line items are present (2 items per order)...
+Number of affected rows: 50000
+
+[OK]    B2B order items ensured.
+[INFO]  Verifying AOV impact for January 2025...
+[INFO]  Exporting customer/pet/product data from BigQuery to GCS...
+[INFO]  Exporting customers from BigQuery to GCS...
+[OK]    customers exported to GCS.
+[INFO]  Exporting pet_profiles from BigQuery to GCS...
+[OK]    pet_profiles exported to GCS.
+[INFO]  Exporting products from BigQuery to GCS...
+[OK]    products exported to GCS.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Step 6: Uploading promotional event data to GCS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[OK]    Promotional data uploaded to gs://qwiklabs-gcp-03-469634fad568-cymbal-pets-raw/promo_events.json
+
+╔══════════════════════════════════════════════════════╗
+║   Base Setup complete!                               ║
+╚══════════════════════════════════════════════════════╝
+
+Your core BigQuery and GCS assets are ready.
+Cloud SQL is currently provisioning in the background and will be fully ready by Step 4.
+
+  BigQuery:   qwiklabs-gcp-03-469634fad568.cymbal_pets
+            ├── orders
+            └── order_items
+
+  GCS:        gs://qwiklabs-gcp-03-469634fad568-cymbal-pets-raw
+            └── promo_events.json
+
+Next: Open the Antigravity IDE and connect to project qwiklabs-gcp-03-469634fad568 to start the labimmediately!
+
+You can monitor the background database setup by running:
+  tail -f /tmp/cloudsql_setup.log
+
+To clean up when done: ./teardown.sh qwiklabs-gcp-03-469634fad568
+
+
+================================
+gcloud auth application-default login
+
+The environment variable [GOOGLE_APPLICATION_CREDENTIALS] is set to:
+  [/home/user1/projects/cline1/free-claude-code/sparkfuture22-gemini-57570022631d.json]
+Credentials will still be generated to the default location:
+  [/home/user1/.config/gcloud/application_default_credentials.json]
+To use these credentials, unset this environment variable before
+running your application.
+
+Do you want to continue (Y/n)?  y
+
+Your browser has been opened to visit:
+
+
+====
+ gcloud auth application-default login
+Your browser has been opened to visit:
+
+    https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=764086051850-6qr4p6gpi6hn506pt8ejuq83di341hur.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8085%2F&scope=openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fsqlservice.login&state=yzw1x7Tt1K3uCRfcoFLjZBHMXpsWLD&access_type=offline&code_challenge=RT8CfwBY8mzrNs5k5T-L_v_xZGabbsTh5R3djPFgTJU&code_challenge_method=S256
+
+
+Credentials saved to file: [/home/user1/.config/gcloud/application_default_credentials.json]
+
+These credentials will be used by any library that requests Application Default Credentials (ADC).
+WARNING: 
+Cannot add the project "sparkfuture22-gemini" to ADC as the quota project because the account in ADC doesnot have the "serviceusage.services.use" permission on this project. You might receive a "quota_exceeded"or "API not enabled" error. Run $ gcloud auth application-default set-quota-project to add a quota project
+
+
+====
+ gcloud config set project qwiklabs-gcp-01-606c61054e9e
+WARNING: Your active project does not match the quota project in your local Application Default Credentials file. This might result in unexpected quota issues.
+
+To update your Application Default Credentials quota project, use the `gcloud auth application-default set-quota-project` command.
+[environment: untagged] Read more to tag: g.co/cloud/project-env-tag.
+Updated property [core/project].
+
+===========================
+gcloud services list --enabled
+NAME                                      TITLE
+actions.googleapis.com                    Actions API
+analyticshub.googleapis.com               Analytics Hub API
+androiddeviceprovisioning.googleapis.com  Android Device Provisioning Partner API
+appengine.googleapis.com                  App Engine Admin API
+appengineflex.googleapis.com              App Engine Flexible Environment
+artifactregistry.googleapis.com           Artifact Registry API
+autoscaling.googleapis.com                Cloud Autoscaling API
+bigquery.googleapis.com                   BigQuery API
+bigqueryconnection.googleapis.com         BigQuery Connection API
+bigquerydatapolicy.googleapis.com         BigQuery Data Policy API
+bigquerydatatransfer.googleapis.com       BigQuery Data Transfer API
+bigquerymigration.googleapis.com          BigQuery Migration API
+bigqueryreservation.googleapis.com        BigQuery Reservation API
+bigquerystorage.googleapis.com            BigQuery Storage API
+bigtable.googleapis.com                   Cloud Bigtable API
+bigtableadmin.googleapis.com              Cloud Bigtable Admin API
+bigtabletableadmin.googleapis.com         Cloud Bigtable Table Admin API
+calendar-json.googleapis.com              Google Calendar API
+ces.googleapis.com                        Gemini Enterprise for Customer Experience API
+chat.googleapis.com                       Google Chat API
+cloudapis.googleapis.com                  Google Cloud APIs
+cloudasset.googleapis.com                 Cloud Asset API
+cloudbilling.googleapis.com               Cloud Billing API
+cloudbuild.googleapis.com                 Cloud Build API
+clouderrorreporting.googleapis.com        Error Reporting API
+cloudfunctions.googleapis.com             Cloud Functions API
+cloudkms.googleapis.com                   Cloud Key Management Service (KMS) API
+cloudlatencytest.googleapis.com           Cloud Network Performance Monitoring API
+cloudresourcemanager.googleapis.com       Cloud Resource Manager API
+cloudsecuritycompliance.googleapis.com    Cloud Security Compliance API
+cloudtasks.googleapis.com                 Cloud Tasks API
+cloudtrace.googleapis.com                 Cloud Trace API
+composer.googleapis.com                   Cloud Composer API
+compute.googleapis.com                    Compute Engine API
+contactcenterinsights.googleapis.com      Contact Center AI Insights API
+container.googleapis.com                  Kubernetes Engine API
+containeranalysis.googleapis.com          Container Analysis API
+containerfilesystem.googleapis.com        Container File System API
+containerregistry.googleapis.com          Container Registry API
+containerscanning.googleapis.com          Container Scanning API
+containerthreatdetection.googleapis.com   Container Threat Detection API
+dataflow.googleapis.com                   Dataflow API
+dataform.googleapis.com                   Dataform API
+dataplex.googleapis.com                   Cloud Dataplex API
+dataproc-control.googleapis.com           Cloud Dataproc Control API
+dataproc.googleapis.com                   Cloud Dataproc API
+dataprocrm.googleapis.com                 Dataproc Resource Manager API
+datastore.googleapis.com                  Cloud Datastore API
+deploymentmanager.googleapis.com          Cloud Deployment Manager V2 API
+dlp.googleapis.com                        Sensitive Data Protection (DLP)
+dns.googleapis.com                        Cloud DNS API
+drive.googleapis.com                      Google Drive API
+endpoints.googleapis.com                  Google Cloud Endpoints
+file.googleapis.com                       Cloud Filestore API
+firebasedynamiclinks.googleapis.com       Firebase Dynamic Links API
+firebaseinstallations.googleapis.com      Firebase Installations API
+firebaseremoteconfig.googleapis.com       Firebase Remote Config API
+firebaserules.googleapis.com              Firebase Rules API
+firestore.googleapis.com                  Cloud Firestore API
+gkebackup.googleapis.com                  Backup for GKE API
+gmail.googleapis.com                      Gmail API
+groupsmigration.googleapis.com            Groups Migration API
+groupssettings.googleapis.com             Groups Settings API
+iam.googleapis.com                        Identity and Access Management (IAM) API
+iamcredentials.googleapis.com             IAM Service Account Credentials API
+language.googleapis.com                   Cloud Natural Language API
+logging.googleapis.com                    Cloud Logging API
+maps-android-backend.googleapis.com       Maps SDK for Android
+maps-embed-backend.googleapis.com         Maps Embed API
+maps-ios-backend.googleapis.com           Maps SDK for iOS
+monitoring.googleapis.com                 Cloud Monitoring API
+networkconnectivity.googleapis.com        Network Connectivity API
+notebooksecurityscanner.googleapis.com    Notebook Security Scanner API
+oslogin.googleapis.com                    Cloud OS Login API
+people.googleapis.com                     People API
+pubsub.googleapis.com                     Cloud Pub/Sub API
+resourceviews.googleapis.com              Compute Engine Instance Groups API
+runtimeconfig.googleapis.com              Cloud Runtime Configuration API
+script.googleapis.com                     Apps Script API
+servicecontrol.googleapis.com             Service Control API
+servicemanagement.googleapis.com          Service Management API
+serviceusage.googleapis.com               Service Usage API
+sheets.googleapis.com                     Google Sheets API
+sourcerepo.googleapis.com                 Cloud Source Repositories API
+spanner.googleapis.com                    Cloud Spanner API
+speech.googleapis.com                     Cloud Speech-to-Text API
+sql-component.googleapis.com              Cloud SQL
+sqladmin.googleapis.com                   Cloud SQL Admin API
+storage-api.googleapis.com                Google Cloud Storage JSON API
+storage-component.googleapis.com          Cloud Storage
+storage.googleapis.com                    Cloud Storage API
+storagetransfer.googleapis.com            Storage Transfer API
+tasks.googleapis.com                      Google Tasks API
+telemetry.googleapis.com                  Telemetry API
+testing.googleapis.com                    Cloud Testing API
+toolresults.googleapis.com                Cloud Tool Results API
+translate.googleapis.com                  Cloud Translation API
+videointelligence.googleapis.com          Cloud Video Intelligence API
+vision.googleapis.com                     Cloud Vision API
+webrisk.googleapis.com                    Web Risk API
+websecurityscanner.googleapis.com         Web Security Scanner API
+youtubeanalytics.googleapis.com           YouTube Analytics API
+youtubereporting.googleapis.com           YouTube Reporting API
+
+========
+gcloud services list --enabled
+NAME                                      TITLE
+actions.googleapis.com                    Actions API
+aiplatform.googleapis.com                 Agent Platform API
+analyticshub.googleapis.com               Analytics Hub API
+androiddeviceprovisioning.googleapis.com  Android Device Provisioning Partner API
+appengine.googleapis.com                  App Engine Admin API
+appengineflex.googleapis.com              App Engine Flexible Environment
+artifactregistry.googleapis.com           Artifact Registry API
+autoscaling.googleapis.com                Cloud Autoscaling API
+biglake.googleapis.com                    Lakehouse API
+bigquery.googleapis.com                   BigQuery API
+bigqueryconnection.googleapis.com         BigQuery Connection API
+bigquerydatapolicy.googleapis.com         BigQuery Data Policy API
+bigquerydatatransfer.googleapis.com       BigQuery Data Transfer API
+bigquerymigration.googleapis.com          BigQuery Migration API
+bigqueryreservation.googleapis.com        BigQuery Reservation API
+bigquerystorage.googleapis.com            BigQuery Storage API
+bigtable.googleapis.com                   Cloud Bigtable API
+bigtableadmin.googleapis.com              Cloud Bigtable Admin API
+bigtabletableadmin.googleapis.com         Cloud Bigtable Table Admin API
+calendar-json.googleapis.com              Google Calendar API
+ces.googleapis.com                        Gemini Enterprise for Customer Experience API
+chat.googleapis.com                       Google Chat API
+cloudapis.googleapis.com                  Google Cloud APIs
+cloudasset.googleapis.com                 Cloud Asset API
+cloudbilling.googleapis.com               Cloud Billing API
+cloudbuild.googleapis.com                 Cloud Build API
+clouderrorreporting.googleapis.com        Error Reporting API
+cloudfunctions.googleapis.com             Cloud Functions API
+cloudkms.googleapis.com                   Cloud Key Management Service (KMS) API
+cloudlatencytest.googleapis.com           Cloud Network Performance Monitoring API
+cloudresourcemanager.googleapis.com       Cloud Resource Manager API
+cloudsecuritycompliance.googleapis.com    Cloud Security Compliance API
+cloudtasks.googleapis.com                 Cloud Tasks API
+cloudtrace.googleapis.com                 Cloud Trace API
+composer.googleapis.com                   Cloud Composer API
+compute.googleapis.com                    Compute Engine API
+contactcenterinsights.googleapis.com      Contact Center AI Insights API
+container.googleapis.com                  Kubernetes Engine API
+containeranalysis.googleapis.com          Container Analysis API
+containerfilesystem.googleapis.com        Container File System API
+containerregistry.googleapis.com          Container Registry API
+containerscanning.googleapis.com          Container Scanning API
+containerthreatdetection.googleapis.com   Container Threat Detection API
+datacatalog.googleapis.com                Google Cloud Data Catalog API
+dataflow.googleapis.com                   Dataflow API
+dataform.googleapis.com                   Dataform API
+dataplex.googleapis.com                   Cloud Dataplex API
+dataproc-control.googleapis.com           Cloud Dataproc Control API
+dataproc.googleapis.com                   Cloud Dataproc API
+dataprocrm.googleapis.com                 Dataproc Resource Manager API
+datastore.googleapis.com                  Cloud Datastore API
+deploymentmanager.googleapis.com          Cloud Deployment Manager V2 API
+discoveryengine.googleapis.com            Discovery Engine API
+dlp.googleapis.com                        Sensitive Data Protection (DLP)
+dns.googleapis.com                        Cloud DNS API
+drive.googleapis.com                      Google Drive API
+endpoints.googleapis.com                  Google Cloud Endpoints
+file.googleapis.com                       Cloud Filestore API
+firebasedynamiclinks.googleapis.com       Firebase Dynamic Links API
+firebaseinstallations.googleapis.com      Firebase Installations API
+firebaseremoteconfig.googleapis.com       Firebase Remote Config API
+firebaserules.googleapis.com              Firebase Rules API
+firestore.googleapis.com                  Cloud Firestore API
+gkebackup.googleapis.com                  Backup for GKE API
+gmail.googleapis.com                      Gmail API
+groupsmigration.googleapis.com            Groups Migration API
+groupssettings.googleapis.com             Groups Settings API
+iam.googleapis.com                        Identity and Access Management (IAM) API
+iamcredentials.googleapis.com             IAM Service Account Credentials API
+language.googleapis.com                   Cloud Natural Language API
+logging.googleapis.com                    Cloud Logging API
+maps-android-backend.googleapis.com       Maps SDK for Android
+maps-embed-backend.googleapis.com         Maps Embed API
+maps-ios-backend.googleapis.com           Maps SDK for iOS
+metastore.googleapis.com                  Dataproc Metastore API
+monitoring.googleapis.com                 Cloud Monitoring API
+networkconnectivity.googleapis.com        Network Connectivity API
+notebooks.googleapis.com                  Notebooks API
+notebooksecurityscanner.googleapis.com    Notebook Security Scanner API
+oslogin.googleapis.com                    Cloud OS Login API
+people.googleapis.com                     People API
+pubsub.googleapis.com                     Cloud Pub/Sub API
+resourceviews.googleapis.com              Compute Engine Instance Groups API
+runtimeconfig.googleapis.com              Cloud Runtime Configuration API
+script.googleapis.com                     Apps Script API
+secretmanager.googleapis.com              Secret Manager API
+servicecontrol.googleapis.com             Service Control API
+servicemanagement.googleapis.com          Service Management API
+servicenetworking.googleapis.com          Service Networking API
+serviceusage.googleapis.com               Service Usage API
+sheets.googleapis.com                     Google Sheets API
+sourcerepo.googleapis.com                 Cloud Source Repositories API
+spanner.googleapis.com                    Cloud Spanner API
+speech.googleapis.com                     Cloud Speech-to-Text API
+sql-component.googleapis.com              Cloud SQL
+sqladmin.googleapis.com                   Cloud SQL Admin API
+storage-api.googleapis.com                Google Cloud Storage JSON API
+storage-component.googleapis.com          Cloud Storage
+storage.googleapis.com                    Cloud Storage API
+storagetransfer.googleapis.com            Storage Transfer API
+tasks.googleapis.com                      Google Tasks API
+telemetry.googleapis.com                  Telemetry API
+testing.googleapis.com                    Cloud Testing API
+toolresults.googleapis.com                Cloud Tool Results API
+translate.googleapis.com                  Cloud Translation API
+videointelligence.googleapis.com          Cloud Video Intelligence API
+vision.googleapis.com                     Cloud Vision API
+webrisk.googleapis.com                    Web Risk API
+websecurityscanner.googleapis.com         Web Security Scanner API
+youtubeanalytics.googleapis.com           YouTube Analytics API
+youtubereporting.googleapis.com           YouTube Reporting API
+
+
+=====
+ gcloud projects describe qwiklabs-gcp-01-606c61054e9e
+createTime: '2026-10-20T20:31:21.581Z'
+labels:
+  fleet: gcpd
+lifecycleState: ACTIVE
+name: qwiklabs-gcp-01-606c61054e9e
+parent:
+  id: '9388141951'
+  type: folder
+projectId: qwiklabs-gcp-01-606c61054e9e
+projectNumber: '765234531964'

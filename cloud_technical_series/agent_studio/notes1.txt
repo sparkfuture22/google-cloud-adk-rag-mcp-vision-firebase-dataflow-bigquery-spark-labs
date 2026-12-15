@@ -1,0 +1,45 @@
+Get Started with Agent Studio
+https://explore.qwiklabs.com/classrooms/21902/labs/117501
+
+https://cloudonair.withgoogle.com/events/apac-cts-labs-onair-q4-2026/watch?talk=d2-t4
+https://cloudonair.withgoogle.com/events/apac-cts-labs-onair-q4-2026?utm_source=cloud_sfdc&utm_medium=email&utm_campaign=FY26-Q4-APAC-APA40163-onlineevent-er-cts-loa-281996&utm_content=apac_cts_labs_onair_fup_emails&utm_term=-&mkt_tok=ODA4LUdKVy0zMTQAAAGmAe4gssGa90E9EYGLdc_l01F94L1L2viO6yGQwxkUWEXnvDHgC1mlkmvgR3QjeFlzwxEfhzDbCSW171x8Aydy1NxNwOyauwRGWcWdWjpT9deZIzIIWawN
+
+
+
+
+export USER_EMAIL="student-03-fd0a90308929@qwiklabs.net"
+echo ${USER_EMAIL}
+export PROJECT_ID="qwiklabs-gcp-02-5741d24584ee"
+echo ${PROJECT_ID}
+
+
+password: 9d6kFS0UNCfI
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project ${PROJECT_ID}
+gcloud config set project ${PROJECT_ID}
+gcloud config get-value project
+
+#export REGION="europe-west1"
+export REGION=$(gcloud compute project-info describe \
+  --format="value(commonInstanceMetadata.items[google-compute-default-region])")
+echo ${REGION}
+
+export PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format="value(projectNumber)")
+echo ${PROJECT_NUMBER}
+
+
+gcloud projects list
+gcloud projects describe ${PROJECT_ID}
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'agent|dataproc|bigquery|compute|storage|composer'
+
+cd deploy_gke
+export BASE_DIR=$(pwd)
+echo ${BASE_DIR}
+cd ${BASE_DIR}
+

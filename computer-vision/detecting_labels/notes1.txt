@@ -1,0 +1,83 @@
+Detecting Labels, Faces, and Landmarks in Images with the Cloud Vision API
+https://www.skills.google/course_templates/18/labs/633132
+
+VISON API 
+It assigns labels to images and quickly classifies them into millions of predefined categories.
+ It detects objects and faces, reads printed and handwritten text, 
+ and builds valuable metadata into the image catalog.
+
+export BASE_DIR=$(pwd)
+echo $BASE_DIR
+export USER_EMAIL="student-02-086ae342213f@qwiklabs.net"
+export PROJECT_ID="qwiklabs-gcp-02-29da5a6a8ae5"
+echo $PROJECT_ID
+export REGION="us-east4"
+echo $REGION
+
+password: yrfEnS7sUrmA
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project $PROJECT_ID
+gcloud config set project $PROJECT_ID
+
+export PROJECT_NUMBER=$(gcloud projects describe "$PROJECT_ID" --format="value(projectNumber)")
+echo $PROJECT_NUMBER
+
+gcloud projects list
+gcloud projects describe $PROJECT_ID
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'dataproc|bigquery|compute|storage|composer'
+
+
+
+deactivate
+echo $VIRTUAL_ENV
+which python
+
+cd $BASE_DIR
+python -m venv vision_env
+source vision_env/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+
+pip list | grep -Ei "dotenv"
+pip list | wc -l
+
+export YOUR_IMAGE_BUCKET_NAME=${PROJECT_ID}_image_bucket
+
+gcloud storage buckets create gs://${YOUR_IMAGE_BUCKET_NAME} --location=${REGION}
+
+export API_KEY="AIzaSyASRE3l_7wkjvduxvvomiP0qr_wbNvE9J0"
+
+cd $BASE_DIR
+
+gcloud storage cp donuts.png gs://${YOUR_IMAGE_BUCKET_NAME}/
+curl -s -X POST -H "Content-Type: application/json" \
+--data-binary @request_label.json  \
+https://vision.googleapis.com/v1/images:annotate?key=${API_KEY} > response_label.json
+
+gcloud storage cp donuts.png gs://${YOUR_IMAGE_BUCKET_NAME}/
+curl -s -X POST -H "Content-Type: application/json" \
+--data-binary @request_web.json  \
+https://vision.googleapis.com/v1/images:annotate?key=${API_KEY} > response_web.json
+
+gcloud storage cp selfie.png gs://${YOUR_IMAGE_BUCKET_NAME}/
+curl -s -X POST -H "Content-Type: application/json" \
+--data-binary @request_face.json  \
+https://vision.googleapis.com/v1/images:annotate?key=${API_KEY} > response_face.json
+
+
+gcloud storage cp city.png gs://${YOUR_IMAGE_BUCKET_NAME}/
+curl -s -X POST -H "Content-Type: application/json" \
+--data-binary @request_landmark.json  \
+https://vision.googleapis.com/v1/images:annotate?key=${API_KEY} > response_landmark.json
+
+gcloud storage cp menu.jpg gs://${YOUR_IMAGE_BUCKET_NAME}/
+curl -s -X POST -H "Content-Type: application/json" \
+--data-binary @request_text.json  \
+https://vision.googleapis.com/v1/images:annotate?key=${API_KEY} > response_text.json
+

@@ -1,0 +1,126 @@
+Build an AI Agent and Configure an MCP Server on Cloud Run
+https://explore.qwiklabs.com/classrooms/21902
+https://cloudonair.withgoogle.com/events/apac-cts-labs-onair-q4-2026/watch?talk=d1-d6
+https://cloudonair.withgoogle.com/events/apac-cts-labs-onair-q4-2026?utm_source=cloud_sfdc&utm_medium=email&utm_campaign=FY26-Q4-APAC-APA40163-onlineevent-er-cts-loa-281996&utm_content=apac_cts_labs_onair_fup_emails&utm_term=-&mkt_tok=ODA4LUdKVy0zMTQAAAGmAe4gssGa90E9EYGLdc_l01F94L1L2viO6yGQwxkUWEXnvDHgC1mlkmvgR3QjeFlzwxEfhzDbCSW171x8Aydy1NxNwOyauwRGWcWdWjpT9deZIzIIWawN
+
+
+export USER_EMAIL="student-03-609a7cf1f463@qwiklabs.net"
+echo ${USER_EMAIL}
+export PROJECT_ID="qwiklabs-gcp-04-bb1f310e811c"
+echo ${PROJECT_ID}
+
+
+password: G6lfD9XCVXDZ
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project ${PROJECT_ID}
+gcloud config set project ${PROJECT_ID}
+gcloud config get-value project
+
+#export REGION="us-west1"
+export REGION=$(gcloud compute project-info describe \
+  --format="value(commonInstanceMetadata.items[google-compute-default-region])")
+echo ${REGION}
+
+export PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format="value(projectNumber)")
+echo ${PROJECT_NUMBER}
+
+
+
+gcloud services enable \
+    run.googleapis.com \
+    artifactregistry.googleapis.com \
+    cloudbuild.googleapis.com \
+    aiplatform.googleapis.com \
+    compute.googleapis.com
+
+gcloud projects list
+gcloud projects describe ${PROJECT_ID}
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'agent|dataproc|bigquery|compute|storage|composer'
+
+cd deploy_gke
+export BASE_DIR=$(pwd)
+echo ${BASE_DIR}
+cd ${BASE_DIR}
+
+
+
+export PATH=$PATH:~/.local/bin
+pip3 install -r requirements.txt --user
+pip3 check'
+python --version
+which python
+
+adk --version
+pip3 list --user | grep -Ei "adk|wiki|lang"
+pip show wikipedia
+
+export PROJECT_ID=$(gcloud config get-value project)
+export REGION=$(gcloud compute project-info describe \
+  --format="value(commonInstanceMetadata.items[google-compute-default-region])")
+export PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format="value(projectNumber)")
+export SERVICE_ACCOUNT="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
+
+echo ${PROJECT_ID}
+echo ${REGION}
+echo ${PROJECT_NUMBER}
+echo ${SERVICE_ACCOUNT}
+
+gcloud projects get-iam-policy $PROJECT_ID \
+  --flatten="bindings[].members" \
+  --format="table(bindings.role)" \
+  --filter="bindings.members:serviceAccount:$SERVICE_ACCOUNT AND bindings.role:roles/run.invoker"
+
+export MCP_SERVER_URL="https://zoo-mcp-server-${PROJECT_NUMBER}.${REGION}.run.app/mcp/"
+echo -e "\nMCP_SERVER_URL=${MCP_SERVER_URL}" >> .env
+export MODEL="gemini-3.8-flash"
+
+touch __init__.py
+
+# Verify the "Agent Platform User" role on your service account
+gcloud projects get-iam-policy $PROJECT_ID \
+  --flatten="bindings[].members" \
+  --format="table(bindings.role)" \
+  --filter="bindings.members:serviceAccount:$SERVICE_ACCOUNT AND bindings.role:roles/aiplatform.user"
+
+cd zoo_guide_agent
+# Run the deployment command
+adk deploy cloud_run \
+  --project=$PROJECT_ID \
+  --region=$REGION \
+  --service_name=zoo-tour-guide \
+  --with_ui \
+  .
+
+echo ${MODEL}
+echo ${MCP_SERVER_URL}
+gcloud run services update zoo-tour-guide \
+--region=$REGION \
+--no-invoker-iam-check \
+--update-labels=dev-tutorial=codelab-adk \
+--set-env-vars="MODEL=$MODEL,MCP_SERVER_URL=$MCP_SERVER_URL,GOOGLE_CLOUD_LOCATION=global"
+https://zoo-tour-guide-81995039327.us-west1.run.app
+
+#Once the agent has successfully been deployed to Cloud Run, it outputs the Service URL, 
+#which you can use to open it in a new browser tab.
+Hello
+##To test internal zoo knowledge:
+Where are the penguins located?
+
+#To test external general knowledge  (Wikipedia only):
+What is the average lifespan of a penguin in the wild?
+
+#To test combining internal and external data:
+What species are the penguins in our zoo, and what do they typically eat in the wild?
+Where are the lions and what do they eat in the wild?
+
+#About polar bears (testing for animals that might not be in the zoo):
+Do we have polar bears in this zoo?
+
+gcloud run services delete zoo-tour-guide --region=$REGION --quiet
+gcloud artifacts repositories delete cloud-run-source-deploy --location=$REGION --quiet

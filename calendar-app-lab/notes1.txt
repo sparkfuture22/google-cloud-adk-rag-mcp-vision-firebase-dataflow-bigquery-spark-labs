@@ -1,0 +1,122 @@
+gcloud services enable aiplatform.googleapis.com
+
+git clone https://github.com/gitrey/calendar-app-lab
+cd calendar-app-lab
+
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+echo 'export PATH="/home/user1/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+
+agy
+
+/config
+/model
+
+Explain this codebase to me, including its overall architecture, key dependencies, and the main entry points for the application.
+
+Setup a local virtual environment and run this app locally.
+
+/tasks
+
+Add detailed docstrings to all files.
+
+Update .gitignore: add __pycache__ and .venv folders.
+
+/diff
+
+/goal Generate unit tests for @calendar.py
+
+/goal Are there any bugs in the conversion logic? Check if negative numbers are handled properly.
+
+/plan Refactor UI to use Bootstrap library
+
+#Review implementation plan with /artifact command:
+/artifact
+
+Start the application
+
+/goal Implement error handling to display an error page when issues occur.
+
+#agy prompt "Write a Python script that fetches Bengaluru weather data"
+#agy goal "Build a working Python pipeline that fetches Bengaluru weather data and stores it in DuckDB"
+
+/goal Store requests in memory and create a page to display conversion history. Add links on all pages to view the history.
+
+/context
+
+/grill-me Refactor UI to use Bootstrap library
+
+/goal Analyze README.md file and update it with latest codebase changes.
+
+! git status
+! ls -al
+
+#terminal
+echo '{
+    "mcpServers": {
+        "context7": {
+            "serverURL": "https://mcp.context7.com/mcp"
+        }
+    }
+}' > ~/.gemini/antigravity-cli/mcp_config.json
+
+{
+    "mcpServers": {
+        "Snyk Security Scanner": {
+            "command": "snyk",
+            "args": [
+                "mcp",
+                "-t",
+                "stdio",
+                "--experimental"
+            ],
+            "env": {}
+        },
+        "atlassian": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-remote",
+                "https://mcp.atlassian.com/v1/sse"
+            ]
+        },
+        "playwright": {
+            "command": "npx",
+            "args": [
+                "@playwright/mcp@latest"
+            ]
+        },
+        "github": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-github"
+            ],
+            "env": {
+                "GITHUB_PERSONAL_ACCESS_TOKEN": "******"
+            }
+        }
+    }
+}
+
+
+/mcp
+
+Use context7 tools to look up how to implement flex grid in react mui library 
+
+agy --add-dir . --prompt "Explain the architecture of this codebase" --dangerously-skip-permissions
+
+
+agy --add-dir . --prompt-interactive "Explain the architecture of this codebase"
+
+
+
+/skills
+
+/hooks
+
+
+agy goal --model gemini-3-flash "Write a Python script to add 6 numbers using *args"
+
+
+

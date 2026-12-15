@@ -1,0 +1,33 @@
+antigravity CLI installed successfully at /home/user1/.local/bin/agy
+
+sparkfuture22-gemini
+
+ write a python function to add 4 numbers using *args
+
+ gcloud storage cp -r gs://YOUR_GCP_PROJECT_ID-bucket/* .
+
+gcloud storage cp -r gs://qwiklabs-gcp-03-eeb97fc386a0-bucket/* .
+
+cd ~/adk_multiagent_systems
+cat << EOF > parent_and_subagents/.env
+GOOGLE_GENAI_USE_VERTEXAI=TRUE
+GOOGLE_CLOUD_PROJECT=qwiklabs-gcp-03-eeb97fc386a0
+GOOGLE_CLOUD_LOCATION=global
+MODEL=gemini-2.5-flash
+EOF
+
+cd ~/adk_multiagent_systems
+adk run parent_and_subagents
+
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev"
+
+
+zip -r ~/adk_multiagent_systems.zip ~/adk_multiagent_systems
+
+zip -r ~/adk_utils.zip ~/adk_utils
+
+Create a bucket: gcloud storage buckets create my-bucket-123 --location=US
+
+Copy folder: gcloud storage cp -r ~/your_lab_folder gs://my-bucket-123/
+
+Access bucket via Google Cloud Console → Storage

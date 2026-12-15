@@ -1,0 +1,97 @@
+Capture and Explore Data Updates with Data Lineage and OpenLineage in Knowledge Catalog
+https://explore.qwiklabs.com/classrooms/21902/labs/117502
+
+https://cloudonair.withgoogle.com/events/apac-cts-labs-onair-q4-2026/watch?talk=d2-t6
+https://cloudonair.withgoogle.com/events/apac-cts-labs-onair-q4-2026?utm_source=cloud_sfdc&utm_medium=email&utm_campaign=FY26-Q4-APAC-APA40163-onlineevent-er-cts-loa-281996&utm_content=apac_cts_labs_onair_fup_emails&utm_term=-&mkt_tok=ODA4LUdKVy0zMTQAAAGmAe4gssGa90E9EYGLdc_l01F94L1L2viO6yGQwxkUWEXnvDHgC1mlkmvgR3QjeFlzwxEfhzDbCSW171x8Aydy1NxNwOyauwRGWcWdWjpT9deZIzIIWawN
+
+
+
+
+export USER_EMAIL="student-03-ab4d2fa0629f@qwiklabs.net"
+echo ${USER_EMAIL}
+export PROJECT_ID="qwiklabs-gcp-02-d5671df8b120"
+echo ${PROJECT_ID}
+
+
+password: tCX6qv2GqOGB
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project ${PROJECT_ID}
+gcloud config set project ${PROJECT_ID}
+gcloud config get-value project
+
+#export REGION="europe-west1"
+export REGION=$(gcloud compute project-info describe \
+  --format="value(commonInstanceMetadata.items[google-compute-default-region])")
+echo ${REGION}
+
+export PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format="value(projectNumber)")
+echo ${PROJECT_NUMBER}
+
+gcloud services enable datalineage.googleapis.com
+gcloud services enable dataplex.googleapis.com
+gcloud services disable dataproc.googleapis.com --force
+gcloud services enable dataproc.googleapis.com
+
+
+gcloud projects list
+gcloud projects describe ${PROJECT_ID}
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'agent|dataproc|bigquery|compute|storage|composer'
+
+cd data_lineage_knowledge_catalog
+export BASE_DIR=$(pwd)
+echo ${BASE_DIR}
+cd ${BASE_DIR}
+
+gcloud config set dataproc/region $REGION
+gcloud config set compute/region $REGION
+
+export BUCKET_NAME="${PROJECT_ID}-bucket"
+gcloud storage buckets create gs://$BUCKET_NAME --location=$REGION
+
+gcloud storage cp -r gs://spls/gsp1346/scripts .
+
+cd scripts
+ls -la *.py
+
+gcloud compute networks subnets update default --region=$REGION  --enable-private-ip-google-access
+
+cd scripts
+#Runtime version 2.2.93
+gcloud dataproc batches submit pyspark qwiklabs_bank_10.py \
+    --region=$REGION \
+    --properties=spark.dataproc.lineage.enabled=true \
+    --deps-bucket=$BUCKET_NAME
+
+gcloud dataproc batches submit --project qwiklabs-gcp-02-d5671df8b120 --region europe-west1 pyspark --batch db4ff32ad3bb4a4d9e67240d31d24733 gs://qwiklabs-gcp-02-d5671df8b120-bucket/dependencies/qwiklabs_bank_10.py --version 2.2.93 --service-account 264019137290-compute@developer.gserviceaccount.com --properties spark.dataproc.lineage.enabled=true,spark.dataproc.engine=default,spark.dataproc.lightningEngine.runtime=default,spark.executor.instances=2,spark.driver.cores=4,spark.driver.memory=9600m,spark.executor.cores=4,spark.executor.memory=9600m,spark.dynamicAllocation.executorAllocationRatio=0.3,spark.app.name=projects/qwiklabs-gcp-02-d5671df8b120/locations/europe-west1/batches/db4ff32ad3bb4a4d9e67240d31d24733,spark.dataproc.scaling.version=2,spark.dataproc.autotuning.cohortId=b8bbe04e-dc0e-489d-a1d0-46ba16c0c2a2
+
+bigquery:qwiklabs-gcp-02-d5671df8b120.qwiklabs_bank.ATM_Transaction_Raw
+
+alias gcurl='curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json"'
+
+gcurl -X POST https://datalineage.googleapis.com/v1/projects/qwiklabs-gcp-02-d5671df8b120/locations/europe-west1:searchLinks -d "$(cat <<EOF
+{
+"source": { "fullyQualifiedName": "bigquery:qwiklabs-gcp-02-d5671df8b120.qwiklabs_bank.ATM_Transaction_Raw"
+}
+}
+EOF
+)"
+
+gcurl -X POST https://datalineage.googleapis.com/v1/projects/qwiklabs-gcp-02-d5671df8b120/locations/europe-west1:searchLinks -d "$(cat <<EOF
+{
+"source": { "fullyQualifiedName": "bigquery:qwiklabs-gcp-02-d5671df8b120.qwiklabs_bank.ATM_Transaction_Parsed"
+}
+}
+EOF
+)"
+
+gcurl -X GET https://dataplex.googleapis.com/v1/projects/264019137290/locations/europe-west1/entryGroups/@bigquery/entries/bigquery.googleapis.com/projects/qwiklabs-gcp-02-d5671df8b120/datasets/qwiklabs_bank/tables/ATM_Transaction_Fact?view=ALL
+
+
+
+

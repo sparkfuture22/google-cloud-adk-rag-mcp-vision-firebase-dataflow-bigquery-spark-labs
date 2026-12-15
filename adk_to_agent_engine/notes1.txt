@@ -1,0 +1,53 @@
+export PATH=$PATH:"/home/${USER}/.local/bin"
+python3 -m pip install -r adk_to_agent_engine/requirements.txt
+
+cd ~/adk_to_agent_engine
+cat << EOF > .env
+GOOGLE_GENAI_USE_VERTEXAI=TRUE
+GOOGLE_CLOUD_PROJECT=qwiklabs-gcp-04-739425beb0ce
+GOOGLE_CLOUD_LOCATION=us-central1
+MODEL=gemini-2.5-flash
+EOF
+
+cp .env transcript_summarization_agent/.env
+
+#transcript_summarization_agent/requirements.txt
+google-cloud-aiplatform[agent_engines,adk] == 1.156.0
+cloudpickle == 3.1.2
+fire==0.7.0
+
+adk deploy agent_engine transcript_summarization_agent \
+--display_name "Transcript Summarizer" \
+--region us-central1 \
+--staging_bucket gs://qwiklabs-gcp-04-739425beb0ce-bucket
+
+cd ~/adk_to_agent_engine
+python3 agent_engine_utils.py list
+Transcript Summarizer
+projects/908483748462/locations/us-central1/reasoningEngines/7263467821332430848
+
+
+
+
+
+qwiklabs-gcp-04-739425beb0ce
+
+Email
+qwiklabs-gcp-04-739425beb0ce@qwiklabs-gcp-04-739425beb0ce.iam.gserviceaccount.com
+
+Unique ID
+
+103082077335484494345
+
+agent_id
+=========
+qwiklabs-gcp-04-739425beb0ce@qwiklabs-gcp-04-739425beb0ce.iam.gserviceaccount.com
+
+cd ~/adk_to_agent_engine/transcript_summarization_agent
+python3 query_agent_engine.py
+
+
+cd ~/adk_to_agent_engine
+python3 agent_engine_utils.py delete projects/908483748462/locations/us-central1/reasoningEngines/7263467821332430848
+
+zip -r ~/adk_to_agent_engine.zip ~/adk_to_agent_engine

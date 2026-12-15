@@ -1,0 +1,9 @@
+{
+    "workbench.editorAssociations": {
+        "*.pdf": "pdf.preview"
+    },
+    "files.associations": {
+        "*.pdf": "pdf"
+    },
+    "python-envs.defaultEnvManager": "ms-python.python:system"
+}

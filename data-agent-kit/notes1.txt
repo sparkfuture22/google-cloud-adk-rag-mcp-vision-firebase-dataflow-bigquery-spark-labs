@@ -1,0 +1,192 @@
+gcloud components update
+
+python -m pip install starter-pack==0.1.4
+
+gcloud version
+Google Cloud SDK 590.0.1
+dbt --version
+
+grep -E '"(name|displayName|version)"' /home/user1/.vscode-server/extensions/googlecloudtools.datacloud-*/package.json | head -n 6
+The installed Google Cloud Data Agent Kit VS Code extension is version 1.1.2 (googlecloudtools.datacloud).
+
+Calling any remote MCP server requires the roles/mcp.toolUser permission on your identity or impersonated service account.
+
+student-01-c9c2e13f0cbc@qwiklabs.net
+MxwHgU8g1rBC
+export PROJECT_ID=qwiklabs-project-id
+us-central1
+
+europe-west1
+
+bigquery
+$PROJECT_ID.cymbal_pets
+
+unset GOOGLE_APPLICATION_CREDENTIALS
+#qwiklabs
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+
+gcloud auth login --no-launch-browser
+
+gcloud auth list
+gcloud projects list
+gcloud auth application-default set-quota-project $PROJECT_ID
+gcloud config set project $PROJECT_ID
+Credentials saved to file: [/home/user1/.config/gcloud/application_default_credentials.json]
+
+gcloud config set account student-01-c9c2e13f0cbc@qwiklabs.net
+gcloud config get-value project
+gcloud config list
+gcloud services list --enabled
+gcloud projects describe $PROJECT_ID
+
+gcloud iam service-accounts list
+DISPLAY NAME                            EMAIL                 DISABLED
+Qwiklabs User Service Account           $PROJECT_ID@$PROJECT_ID.iam.gserviceaccount.com  False
+Compute Engine default service account  765234531964-compute@developer.gserviceaccount.com                 False
+
+gcloud iam service-accounts create dak-readonly \
+  --display-name="DAK Read Only"
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="serviceAccount:dak-readonly@$PROJECT_ID.iam.gserviceaccount.com" \
+  --role="roles/bigquery.dataViewer"
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="serviceAccount:dak-readonly@$PROJECT_ID.iam.gserviceaccount.com" \
+  --role="roles/bigquery.jobUser"
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="serviceAccount:dak-readonly@$PROJECT_ID.iam.gserviceaccount.com" \
+  --role="roles/storage.objectViewer"
+gcloud iam service-accounts keys create key.json \
+  --iam-account=dak-readonly@$PROJECT_ID.iam.gserviceaccount.com
+export GOOGLE_APPLICATION_CREDENTIALS=$PWD/key.json
+gcloud auth application-default print-access-token
+
+
+==========================================================================
+Many organizations disable service account keys. 
+In that case, impersonate the service account:
+# 1. Create the service account
+gcloud iam service-accounts create dak-readonly \
+  --display-name="DAK Read Only"
+
+# 2. Grant BigQuery read permissions
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="serviceAccount:dak-readonly@$PROJECT_ID.iam.gserviceaccount.com" \
+  --role="roles/bigquery.dataViewer"
+
+# 3. Allow query execution (often needed for SELECTs)
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="serviceAccount:dak-readonly@$PROJECT_ID.iam.gserviceaccount.com" \
+  --role="roles/bigquery.jobUser"
+
+# 4. Allow your user account to impersonate the service account
+gcloud iam service-accounts add-iam-policy-binding \
+  dak-readonly@$PROJECT_ID.iam.gserviceaccount.com \
+  --member="user:your.email@example.com" \
+  --role="roles/iam.serviceAccountTokenCreator"
+
+# 5. Login as yourself
+gcloud auth login --no-launch-browser
+
+# 6. Enable impersonation
+gcloud config set auth/impersonate_service_account \
+  dak-readonly@$PROJECT_ID.iam.gserviceaccount.com
+
+# 7. Create/refresh ADC credentials
+gcloud auth application-default login --no-launch-browser
+
+# 8. Set quota project
+gcloud auth application-default set-quota-project $PROJECT_ID
+
+# 9. Verify impersonation
+gcloud config get-value auth/impersonate_service_account
+
+# 10. Verify active identities
+gcloud auth list
+
+# 11. Verify configuration
+gcloud config list
+
+# 12. Verify IAM bindings
+gcloud projects get-iam-policy $PROJECT_ID \
+  --flatten="bindings[].members" \
+  --filter="bindings.members:dak-readonly"
+==========================================================================
+
+
+git clone --filter=blob:none --no-checkout https://github.com/GoogleCloudPlatform/devrel-demos.git
+cd devrel-demos
+git sparse-checkout init --cone
+git sparse-checkout set codelabs/agentic-data-labs
+git checkout main
+cd codelabs/agentic-data-labs/
+cd devrel-demos/codelabs/agentic-data-labs
+
+cd devrel-demos/codelabs/agentic-data-labs/scripts
+chmod +x setup.py setup_sql.py teardown.py
+python3 setup.py --vscode
+set -o pipefail
+python3 -u setup_sql.py --airflow-only 2>&1 | tee -a /tmp/cloudsql_setup.log
+watch -n 2  "gcloud composer environments describe cymbal-airflow \
+  --project=$PROJECT_ID \
+  --location=us-central1 \
+  --format='value(state)'"
+
+select * from customers limit 1;
+
+
+/mcp list
+
+
+chmod +x setup.sh setup_sql.sh teardown.sh
+./setup.sh
+
+cd devrel-demos/codelabs/agentic-data-labs/scripts
+chmod +x teardown.py
+python3 teardown.py
+chmod +x teardown.sh
+./teardown.sh
+
+bq ls
+
+tail -f /tmp/cloudsql_setup.log
+
+#gcloud storage cp -r gs://sample-data-and-media/cymbal-pets .
+gcloud storage cp -r gs://sample-data-and-media/cymbal-pets/parquet .
+gcloud storage cp -r gs://$PROJECT_ID-cymbal-pets-raw .
+du -sh parquet
+
+gcloud storage ls gs://$PROJECT_ID-cymbal-pets-raw/export
+
+gcloud services enable \
+    iam.googleapis.com \
+    dataplex.googleapis.com \
+    datacatalog.googleapis.com \
+    discoveryengine.googleapis.com \
+    bigqueryconnection.googleapis.com \
+    bigquery.googleapis.com \
+    biglake.googleapis.com \
+    dataproc.googleapis.com \
+    dataflow.googleapis.com \
+    pubsub.googleapis.com \
+    metastore.googleapis.com \
+    dataform.googleapis.com \
+    notebooks.googleapis.com \
+    aiplatform.googleapis.com \
+    cloudresourcemanager.googleapis.com \
+    servicenetworking.googleapis.com \
+    serviceusage.googleapis.com \
+    secretmanager.googleapis.com \
+    storage.googleapis.com \
+	  sqladmin.googleapis.com \
+    composer.googleapis.com \
+    geminidataanalytics.googleapis.com
+
+
+
+
+The script will display all the resources it plans to delete and ask for confirmation before proceeding:
+Cloud SQL instance (cymbal-pets-ops): All tables
+BigQuery datasets (cymbal_pets, dbt_marts): All tables and models
+Cloud Storage bucket (gs://$PROJECT_ID-cymbal-pets-raw)
+BigQuery connection (cymbal-pets-cloudsql)

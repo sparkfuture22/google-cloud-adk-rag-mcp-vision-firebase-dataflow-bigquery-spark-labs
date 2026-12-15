@@ -1,0 +1,16 @@
+adk --version
+
+GOOGLE_API_KEY
+AQ.Ab8RN6K72E-2oUvcoK7lNhpu5Cdinu_jnOLiKwOAThS_BVu09w
+
+mkdir adk-workspace
+cd adk-workspace
+adk create my_first_agent
+
+adk create google_aistudio_agent
+
+adk create --type=config yaml_agent
+
+
+adk run my_first_agent
+adk web --reload_agents

@@ -1,0 +1,45 @@
+zip -r ~/adk_utils.zip ~/adk_utils
+
+cat <<'EOF' > .customize_environment
+# Set up HashiCorp repository and install Terraform
+wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt update && sudo apt install -y terraform
+EOF
+bash .customize_environment
+
+terraform version
+
+instance.tf
+=======
+resource "google_compute_instance" "default" {
+  project      = "qwiklabs-gcp-02-11584207bb2f"
+  zone         = "us-central1-f"
+  name         = "terraform"
+  machine_type = "e2-medium"
+  boot_disk {
+    initialize_params {
+      image = "debian-12"
+    }
+  }
+  network_interface {
+    network = "default"
+    access_config {
+    }
+  }
+}
+
+terraform init
+terraform fmt
+
+terraform plan
+
+gcloud auth list
+gcloud config list project
+
+terraform apply
+
+
+terraform show
+
+terraform destroy

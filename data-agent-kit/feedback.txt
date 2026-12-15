@@ -1,0 +1,62 @@
+7.
+For what tasks are you using the Data Agent Kit? (select all that apply) *
+
+Querying and Exploring Data with Natural Language
+
+Automating Pipelines and Notebooks
+
+Running Machine Learning and Forecasting
+
+Diagnosing and Fixing Errors Inline
+
+Browsing data catalogs, inspecting job logs, and overseeing cloud workflows without having to leave my IDE
+
+Other
+
+Which of the following areas represents your primary area of responsibility at work? *
+By "primary area" we mean the area you spend most time on relative to other areas. If none of the areas listed apply, please select "other" with a brief description.
+
+
+Application Development (this includes, but not limited to: writing application code, troubleshooting & fixing application issues etc.)
+
+Database Administration (this includes, but not limited to: creating database instances, monitoring database performance, connecting database to apps / services etc.)
+
+Data Movement / Processing (this includes, but not limited to: planning, building or monitoring data pipelines, performing data transformation, architecting / planning data strategy, etc.)
+
+Data Analytics (this includes, but not limited to: writing / running queries in data warehouse / database, cleaning data for analysis, data exploration and analysis, statistical tests, etc.)
+
+Business Intelligence (this includes, but not limited to: generating and maintaining reports & dashboards, building data visualizations, connecting BI tools to data sources, etc.)
+
+ML Development (this includes, but not limited to: (this includes, but not limited to: creating, training and deploying AI/ML models, tracking model performance)
+
+Data Security & Governance (this includes, but not limited to: establishing appropriate permissions and authentication practices, defining org policies, etc.)
+
+I recently completed both the Orchestrate Workflows with the Data Agent Kit course and the Analytics with the Data Agent Kit and Antigravity IDE codelab. 
+I have also earned multiple Google Skills badges for hands-on work with Google Cloud, generative AI, and agent technologies, 
+along with Confluent Flink and Kafka certifications.
+As a senior data engineer with batch and real-time streaming experience using Spark, Flink, Kafka, Trino, and Iceberg, 
+I can provide practical feedback on applying agent workflows to data exploration, data transformation, SQL generation, 
+analytics, data cleaning, and building or debugging data pipelines. 
+I also have hands-on experience with Google ADK, multi-agent systems, MCP tools, RAG, and agent deployment 
+using Agent Engine and Cloud Run. 
+This allows me to evaluate the Data Agent Kit from both a data-platform and an agent-development perspective.
+
+
+
+
+I recently completed the Orchestrate Workflows with the Data Agent Kit course 
+and the Analytics with the Data Agent Kit and Antigravity IDE codelab.
+As a senior data engineer with batch and real-time streaming experience using Spark, Flink, Kafka, Trino, and Iceberg
+plus hands-on experience with Google ADK, MCP, RAG, multi-agent systems, and Agent Engine/Cloud Run deployment, 
+along with Google Skills badges and Confluent Flink/Kafka certifications, 
+so I can evaluate the Data Agent Kit from both data-platform and agent-development perspectives
+ 
+I recently completed the Orchestrate Workflows with the Data Agent Kit course 
+and the Analytics with the Data Agent Kit and Antigravity IDE codelab.
+As a senior data engineer with batch and real-time streaming experience using Spark, Flink, Kafka, Trino, and Iceberg
+plus hands-on experience with Google ADK, MCP, RAG, multi-agent systems, and Agent Engine/Cloud Run deployment, 
+along with Google Skills badges and Confluent Flink/Kafka certifications 
+I can evaluate the Data Agent Kit from both data-platform and agent-development perspectives
+
+I completed the Data Agent Kit course and codelab. With expertise in Iceberg, Spark, Trino, Flink, Kafka, ADK, MCP
+and RAG, plus Google Skills badges and Confluent certificate, I can evaluate the Data Agent Kit from both data-platform and agent-dev perspectives

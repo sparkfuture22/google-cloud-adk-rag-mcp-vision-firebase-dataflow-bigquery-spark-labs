@@ -1,0 +1,1038 @@
+{
+  "responses": [
+    {
+      "faceAnnotations": [
+        {
+          "boundingPoly": {
+            "vertices": [
+              {
+                "x": 667,
+                "y": 318
+              },
+              {
+                "x": 760,
+                "y": 318
+              },
+              {
+                "x": 760,
+                "y": 426
+              },
+              {
+                "x": 667,
+                "y": 426
+              }
+            ]
+          },
+          "fdBoundingPoly": {
+            "vertices": [
+              {
+                "x": 675,
+                "y": 342
+              },
+              {
+                "x": 752,
+                "y": 342
+              },
+              {
+                "x": 752,
+                "y": 418
+              },
+              {
+                "x": 675,
+                "y": 418
+              }
+            ]
+          },
+          "landmarks": [
+            {
+              "type": "LEFT_EYE",
+              "position": {
+                "x": 692.53375,
+                "y": 373.07623,
+                "z": -0.00063610077
+              }
+            },
+            {
+              "type": "RIGHT_EYE",
+              "position": {
+                "x": 717.42316,
+                "y": 372.76913,
+                "z": -9.799635
+              }
+            },
+            {
+              "type": "LEFT_OF_LEFT_EYEBROW",
+              "position": {
+                "x": 685.1486,
+                "y": 365.95218,
+                "z": 5.1436453
+              }
+            },
+            {
+              "type": "RIGHT_OF_LEFT_EYEBROW",
+              "position": {
+                "x": 696.86993,
+                "y": 369.00327,
+                "z": -7.50564
+              }
+            },
+            {
+              "type": "LEFT_OF_RIGHT_EYEBROW",
+              "position": {
+                "x": 708.817,
+                "y": 366.51074,
+                "z": -12.164993
+              }
+            },
+            {
+              "type": "RIGHT_OF_RIGHT_EYEBROW",
+              "position": {
+                "x": 726.45953,
+                "y": 367.08438,
+                "z": -11.2387295
+              }
+            },
+            {
+              "type": "MIDPOINT_BETWEEN_EYES",
+              "position": {
+                "x": 701.6763,
+                "y": 373.58865,
+                "z": -9.7504635
+              }
+            },
+            {
+              "type": "NOSE_TIP",
+              "position": {
+                "x": 697.01,
+                "y": 387.93457,
+                "z": -15.680602
+              }
+            },
+            {
+              "type": "UPPER_LIP",
+              "position": {
+                "x": 701.72064,
+                "y": 398.98956,
+                "z": -9.953976
+              }
+            },
+            {
+              "type": "LOWER_LIP",
+              "position": {
+                "x": 699.9918,
+                "y": 405.9941,
+                "z": -7.6492605
+              }
+            },
+            {
+              "type": "MOUTH_LEFT",
+              "position": {
+                "x": 690.706,
+                "y": 401.02356,
+                "z": 1.3047347
+              }
+            },
+            {
+              "type": "MOUTH_RIGHT",
+              "position": {
+                "x": 716.9818,
+                "y": 400.71045,
+                "z": -7.6950445
+              }
+            },
+            {
+              "type": "MOUTH_CENTER",
+              "position": {
+                "x": 700.6091,
+                "y": 402.16705,
+                "z": -7.8112817
+              }
+            },
+            {
+              "type": "NOSE_BOTTOM_RIGHT",
+              "position": {
+                "x": 709.8504,
+                "y": 390.99734,
+                "z": -9.660232
+              }
+            },
+            {
+              "type": "NOSE_BOTTOM_LEFT",
+              "position": {
+                "x": 696.2695,
+                "y": 391.79318,
+                "z": -4.369343
+              }
+            },
+            {
+              "type": "NOSE_BOTTOM_CENTER",
+              "position": {
+                "x": 701.8083,
+                "y": 393.1988,
+                "z": -10.37837
+              }
+            },
+            {
+              "type": "LEFT_EYE_TOP_BOUNDARY",
+              "position": {
+                "x": 691.8307,
+                "y": 370.21964,
+                "z": -1.3833487
+              }
+            },
+            {
+              "type": "LEFT_EYE_RIGHT_CORNER",
+              "position": {
+                "x": 697.87506,
+                "y": 374.56006,
+                "z": -2.0245419
+              }
+            },
+            {
+              "type": "LEFT_EYE_BOTTOM_BOUNDARY",
+              "position": {
+                "x": 691.73157,
+                "y": 375.5266,
+                "z": 0.000991106
+              }
+            },
+            {
+              "type": "LEFT_EYE_LEFT_CORNER",
+              "position": {
+                "x": 687.1316,
+                "y": 372.3076,
+                "z": 4.386953
+              }
+            },
+            {
+              "type": "RIGHT_EYE_TOP_BOUNDARY",
+              "position": {
+                "x": 717.70404,
+                "y": 370.2195,
+                "z": -11.451441
+              }
+            },
+            {
+              "type": "RIGHT_EYE_RIGHT_CORNER",
+              "position": {
+                "x": 723.6308,
+                "y": 373.71008,
+                "z": -9.724733
+              }
+            },
+            {
+              "type": "RIGHT_EYE_BOTTOM_BOUNDARY",
+              "position": {
+                "x": 717.47424,
+                "y": 374.98648,
+                "z": -10.018677
+              }
+            },
+            {
+              "type": "RIGHT_EYE_LEFT_CORNER",
+              "position": {
+                "x": 711.88025,
+                "y": 372.93814,
+                "z": -7.7018356
+              }
+            },
+            {
+              "type": "LEFT_EYEBROW_UPPER_MIDPOINT",
+              "position": {
+                "x": 690.31866,
+                "y": 365.28296,
+                "z": -2.8373427
+              }
+            },
+            {
+              "type": "RIGHT_EYEBROW_UPPER_MIDPOINT",
+              "position": {
+                "x": 716.9195,
+                "y": 364.3252,
+                "z": -13.342477
+              }
+            },
+            {
+              "type": "LEFT_EAR_TRAGION",
+              "position": {
+                "x": 684.66235,
+                "y": 376.34247,
+                "z": 36.819935
+              }
+            },
+            {
+              "type": "RIGHT_EAR_TRAGION",
+              "position": {
+                "x": 749.42206,
+                "y": 381.53357,
+                "z": 13.733242
+              }
+            },
+            {
+              "type": "FOREHEAD_GLABELLA",
+              "position": {
+                "x": 701.76263,
+                "y": 367.65872,
+                "z": -10.585409
+              }
+            },
+            {
+              "type": "CHIN_GNATHION",
+              "position": {
+                "x": 700.8562,
+                "y": 421.1613,
+                "z": -3.4906185
+              }
+            },
+            {
+              "type": "CHIN_LEFT_GONION",
+              "position": {
+                "x": 686.9343,
+                "y": 402.606,
+                "z": 25.6598
+              }
+            },
+            {
+              "type": "CHIN_RIGHT_GONION",
+              "position": {
+                "x": 735.7582,
+                "y": 405.48743,
+                "z": 7.6990232
+              }
+            },
+            {
+              "type": "LEFT_CHEEK_CENTER",
+              "position": {
+                "x": 686.4293,
+                "y": 389.36783,
+                "z": 5.4577856
+              }
+            },
+            {
+              "type": "RIGHT_CHEEK_CENTER",
+              "position": {
+                "x": 723.5116,
+                "y": 390.39578,
+                "z": -8.5315
+              }
+            }
+          ],
+          "rollAngle": 0.713881,
+          "panAngle": -21.688194,
+          "tiltAngle": -4.1738033,
+          "detectionConfidence": 0.96875,
+          "landmarkingConfidence": 0.434972,
+          "underExposedLikelihood": "VERY_UNLIKELY",
+          "blurredLikelihood": "VERY_UNLIKELY",
+          "headwearLikelihood": "VERY_LIKELY"
+        },
+        {
+          "boundingPoly": {
+            "vertices": [
+              {
+                "x": 79,
+                "y": 418
+              },
+              {
+                "x": 464,
+                "y": 418
+              },
+              {
+                "x": 464,
+                "y": 866
+              },
+              {
+                "x": 79,
+                "y": 866
+              }
+            ]
+          },
+          "fdBoundingPoly": {
+            "vertices": [
+              {
+                "x": 115,
+                "y": 507
+              },
+              {
+                "x": 428,
+                "y": 507
+              },
+              {
+                "x": 428,
+                "y": 820
+              },
+              {
+                "x": 115,
+                "y": 820
+              }
+            ]
+          },
+          "landmarks": [
+            {
+              "type": "LEFT_EYE",
+              "position": {
+                "x": 210.41689,
+                "y": 636.1301,
+                "z": 6.8984926e-05
+              }
+            },
+            {
+              "type": "RIGHT_EYE",
+              "position": {
+                "x": 334.12836,
+                "y": 639.2305,
+                "z": 6.8068056
+              }
+            },
+            {
+              "type": "LEFT_OF_LEFT_EYEBROW",
+              "position": {
+                "x": 173.80782,
+                "y": 601.1723,
+                "z": 7.377508
+              }
+            },
+            {
+              "type": "RIGHT_OF_LEFT_EYEBROW",
+              "position": {
+                "x": 253.19183,
+                "y": 609.23346,
+                "z": -21.415476
+              }
+            },
+            {
+              "type": "LEFT_OF_RIGHT_EYEBROW",
+              "position": {
+                "x": 304.78726,
+                "y": 609.5594,
+                "z": -18.336489
+              }
+            },
+            {
+              "type": "RIGHT_OF_RIGHT_EYEBROW",
+              "position": {
+                "x": 372.08612,
+                "y": 611.9755,
+                "z": 17.86815
+              }
+            },
+            {
+              "type": "MIDPOINT_BETWEEN_EYES",
+              "position": {
+                "x": 279.28366,
+                "y": 634.57715,
+                "z": -20.32135
+              }
+            },
+            {
+              "type": "NOSE_TIP",
+              "position": {
+                "x": 274.28024,
+                "y": 706.05646,
+                "z": -50.71821
+              }
+            },
+            {
+              "type": "UPPER_LIP",
+              "position": {
+                "x": 274.9811,
+                "y": 749.0642,
+                "z": -22.493412
+              }
+            },
+            {
+              "type": "LOWER_LIP",
+              "position": {
+                "x": 273.35663,
+                "y": 790.23254,
+                "z": -12.388513
+              }
+            },
+            {
+              "type": "MOUTH_LEFT",
+              "position": {
+                "x": 219.42769,
+                "y": 754.601,
+                "z": 6.90406
+              }
+            },
+            {
+              "type": "MOUTH_RIGHT",
+              "position": {
+                "x": 326.0422,
+                "y": 754.4436,
+                "z": 12.947479
+              }
+            },
+            {
+              "type": "MOUTH_CENTER",
+              "position": {
+                "x": 272.9522,
+                "y": 768.23615,
+                "z": -13.147234
+              }
+            },
+            {
+              "type": "NOSE_BOTTOM_RIGHT",
+              "position": {
+                "x": 310.44952,
+                "y": 714.67993,
+                "z": -5.873008
+              }
+            },
+            {
+              "type": "NOSE_BOTTOM_LEFT",
+              "position": {
+                "x": 243.17383,
+                "y": 713.1548,
+                "z": -9.271478
+              }
+            },
+            {
+              "type": "NOSE_BOTTOM_CENTER",
+              "position": {
+                "x": 275.21475,
+                "y": 726.1666,
+                "z": -24.183586
+              }
+            },
+            {
+              "type": "LEFT_EYE_TOP_BOUNDARY",
+              "position": {
+                "x": 209.53629,
+                "y": 624.59076,
+                "z": -6.9539
+              }
+            },
+            {
+              "type": "LEFT_EYE_RIGHT_CORNER",
+              "position": {
+                "x": 236.4253,
+                "y": 639.1079,
+                "z": 1.5311806
+              }
+            },
+            {
+              "type": "LEFT_EYE_BOTTOM_BOUNDARY",
+              "position": {
+                "x": 208.24216,
+                "y": 645.50745,
+                "z": -0.98015773
+              }
+            },
+            {
+              "type": "LEFT_EYE_LEFT_CORNER",
+              "position": {
+                "x": 182.62807,
+                "y": 632.8152,
+                "z": 9.046581
+              }
+            },
+            {
+              "type": "RIGHT_EYE_TOP_BOUNDARY",
+              "position": {
+                "x": 336.35764,
+                "y": 629.1734,
+                "z": -0.24968395
+              }
+            },
+            {
+              "type": "RIGHT_EYE_RIGHT_CORNER",
+              "position": {
+                "x": 358.54907,
+                "y": 638.4485,
+                "z": 18.677513
+              }
+            },
+            {
+              "type": "RIGHT_EYE_BOTTOM_BOUNDARY",
+              "position": {
+                "x": 335.33246,
+                "y": 649.0383,
+                "z": 6.064278
+              }
+            },
+            {
+              "type": "RIGHT_EYE_LEFT_CORNER",
+              "position": {
+                "x": 310.30658,
+                "y": 641.3109,
+                "z": 5.4828753
+              }
+            },
+            {
+              "type": "LEFT_EYEBROW_UPPER_MIDPOINT",
+              "position": {
+                "x": 213.00366,
+                "y": 594.3597,
+                "z": -14.861249
+              }
+            },
+            {
+              "type": "RIGHT_EYEBROW_UPPER_MIDPOINT",
+              "position": {
+                "x": 339.71622,
+                "y": 600.3437,
+                "z": -7.959134
+              }
+            },
+            {
+              "type": "LEFT_EAR_TRAGION",
+              "position": {
+                "x": 149.41199,
+                "y": 673.17004,
+                "z": 142.71176
+              }
+            },
+            {
+              "type": "RIGHT_EAR_TRAGION",
+              "position": {
+                "x": 394.8918,
+                "y": 671.9158,
+                "z": 156.82956
+              }
+            },
+            {
+              "type": "FOREHEAD_GLABELLA",
+              "position": {
+                "x": 279.76352,
+                "y": 610.2176,
+                "z": -23.88144
+              }
+            },
+            {
+              "type": "CHIN_GNATHION",
+              "position": {
+                "x": 269.96362,
+                "y": 845.765,
+                "z": 6.6355143
+              }
+            },
+            {
+              "type": "CHIN_LEFT_GONION",
+              "position": {
+                "x": 167.00417,
+                "y": 767.7097,
+                "z": 100.68426
+              }
+            },
+            {
+              "type": "CHIN_RIGHT_GONION",
+              "position": {
+                "x": 372.99826,
+                "y": 768.7246,
+                "z": 112.4192
+              }
+            },
+            {
+              "type": "LEFT_CHEEK_CENTER",
+              "position": {
+                "x": 182.10303,
+                "y": 709.2723,
+                "z": 13.4928465
+              }
+            },
+            {
+              "type": "RIGHT_CHEEK_CENTER",
+              "position": {
+                "x": 354.82413,
+                "y": 713.732,
+                "z": 23.010635
+              }
+            }
+          ],
+          "rollAngle": 1.4399817,
+          "panAngle": 3.1715767,
+          "tiltAngle": -3.7280223,
+          "detectionConfidence": 0.984375,
+          "landmarkingConfidence": 0.7575065,
+          "underExposedLikelihood": "VERY_UNLIKELY",
+          "blurredLikelihood": "VERY_UNLIKELY",
+          "headwearLikelihood": "VERY_LIKELY"
+        },
+        {
+          "boundingPoly": {
+            "vertices": [
+              {
+                "x": 744,
+                "y": 447
+              },
+              {
+                "x": 893,
+                "y": 447
+              },
+              {
+                "x": 893,
+                "y": 621
+              },
+              {
+                "x": 744,
+                "y": 621
+              }
+            ]
+          },
+          "fdBoundingPoly": {
+            "vertices": [
+              {
+                "x": 757,
+                "y": 484
+              },
+              {
+                "x": 878,
+                "y": 484
+              },
+              {
+                "x": 878,
+                "y": 604
+              },
+              {
+                "x": 757,
+                "y": 604
+              }
+            ]
+          },
+          "landmarks": [
+            {
+              "type": "LEFT_EYE",
+              "position": {
+                "x": 792.98706,
+                "y": 539.17096,
+                "z": 0.00029230118
+              }
+            },
+            {
+              "type": "RIGHT_EYE",
+              "position": {
+                "x": 840.4936,
+                "y": 535.2102,
+                "z": -1.9708667
+              }
+            },
+            {
+              "type": "LEFT_OF_LEFT_EYEBROW",
+              "position": {
+                "x": 775.37885,
+                "y": 530.26337,
+                "z": 2.9630466
+              }
+            },
+            {
+              "type": "RIGHT_OF_LEFT_EYEBROW",
+              "position": {
+                "x": 803.2516,
+                "y": 527.4279,
+                "z": -9.834971
+              }
+            },
+            {
+              "type": "LEFT_OF_RIGHT_EYEBROW",
+              "position": {
+                "x": 827.273,
+                "y": 526.06396,
+                "z": -10.790188
+              }
+            },
+            {
+              "type": "RIGHT_OF_RIGHT_EYEBROW",
+              "position": {
+                "x": 855.4005,
+                "y": 522.558,
+                "z": -0.28759575
+              }
+            },
+            {
+              "type": "MIDPOINT_BETWEEN_EYES",
+              "position": {
+                "x": 816.6493,
+                "y": 536.458,
+                "z": -9.684582
+              }
+            },
+            {
+              "type": "NOSE_TIP",
+              "position": {
+                "x": 818.7609,
+                "y": 565.77313,
+                "z": -18.412504
+              }
+            },
+            {
+              "type": "UPPER_LIP",
+              "position": {
+                "x": 819.8721,
+                "y": 576.8295,
+                "z": -6.8993125
+              }
+            },
+            {
+              "type": "LOWER_LIP",
+              "position": {
+                "x": 822.0467,
+                "y": 593.1789,
+                "z": -1.7911612
+              }
+            },
+            {
+              "type": "MOUTH_LEFT",
+              "position": {
+                "x": 801.22095,
+                "y": 579.83606,
+                "z": 6.002097
+              }
+            },
+            {
+              "type": "MOUTH_RIGHT",
+              "position": {
+                "x": 841.1906,
+                "y": 576.10254,
+                "z": 4.34812
+              }
+            },
+            {
+              "type": "MOUTH_CENTER",
+              "position": {
+                "x": 821.5026,
+                "y": 584.0582,
+                "z": -2.8896923
+              }
+            },
+            {
+              "type": "NOSE_BOTTOM_RIGHT",
+              "position": {
+                "x": 830.83154,
+                "y": 563.4972,
+                "z": -3.0673108
+              }
+            },
+            {
+              "type": "NOSE_BOTTOM_LEFT",
+              "position": {
+                "x": 805.9175,
+                "y": 564.93225,
+                "z": -2.0402277
+              }
+            },
+            {
+              "type": "NOSE_BOTTOM_CENTER",
+              "position": {
+                "x": 819.33655,
+                "y": 570.01624,
+                "z": -8.168032
+              }
+            },
+            {
+              "type": "LEFT_EYE_TOP_BOUNDARY",
+              "position": {
+                "x": 792.81323,
+                "y": 534.4557,
+                "z": -2.8195481
+              }
+            },
+            {
+              "type": "LEFT_EYE_RIGHT_CORNER",
+              "position": {
+                "x": 803.6759,
+                "y": 539.1528,
+                "z": -0.30207324
+              }
+            },
+            {
+              "type": "LEFT_EYE_BOTTOM_BOUNDARY",
+              "position": {
+                "x": 793.5162,
+                "y": 542.5081,
+                "z": 0.02659154
+              }
+            },
+            {
+              "type": "LEFT_EYE_LEFT_CORNER",
+              "position": {
+                "x": 783.8924,
+                "y": 539.1537,
+                "z": 4.1742725
+              }
+            },
+            {
+              "type": "RIGHT_EYE_TOP_BOUNDARY",
+              "position": {
+                "x": 840.3546,
+                "y": 531.2263,
+                "z": -4.820716
+              }
+            },
+            {
+              "type": "RIGHT_EYE_RIGHT_CORNER",
+              "position": {
+                "x": 849.99304,
+                "y": 533.79034,
+                "z": 1.3865376
+              }
+            },
+            {
+              "type": "RIGHT_EYE_BOTTOM_BOUNDARY",
+              "position": {
+                "x": 841.26056,
+                "y": 538.34973,
+                "z": -1.994495
+              }
+            },
+            {
+              "type": "RIGHT_EYE_LEFT_CORNER",
+              "position": {
+                "x": 831.3918,
+                "y": 536.8378,
+                "z": -1.4656682
+              }
+            },
+            {
+              "type": "LEFT_EYEBROW_UPPER_MIDPOINT",
+              "position": {
+                "x": 788.65295,
+                "y": 525.1501,
+                "z": -6.3552814
+              }
+            },
+            {
+              "type": "RIGHT_EYEBROW_UPPER_MIDPOINT",
+              "position": {
+                "x": 840.8679,
+                "y": 520.37463,
+                "z": -8.594514
+              }
+            },
+            {
+              "type": "LEFT_EAR_TRAGION",
+              "position": {
+                "x": 767.88995,
+                "y": 547.47217,
+                "z": 54.72086
+              }
+            },
+            {
+              "type": "RIGHT_EAR_TRAGION",
+              "position": {
+                "x": 870.99243,
+                "y": 542.6856,
+                "z": 50.30022
+              }
+            },
+            {
+              "type": "FOREHEAD_GLABELLA",
+              "position": {
+                "x": 815.9445,
+                "y": 527.2966,
+                "z": -11.76421
+              }
+            },
+            {
+              "type": "CHIN_GNATHION",
+              "position": {
+                "x": 825.00134,
+                "y": 611.2461,
+                "z": 6.759879
+              }
+            },
+            {
+              "type": "CHIN_LEFT_GONION",
+              "position": {
+                "x": 779.8169,
+                "y": 585.0551,
+                "z": 41.862015
+              }
+            },
+            {
+              "type": "CHIN_RIGHT_GONION",
+              "position": {
+                "x": 864.9001,
+                "y": 578.83673,
+                "z": 38.418365
+              }
+            },
+            {
+              "type": "LEFT_CHEEK_CENTER",
+              "position": {
+                "x": 787.2714,
+                "y": 565.90814,
+                "z": 8.146973
+              }
+            },
+            {
+              "type": "RIGHT_CHEEK_CENTER",
+              "position": {
+                "x": 852.1426,
+                "y": 560.49744,
+                "z": 5.420595
+              }
+            }
+          ],
+          "rollAngle": -5.36551,
+          "panAngle": -2.5591633,
+          "tiltAngle": -8.785332,
+          "detectionConfidence": 0.98828125,
+          "landmarkingConfidence": 0.6542299,
+          "underExposedLikelihood": "VERY_UNLIKELY",
+          "blurredLikelihood": "VERY_UNLIKELY",
+          "headwearLikelihood": "VERY_UNLIKELY"
+        }
+      ],
+      "landmarkAnnotations": [
+        {
+          "mid": "/m/0fnjyp",
+          "description": "The Treasury",
+          "score": 0.3608218,
+          "boundingPoly": {
+            "vertices": [
+              {},
+              {
+                "x": 960
+              },
+              {
+                "x": 960,
+                "y": 960
+              },
+              {
+                "y": 960
+              }
+            ]
+          },
+          "locations": [
+            {
+              "latLng": {
+                "latitude": 30.322139199999995,
+                "longitude": 35.4517457
+              }
+            }
+          ]
+        },
+        {
+          "mid": "/m/0c7zy",
+          "description": "Petra",
+          "score": 0.28245756,
+          "boundingPoly": {
+            "vertices": [
+              {},
+              {
+                "x": 960
+              },
+              {
+                "x": 960,
+                "y": 960
+              },
+              {
+                "y": 960
+              }
+            ]
+          },
+          "locations": [
+            {
+              "latLng": {
+                "latitude": 30.328454400000002,
+                "longitude": 35.4443622
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

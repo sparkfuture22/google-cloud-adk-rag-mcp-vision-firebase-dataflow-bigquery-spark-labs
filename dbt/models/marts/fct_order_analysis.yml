@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: fct_order_analysis
+    description: Order-grain analysis enriched with customer type and pet profiles; monthly channel AOV measures repeat on each order.
+    columns:
+      - name: month
+        description: First calendar date of the order month.
+        data_tests:
+          - not_null
+      - name: channel
+        description: Sales channel from the source order_type field.
+        data_tests:
+          - not_null
+      - name: order_id
+        description: Unique identifier for this valued order.
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: Customer identifier from the orders table.
+      - name: customer_type
+        description: Customer classification from the Cloud SQL customers table.
+      - name: pets
+        description: Array of pet profiles, including pet type, age, activity, and dietary needs.
+      - name: order_value
+        description: Sum of discounted line-item totals for this order.
+      - name: order_count
+        description: Number of valued orders in this month and channel, repeated on each order.
+      - name: total_order_value
+        description: Sum of order values for this month and channel, repeated on each order.
+      - name: average_order_value
+        description: Monthly channel AOV, repeated on each order to retain the previous metric.
+
+unit_tests:
+  - name: enriches_orders_and_calculates_monthly_channel_aov
+    description: Verifies order rollup, customer and pet joins, and monthly channel AOV.
+    model: fct_order_analysis
+    given:
+      - input: ref('stg_orders')
+        rows:
+          - {order_id: 100, order_date: "2025-01-15", channel: Online, customer_id: 1}
+          - {order_id: 101, order_date: "2025-01-31", channel: Online, customer_id: 1}
+      - input: ref('stg_order_items')
+        rows:
+          - {order_id: 100, line_total: 10}
+          - {order_id: 100, line_total: 20}
+          - {order_id: 101, line_total: 5}
+      - input: ref('stg_customers')
+        rows:
+          - {customer_id: 1, customer_type: Business}
+      - input: ref('int_customer_pets')
+        rows:
+          - customer_id: 1
+            pets:
+              - "STRUCT(77 AS pet_id, 'Milo' AS pet_name, 'Dog' AS pet_type, 5 AS age, 20 AS weight, 'High' AS activity_level, 'Grain-free' AS dietary_needs)"
+    expect:
+      rows:
+        - order_id: 100
+          month: "2025-01-01"
+          channel: Online
+          customer_id: 1
+          customer_type: Business
+          pets:
+            - "STRUCT(77 AS pet_id, 'Milo' AS pet_name, 'Dog' AS pet_type, 5 AS age, 20 AS weight, 'High' AS activity_level, 'Grain-free' AS dietary_needs)"
+          order_value: 30
+          order_count: 2
+          total_order_value: 35
+          average_order_value: 17.5
+        - order_id: 101
+          month: "2025-01-01"
+          channel: Online
+          customer_id: 1
+          customer_type: Business
+          pets:
+            - "STRUCT(77 AS pet_id, 'Milo' AS pet_name, 'Dog' AS pet_type, 5 AS age, 20 AS weight, 'High' AS activity_level, 'Grain-free' AS dietary_needs)"
+          order_value: 5
+          order_count: 2
+          total_order_value: 35
+          average_order_value: 17.5

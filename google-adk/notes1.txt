@@ -1,0 +1,14 @@
+git clone https://github.com/kodekloudhub/google-adk.git
+
+
+cd ..
+zip -r adk1.zip code
+
+cd /root/code/task_1_first_agent
+adk run travel_assistant
+
+cd /home/user1/projects/cline1/google-cloud-ai-labs/google-adk/code
+adk run code
+
+cd /home/user1/projects/cline1/google-cloud-ai-labs/google-adk/hello-world
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev"

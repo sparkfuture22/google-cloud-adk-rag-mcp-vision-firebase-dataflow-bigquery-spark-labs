@@ -1,0 +1,5 @@
+pytest==9.0.3; python_version >= "3.10"
+
+# 2025-01-14 Adds support for Python3.
+WebTest==3.0.1; python_version >= '3.0'
+six==1.16.0

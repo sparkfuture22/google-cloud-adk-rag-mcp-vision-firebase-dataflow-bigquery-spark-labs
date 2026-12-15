@@ -1,0 +1,172 @@
+{
+  "responses": [
+    {
+      "webDetection": {
+        "webEntities": [
+          {
+            "entityId": "/m/01kgp6",
+            "score": 0.9766,
+            "description": "Winter storm"
+          },
+          {
+            "entityId": "/m/06_dn",
+            "score": 0.8913543,
+            "description": "Snow"
+          },
+          {
+            "entityId": "/m/01g7ys",
+            "score": 0.5173,
+            "description": "Freezing rain"
+          },
+          {
+            "entityId": "/m/04cvjcd",
+            "score": 0.4722,
+            "description": "Rain and snow mixed"
+          },
+          {
+            "entityId": "/m/0z71l",
+            "score": 0.4328,
+            "description": "Storm"
+          },
+          {
+            "entityId": "/m/06mb1",
+            "score": 0.3916,
+            "description": "Rain"
+          },
+          {
+            "entityId": "/m/086mh",
+            "score": 0.2345,
+            "description": "Winter"
+          },
+          {
+            "entityId": "/m/0jg24",
+            "score": 0.2186,
+            "description": "Image"
+          },
+          {
+            "entityId": "/m/01c791",
+            "score": 0.2141,
+            "description": "Freezing"
+          },
+          {
+            "entityId": "/m/0105pbj4",
+            "score": 0.1983,
+            "description": "Google Cloud"
+          }
+        ],
+        "fullMatchingImages": [
+          {
+            "url": "https://cdn.qwiklabs.com/V4PmEUI7yXdKpytLNRqwV%2ByGHqym%2BfhdktVi8nj4pPs%3D"
+          },
+          {
+            "url": "https://miro.medium.com/v2/resize:fit:1400/1*JSX2yNORAAOxdGoU17c4_A.png"
+          }
+        ],
+        "pagesWithMatchingImages": [
+          {
+            "url": "https://www.youtube.com/watch?v=7ZgssR6a5is",
+            "pageTitle": "A Lot Of HEAVY SNOW Is Coming... - YouTube"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=PhiFOObu964",
+            "pageTitle": "The Snow Chance is Going Up... - YouTube"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=9Dqz9cY8FcE",
+            "pageTitle": "Storm Dumps Snow Across the Rockies with Over a Foot ... - YouTube"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=5i42nn35yRc",
+            "pageTitle": "Very HEAVY SNOW Is Coming... - YouTube"
+          },
+          {
+            "url": "https://finance.yahoo.com/news/winter-storm-diego-still-trouble-161753008.html",
+            "pageTitle": "Winter Storm Diego Still Trouble In The South, Snowstorms Out West ..."
+          },
+          {
+            "url": "https://www.skills.google/focuses/1841?parent=catalog",
+            "pageTitle": "Detect Labels, Faces, and Landmarks in Images with the Cloud ...",
+            "fullMatchingImages": [
+              {
+                "url": "https://cdn.qwiklabs.com/V4PmEUI7yXdKpytLNRqwV%2ByGHqym%2BfhdktVi8nj4pPs%3D"
+              }
+            ]
+          },
+          {
+            "url": "https://velog.io/@jineey/Cloud-Vision-API-Detect-Labels-Faces-and-Landmarks-in-images-with-the-Cloud-Vision-API",
+            "pageTitle": "[Cloud Vision API] Detect Labels, Faces, and Landmarks in images ...",
+            "fullMatchingImages": [
+              {
+                "url": "https://miro.medium.com/v2/resize:fit:1400/1*JSX2yNORAAOxdGoU17c4_A.png"
+              }
+            ]
+          },
+          {
+            "url": "https://www.skills.google/focuses/1841?locale=es&parent=catalog",
+            "pageTitle": "Detecta etiquetas, rostros y puntos de referencia en las imágenes ...",
+            "fullMatchingImages": [
+              {
+                "url": "https://cdn.qwiklabs.com/V4PmEUI7yXdKpytLNRqwV%2ByGHqym%2BfhdktVi8nj4pPs%3D"
+              }
+            ]
+          },
+          {
+            "url": "https://www.skills.google/focuses/1841?locale=pt_BR&parent=catalog",
+            "pageTitle": "Detectar rótulos, rostos e pontos de referência em imagens com a ...",
+            "fullMatchingImages": [
+              {
+                "url": "https://cdn.qwiklabs.com/V4PmEUI7yXdKpytLNRqwV%2ByGHqym%2BfhdktVi8nj4pPs%3D"
+              }
+            ]
+          },
+          {
+            "url": "https://www.skills.google/focuses/1841?locale=fr&parent=catalog",
+            "pageTitle": "Détecter des thèmes, des visages et des points de repère dans des ...",
+            "fullMatchingImages": [
+              {
+                "url": "https://cdn.qwiklabs.com/V4PmEUI7yXdKpytLNRqwV%2ByGHqym%2BfhdktVi8nj4pPs%3D"
+              }
+            ]
+          }
+        ],
+        "visuallySimilarImages": [
+          {
+            "url": "https://i.ytimg.com/vi/hcEp4_TFVgI/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AH-CYAC0AWKAgwIABABGGUgVShNMA8=&rs=AOn4CLATA9TFnDH98bn33qfZDxEyEKW5lA"
+          },
+          {
+            "url": "https://i.ytimg.com/vi/3yeqcGdC8OU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAUba1B7R1oticZg5oJk7DNxfvrjw"
+          },
+          {
+            "url": "https://s3-media0.fl.yelpcdn.com/bphoto/91YZOW1-snpaHJn16ar1Og/348s.jpg"
+          },
+          {
+            "url": "https://www.ici.fr/pikapi/images/7ad759e5-d26d-4b50-ae95-452994e1af8b/1200x680?webp=false"
+          },
+          {
+            "url": "https://www.merkur.de/assets/images/40/155/40155258-koestliche-vanillekipferl-aus-einem-einfachen-teig-und-mit-einer-frischen-vanilleschote-bekommen-sie-ihren-charakteristischen-geschmack-3rPa46pMlOBG.jpg"
+          },
+          {
+            "url": "https://www.tiktok.com/api/img/?itemId=7705029483132144929&location=0&aid=1988"
+          },
+          {
+            "url": "https://media.licdn.com/dms/image/v2/D4D22AQEA6B_PsPKnMA/feedshare-shrink_800/B4DZ3YyimtHQAc-/0/1777458621645?e=2147483647&v=beta&t=in5YyhpnRpeWYxyDcKkuweUvyfbs6nSed801t9QcEl0"
+          },
+          {
+            "url": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-0037/ooKDFCHylE1ASAoeIAAhEfkSUWH5pQAkOBzRgP~tplv-tiktokx-origin.image?dr=9636&x-expires=1796662800&x-signature=Ub%2BS%2BGbYDpHFTiBCoZEkCCwzBwM%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=55bbe6a9&idc=useast8"
+          },
+          {
+            "url": "https://img.mako.co.il/2026/11/18/20261117_123643_re_autoOrient_w.jpg"
+          },
+          {
+            "url": "https://i.ytimg.com/vi/Bf087pnp-PQ/sddefault.jpg"
+          }
+        ],
+        "bestGuessLabels": [
+          {
+            "label": "snow"
+          }
+        ]
+      }
+    }
+  ]
+}

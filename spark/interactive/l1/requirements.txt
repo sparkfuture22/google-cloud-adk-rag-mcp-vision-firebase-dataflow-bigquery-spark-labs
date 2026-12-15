@@ -1,0 +1,4 @@
+jupyterlab
+ipykernel
+dataproc-spark-connect
+google-cloud-spark-connect[client,interactive]~=2.2

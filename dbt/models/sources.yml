@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: cymbal_pets
+    database: qwiklabs-gcp-03-8a56a34861cf
+    schema: cymbal_pets
+    description: Raw Cymbal Pets order data in BigQuery.
+    tables:
+      - name: orders
+        description: One row per order, including its date and order channel.
+        columns:
+          - name: order_id
+            description: Unique identifier for an order.
+          - name: order_date
+            description: Date the order was placed.
+          - name: order_type
+            description: Sales channel or customer order type.
+      - name: order_items
+        description: Order line items; price is the total line price after discounts.
+        columns:
+          - name: order_id
+            description: Order identifier; repeats when an order contains multiple items.
+          - name: price
+            description: Total price for the line item, including applicable discounts.

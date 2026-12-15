@@ -1,0 +1,97 @@
+Deploy Applications with GKE Autopilot
+https://explore.qwiklabs.com/classrooms/21902/labs/117499
+https://cloudonair.withgoogle.com/events/apac-cts-labs-onair-q4-2026/watch?talk=d1-t4
+
+
+
+export USER_EMAIL="student-03-609a7cf1f463@qwiklabs.net"
+echo ${USER_EMAIL}
+export PROJECT_ID="qwiklabs-gcp-04-bb1f310e811c"
+echo ${PROJECT_ID}
+
+
+password: kIslYWW4baFz
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project ${PROJECT_ID}
+gcloud config set project ${PROJECT_ID}
+gcloud config get-value project
+
+#export REGION="europe-west1"
+export REGION=$(gcloud compute project-info describe \
+  --format="value(commonInstanceMetadata.items[google-compute-default-region])")
+echo ${REGION}
+
+export PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format="value(projectNumber)")
+echo ${PROJECT_NUMBER}
+
+
+gcloud projects list
+gcloud projects describe ${PROJECT_ID}
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'agent|dataproc|bigquery|compute|storage|composer'
+
+cd deploy_gke
+export BASE_DIR=$(pwd)
+echo ${BASE_DIR}
+cd ${BASE_DIR}
+
+mkdir -p ${BASE_DIR}/voting-demo
+export ASSETS_BUCKET=${PROJECT_ID}-assets
+gcloud storage cp -r gs://${ASSETS_BUCKET}/voting-demo.tar.gz .
+tar -xzf voting-demo.tar.gz -C voting-demo
+
+cd ${BASE_DIR}/voting-demo/v2
+ls kubernetes src
+
+gcloud components install kubectl gke-gcloud-auth-plugin
+
+gcloud config set compute/region ${REGION}
+gcloud container clusters get-credentials dev-cluster --region ${REGION}
+
+
+kubectl get namespaces
+
+cd ${BASE_DIR}/voting-demo/v2
+export REPO=${REGION}-docker.pkg.dev/${PROJECT_ID}/voting-app
+echo ${REPO}
+
+#Build and push the web and vote container images to Artifact Registry using Cloud Build:
+gcloud builds submit src/web --tag="${REPO}/web:v1"
+gcloud builds submit src/vote --tag="${REPO}/vote:v1"
+
+sed -i "s|gcr.io/voting-app/web|${REPO}/web:v1|g" kubernetes/web.yaml
+sed -i "s|gcr.io/voting-app/vote|${REPO}/vote:v1|g" kubernetes/vote.yaml
+
+kubectl apply -f kubernetes/
+kubectl rollout status deployment/database --timeout=5m
+kubectl rollout status deployment/vote --timeout=5m
+kubectl rollout status deployment/web --timeout=5m
+
+kubectl get pods
+NAME                        READY   STATUS    RESTARTS   AGE
+database-65c7cbc49f-kwwk2   1/1     Running   0          4m28s
+vote-7886799455-c6bbr       1/1     Running   0          4m27s
+vote-7886799455-g7dmn       1/1     Running   0          4m26s
+web-859dd5bc59-gwqfd        1/1     Running   0          4m25s
+web-859dd5bc59-wvcjc        1/1     Running   0          4m25s
+
+EXTERNAL_IP=$(kubectl get svc web-external -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+echo "http://${EXTERNAL_IP}"
+http://34.14.28.8
+
+curl -s "http://${EXTERNAL_IP}/results"
+
+cd ${BASE_DIR}/voting-demo/v2
+kubectl delete -f kubernetes/
+#Running kubectl delete -f kubernetes/ reads all YAML manifests in the kubernetes/ directory and deletes every Kubernetes object they define from your active cluster context. This command removes deployment.apps "database", service "database", deployment.apps "vote", service "vote", deployment.apps "web", service "web", and service "web-external". Deleting the web-external LoadBalancer Service causes Google Cloud to deprovision the external load balancer and release its public IP address. At the same time, GKE Autopilot automatically reclaims compute nodes when the deleted pods shut down.
+
+kubectl get deployments
+No resources found in default namespace.
+
+kubectl get pods
+No resources found in default namespace.

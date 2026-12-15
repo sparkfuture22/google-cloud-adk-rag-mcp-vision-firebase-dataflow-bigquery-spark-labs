@@ -1,0 +1,4 @@
+uuid==1.30
+pytest==9.0.3; python_version > "3.0"
+# pin pytest to 4.6.11 or lower for Python2.
+pytest==9.0.3; python_version < "3.0"

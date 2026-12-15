@@ -1,0 +1,357 @@
+Perform Data Science using Apache Spark in BigQuery Studio
+https://www.skills.google/focuses/150000?catalog_rank=%7B%22rank%22%3A4%2C%22num_filters%22%3A2%2C%22has_search%22%3Atrue%7D&parent=catalog&search_id=103569557
+
+f5YX7STgrmeG
+
+cd /home/user1/projects/cline1/google-cloud-ai-labs/spark/interactive
+export USER_EMAIL=student-02-8362a87d44d0@qwiklabs.net
+export PROJECT_ID="qwiklabs-gcp-03-8b26be10d124"
+echo $PROJECT_ID
+export REGION=us-central1
+echo $REGION
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project $PROJECT_ID
+gcloud config set project $PROJECT_ID
+
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'dataproc|bigquery|compute|storage|composer'
+gcloud beta dataproc sessions list --region=$REGION
+
+curl -fL "https://raw.githubusercontent.com/CloudVLab/lab-assets/main/labs/gsp1374/spark_data_science.ipynb" \
+  -o spark_data_science.ipynb
+
+#PRINCIPAL="serviceAccount:my-sa@${PROJECT_ID}.iam.gserviceaccount.com"
+PRINCIPAL="user:$USER_EMAIL"
+for ROLE in \
+  roles/biglake.viewer \
+  roles/bigquery.user \
+  roles/bigquery.dataEditor \
+  roles/biglake.editor \
+  roles/biglake.metadataViewer \
+  roles/bigquery.connectionUser \
+  roles/storage.objectUser \
+  roles/storage.objectViewer \
+  roles/storage.objectCreator \
+  roles/storage.admin
+do
+  gcloud projects add-iam-policy-binding $PROJECT_ID \
+    --member="$PRINCIPAL" \
+    --role="$ROLE"
+done
+gcloud projects get-iam-policy $PROJECT_ID \
+  --flatten="bindings[].members" \
+  --filter="bindings.members:$PRINCIPAL"
+
+pip list | grep -E "pyspark|dataproc"
+dataproc-spark-connect    1.1.0
+google-cloud-dataproc     5.32.0
+pyspark                   4.0.5
+jupyter lab &
+
+gcloud storage cp customer_contacts_1000.csv gs://lagoon1/
+gs://lagoon1/customer_contacts_1000.csv
+=============comment
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="user:$USER_EMAIL" \
+  --role="roles/serviceusage.serviceUsageAdmin"
+PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)')
+REGION=us-central1
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member=serviceAccount:$PROJECT_NUMBER-compute@developer.gserviceaccount.com \
+  --role=roles/storage.admin \
+  --condition=None
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member=serviceAccount:$PROJECT_NUMBER-compute@developer.gserviceaccount.com \
+  --role=roles/dataproc.worker \
+  --condition=None
+  
+gcloud services enable dataproc.googleapis.com compute.googleapis.com bigquery.googleapis.com storage.googleapis.com
+=============comment
+  
+
+
+
+unset SPARK_HOME
+unset PYTHONPATH
+python -m venv spark_venv
+source spark_venv/bin/activate
+pip install -r requirements.txt
+pip install -U dataproc-spark-connect
+
+jupyter lab &
+
+python -c "
+from google.cloud.dataproc_spark_connect import DataprocSparkSession
+print('IMPORT SUCCESS')
+"
+
+pip list | grep -E "pyspark|dataproc"
+which pyspark
+echo $SPARK_HOME
+echo $PYTHONPATH
+python -c "import pyspark; print(pyspark.__file__)"
+=============
+Installing collected packages: pyspark
+  Attempting uninstall: pyspark
+    Found existing installation: pyspark 3.5.8
+    Not uninstalling pyspark at /opt/spark/python, outside environment /home/user1/projects/cline1/google-cloud-ai-labs/spark/interactive/spark_venv
+    Can't uninstall 'pyspark'. No files were found to uninstall.
+Successfully installed pyspark-4.0.5
+===================
+
+
+
+
+gcloud config get-value project
+
+gcloud storage ls -R gs://$PROJECT_ID*
+
+## Download source data and preview the header and first 10 records
+gcloud storage cp customer_contacts_1000.csv gs://$PROJECT_ID-main-bucket/source/customer_contacts_1000.csv
+
+
+
+## Create the destination BigQuery dataset for validated customer records
+bq mk customer_data_clean
+
+## Upload the PySpark data quality script to the main Cloud Storage bucket
+gcloud storage cp customer_dq.py gs://$PROJECT_ID-main-bucket/scripts/
+
+
+## Define environment variables for the BigQuery target table, script URI, and VPC subnet
+export BQ_TABLE="valid_customers"  # Destination BigQuery table name
+export BQ_DATASET_TABLE="customer_data_clean.${BQ_TABLE}"  # Full dataset.table identifier
+export PYSPARK_SCRIPT_PATH="gs://$PROJECT_ID-main-bucket/scripts/customer_dq.py"  # Staged PySpark script URI
+export SUBNET_URI="projects/$PROJECT_ID/regions/$REGION/subnetworks/spark-subnet"  # Custom subnet with Private Google Access
+## Submit the PySpark batch job on Managed Spark runtime 2.3 and pass the target BigQuery table
+#Dataproc Serverless for Spark You do not create or manage a cluster.
+gcloud dataproc batches submit pyspark $PYSPARK_SCRIPT_PATH \
+    --version=2.3 \
+    --batch="customer-dq-job-$(date +%s)" \
+    --region=$REGION \
+    --subnet=$SUBNET_URI \
+    --deps-bucket=gs://$PROJECT_ID-main-bucket \
+    -- \
+    $BQ_DATASET_TABLE
+
+============================================================
+#Dataproc Cluster-based execution
+#You must have an existing Dataproc cluster.
+#The job is submitted to that cluster.
+PROJECT_ID=$(gcloud config get-value project) && \
+gcloud config set project $PROJECT_ID
+PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)')
+REGION=us-central1
+gcloud services enable dataproc.googleapis.com compute.googleapis.com bigquery.googleapis.com storage.googleapis.com
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member=serviceAccount:$PROJECT_NUMBER-compute@developer.gserviceaccount.com \
+  --role=roles/storage.admin \
+  --condition=None
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member=serviceAccount:$PROJECT_NUMBER-compute@developer.gserviceaccount.com \
+  --role=roles/dataproc.worker \
+  --condition=None
+
+gcloud compute networks subnets update default --region=$REGION  --enable-private-ip-google-access
+
+gcloud dataproc clusters create example-cluster --worker-boot-disk-size 500 --worker-machine-type=e2-standard-4 --master-machine-type=e2-standard-4 --region=$REGION
+
+gcloud dataproc jobs submit pyspark \
+    gs://bucket/job.py \
+    --cluster=example-cluster \
+    --region=$REGION
+
+gcloud dataproc jobs submit spark --cluster example-cluster \
+  --class org.apache.spark.examples.SparkPi \
+  --jars file:///usr/lib/spark/examples/jars/spark-examples.jar -- 1000
+
+============================================================
+
+## Count the validated customer records loaded into BigQuery
+bq query \
+  --use_legacy_sql=false \
+  'SELECT count(*) as total_clean_records FROM `customer_data_clean.valid_customers`;'
+816
+
+## Inspect 10 sample rows of validated customer data in BigQuery
+bq query \
+  --use_legacy_sql=false \
+  'SELECT * FROM `customer_data_clean.valid_customers` LIMIT 10;'
+
+## Download quarantined records from DLQ and preview header and first 10 rows
+gcloud storage cp gs://$PROJECT_ID-dlq-bucket/errors/*.csv ./errors.csv
+head -n 11 ./errors.csv
+cat errors.csv | wc -l
+185
+
+## Count the total lines (1 header row plus rejected records) in the DLQ CSV file
+gcloud storage cat gs://$PROJECT_ID-dlq-bucket/errors/*.csv | wc -l
+
+## Create the BigQuery dataset for quarantined records
+bq mk customer_data_quarantine
+
+## Load the quarantined CSV records from the DLQ bucket into BigQuery
+bq load --source_format=CSV --skip_leading_rows=1 --autodetect customer_data_quarantine.rejected_customers "gs://$PROJECT_ID-dlq-bucket/errors/*.csv"
+
+## Query and summarize the rejection reasons in the quarantine table
+bq query --use_legacy_sql=false \
+  'SELECT CASE WHEN id IS NULL THEN "missing_id" ELSE "invalid_email" END AS rejection_reason, COUNT(*) AS rejected_rows FROM `customer_data_quarantine.rejected_customers` GROUP BY rejection_reason ORDER BY rejected_rows DESC;'
+  | rejection_reason | rejected_rows |
++------------------+---------------+
+| invalid_email    |           113 |
+| missing_id       |            71 |
++------------------+---------------+
+
+####### Build Batch Pipelines in Cloud Data Fusion lab https://www.skills.google/course_templates/53/labs/592818
+gcloud config set project qwiklabs-gcp-04-de04e4928dc1
+bq query \
+  --use_legacy_sql=false \
+  'SELECT count(*) FROM `qwiklabs-gcp-04-de04e4928dc1.cymbal_finance.card_transactions`;'
+
+-- Summarize transaction count and total dollar volume by channel and status
+SELECT
+  channel,
+  status,
+  COUNT(*) AS transaction_count,
+  ROUND(SUM(amount), 2) AS total_amount
+FROM `cymbal_finance.card_transactions`
+GROUP BY channel, status
+ORDER BY channel, status;
+
+SELECT
+  channel,
+  COUNT(*) AS transaction_count,
+  ROUND(SUM(amount), 2) AS total_amount
+FROM `cymbal_finance.card_transactions`
+GROUP BY channel
+ORDER BY channel;
+
+SELECT
+  status,
+  COUNT(*) AS transaction_count,
+  ROUND(SUM(amount), 2) AS total_amount
+FROM `cymbal_finance.card_transactions`
+GROUP BY status
+ORDER BY status;
+
+======
+gcloud services list
+NAME                                      TITLE
+actions.googleapis.com                    Actions API
+aiplatform.googleapis.com                 Agent Platform API
+analyticshub.googleapis.com               Analytics Hub API
+androiddeviceprovisioning.googleapis.com  Android Device Provisioning Partner API
+appengine.googleapis.com                  App Engine Admin API
+appengineflex.googleapis.com              App Engine Flexible Environment
+artifactregistry.googleapis.com           Artifact Registry API
+autoscaling.googleapis.com                Cloud Autoscaling API
+backupdr.googleapis.com                   Backup and DR Service API
+bigquery.googleapis.com                   BigQuery API
+bigqueryconnection.googleapis.com         BigQuery Connection API
+bigquerydatapolicy.googleapis.com         BigQuery Data Policy API
+bigquerydatatransfer.googleapis.com       BigQuery Data Transfer API
+bigquerymigration.googleapis.com          BigQuery Migration API
+bigqueryreservation.googleapis.com        BigQuery Reservation API
+bigquerystorage.googleapis.com            BigQuery Storage API
+bigqueryunified.googleapis.com            BigQuery Unified API
+bigtable.googleapis.com                   Cloud Bigtable API
+bigtableadmin.googleapis.com              Cloud Bigtable Admin API
+bigtabletableadmin.googleapis.com         Cloud Bigtable Table Admin API
+calendar-json.googleapis.com              Google Calendar API
+ces.googleapis.com                        Gemini Enterprise for Customer Experience API
+chat.googleapis.com                       Google Chat API
+cloudaicompanion.googleapis.com           Gemini for Google Cloud API
+cloudapis.googleapis.com                  Google Cloud APIs
+cloudasset.googleapis.com                 Cloud Asset API
+cloudbilling.googleapis.com               Cloud Billing API
+cloudbuild.googleapis.com                 Cloud Build API
+clouderrorreporting.googleapis.com        Error Reporting API
+cloudfunctions.googleapis.com             Cloud Functions API
+cloudkms.googleapis.com                   Cloud Key Management Service (KMS) API
+cloudlatencytest.googleapis.com           Cloud Network Performance Monitoring API
+cloudresourcemanager.googleapis.com       Cloud Resource Manager API
+cloudsecuritycompliance.googleapis.com    Cloud Security Compliance API
+cloudtasks.googleapis.com                 Cloud Tasks API
+cloudtrace.googleapis.com                 Cloud Trace API
+composer.googleapis.com                   Cloud Composer API
+compute.googleapis.com                    Compute Engine API
+contactcenterinsights.googleapis.com      Contact Center AI Insights API
+container.googleapis.com                  Kubernetes Engine API
+containeranalysis.googleapis.com          Container Analysis API
+containerfilesystem.googleapis.com        Container File System API
+containerregistry.googleapis.com          Container Registry API
+containerscanning.googleapis.com          Container Scanning API
+containerthreatdetection.googleapis.com   Container Threat Detection API
+dataflow.googleapis.com                   Dataflow API
+dataform.googleapis.com                   Dataform API
+dataplex.googleapis.com                   Cloud Dataplex API
+dataproc-control.googleapis.com           Cloud Dataproc Control API
+dataproc.googleapis.com                   Cloud Dataproc API
+dataprocrm.googleapis.com                 Dataproc Resource Manager API
+datastore.googleapis.com                  Cloud Datastore API
+datastream.googleapis.com                 Datastream API
+deploymentmanager.googleapis.com          Cloud Deployment Manager V2 API
+developerconnect.googleapis.com           Developer Connect API
+dlp.googleapis.com                        Sensitive Data Protection (DLP)
+dns.googleapis.com                        Cloud DNS API
+drive.googleapis.com                      Google Drive API
+endpoints.googleapis.com                  Google Cloud Endpoints
+firebasedynamiclinks.googleapis.com       Firebase Dynamic Links API
+firebaseinstallations.googleapis.com      Firebase Installations API
+firebaseremoteconfig.googleapis.com       Firebase Remote Config API
+firebaserules.googleapis.com              Firebase Rules API
+firestore.googleapis.com                  Cloud Firestore API
+geminicloudassist.googleapis.com          Gemini Cloud Assist API
+gkebackup.googleapis.com                  Backup for GKE API
+gmail.googleapis.com                      Gmail API
+groupsmigration.googleapis.com            Groups Migration API
+groupssettings.googleapis.com             Groups Settings API
+iam.googleapis.com                        Identity and Access Management (IAM) API
+iamcredentials.googleapis.com             IAM Service Account Credentials API
+language.googleapis.com                   Cloud Natural Language API
+logging.googleapis.com                    Cloud Logging API
+maps-android-backend.googleapis.com       Maps SDK for Android
+maps-embed-backend.googleapis.com         Maps Embed API
+maps-ios-backend.googleapis.com           Maps SDK for iOS
+monitoring.googleapis.com                 Cloud Monitoring API
+networkconnectivity.googleapis.com        Network Connectivity API
+notebooks.googleapis.com                  Notebooks API
+notebooksecurityscanner.googleapis.com    Notebook Security Scanner API
+oslogin.googleapis.com                    Cloud OS Login API
+people.googleapis.com                     People API
+pubsub.googleapis.com                     Cloud Pub/Sub API
+resourceviews.googleapis.com              Compute Engine Instance Groups API
+run.googleapis.com                        Cloud Run Admin API
+runtimeconfig.googleapis.com              Cloud Runtime Configuration API
+script.googleapis.com                     Apps Script API
+servicecontrol.googleapis.com             Service Control API
+servicemanagement.googleapis.com          Service Management API
+servicenetworking.googleapis.com          Service Networking API
+serviceusage.googleapis.com               Service Usage API
+sheets.googleapis.com                     Google Sheets API
+sourcerepo.googleapis.com                 Cloud Source Repositories API
+spanner.googleapis.com                    Cloud Spanner API
+speech.googleapis.com                     Cloud Speech-to-Text API
+sql-component.googleapis.com              Cloud SQL
+sqladmin.googleapis.com                   Cloud SQL Admin API
+storage-api.googleapis.com                Google Cloud Storage JSON API
+storage-component.googleapis.com          Cloud Storage
+storage.googleapis.com                    Cloud Storage API
+storagetransfer.googleapis.com            Storage Transfer API
+tasks.googleapis.com                      Google Tasks API
+telemetry.googleapis.com                  Telemetry API
+testing.googleapis.com                    Cloud Testing API
+toolresults.googleapis.com                Cloud Tool Results API
+translate.googleapis.com                  Cloud Translation API
+videointelligence.googleapis.com          Cloud Video Intelligence API
+vision.googleapis.com                     Cloud Vision API
+webrisk.googleapis.com                    Web Risk API
+websecurityscanner.googleapis.com         Web Security Scanner API
+youtubeanalytics.googleapis.com           YouTube Analytics API
+youtubereporting.googleapis.com           YouTube Reporting API
+

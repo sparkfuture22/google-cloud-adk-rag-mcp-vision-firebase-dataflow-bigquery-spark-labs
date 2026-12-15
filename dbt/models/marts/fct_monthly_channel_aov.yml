@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: fct_monthly_channel_aov
+    description: One row per month and sales channel with the original AOV metrics.
+    columns:
+      - name: month
+        description: First calendar date of the order month.
+        data_tests:
+          - not_null
+      - name: channel
+        description: Sales channel.
+        data_tests:
+          - not_null
+      - name: order_count
+        description: Number of orders with at least one order-item row.
+      - name: total_order_value
+        description: Sum of discounted order values in source price units.
+      - name: average_order_value
+        description: Average order value for the month and channel.
+
+unit_tests:
+  - name: calculates_monthly_channel_aov
+    description: Verifies monthly summary from the enriched order fact.
+    model: fct_monthly_channel_aov
+    given:
+      - input: ref('fct_order_analysis')
+        rows:
+          - {month: "2025-01-01", channel: Online, order_id: 100, order_value: 30}
+          - {month: "2025-01-01", channel: Online, order_id: 101, order_value: 5}
+          - {month: "2025-02-01", channel: B2B-Wholesale, order_id: 102, order_value: 50}
+    expect:
+      rows:
+        - {month: "2025-01-01", channel: Online, order_count: 2, total_order_value: 35, average_order_value: 17.5}
+        - {month: "2025-02-01", channel: B2B-Wholesale, order_count: 1, total_order_value: 50, average_order_value: 50}

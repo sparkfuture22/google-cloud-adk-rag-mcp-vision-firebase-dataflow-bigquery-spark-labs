@@ -1,0 +1,99 @@
+gcloud iam service-accounts list --project=sparkfuture22-gemini
+DISPLAY NAME                            EMAIL                                                           DISABLED
+vertex-ai-access                        vertex-ai-access@sparkfuture22-gemini.iam.gserviceaccount.com   False
+Vertex AI Continue                      vertexai-continue@sparkfuture22-gemini.iam.gserviceaccount.com  False
+Compute Engine default service account  308426633186-compute@developer.gserviceaccount.com              False
+
+gcloud iam service-accounts add-iam-policy-binding vertex-ai-access@sparkfuture22-gemini.iam.gserviceaccount.com \
+  --member="user:sparkfuture22@gmail.com" \
+  --role="roles/iam.serviceAccountTokenCreator" \
+  --project=sparkfuture22-gemini
+
+
+cd google-cloud-ai-labs/adk_and_a2a/
+
+gcloud storage cp -r gs://sparkfuture22-gemini-bucket/* .
+export PATH=$PATH:"/home/${USER}/.local/bin"
+python3 -m pip install --upgrade google-adk[a2a]==1.31.0 google-genai
+
+cd ~/adk_and_a2a
+cat << EOF > illustration_agent/.env
+GOOGLE_GENAI_USE_VERTEXAI=TRUE
+GOOGLE_CLOUD_PROJECT=sparkfuture22-gemini
+GOOGLE_CLOUD_LOCATION=global
+MODEL=gemini-3.5-flash
+IMAGE_MODEL=gemini-3.1-flash-image
+EOF
+
+cp illustration_agent/.env slide_content_agent/.env
+
+gcloud auth application-default login \
+  --impersonate-service-account=vertex-ai-access@sparkfuture22-gemini.iam.gserviceaccount.com 
+
+gcloud auth application-default login \
+  --impersonate-service-account=illustration-agent-sa@sparkfuture22-gemini.iam.gserviceaccount.com
+
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev"
+By supporting each other, we get big things done!
+
+cd ~/adk_and_a2a
+cat << EOF > illustration_agent/agent.json
+{
+    "name": "illustration_agent",
+    "description": "An agent designed to generate branded illustrations for Cymbal Stadiums.",
+    "defaultInputModes": ["text/plain"],
+    "defaultOutputModes": ["application/json"],
+    "skills": [
+    {
+        "id": "illustrate_text",
+        "name": "Illustrate Text",
+        "description": "Generate an illustration to illustrate the meaning of provided text.",
+        "tags": ["illustration", "image generation"]
+    }
+    ],
+    "url": "https://illustration-agent-469787102698.us-west4.run.app/a2a/illustration_agent",
+    "capabilities": {},
+    "version": "1.0.0"
+}
+EOF
+
+cat << EOF > illustration_agent/requirements.txt
+google-adk[a2a]==1.31.0
+EOF
+
+adk deploy cloud_run \
+    --project sparkfuture22-gemini \
+    --region us-west4 \
+    --service_name illustration-agent \
+    --a2a \
+    illustration_agent \
+    -- \
+    --service-account=illustration-agent-sa@sparkfuture22-gemini.iam.gserviceaccount.com \
+    --set-env-vars="GOOGLE_CLOUD_LOCATION=global"
+
+
+cp illustration_agent/agent.json illustration-agent-card.json
+
+#Paste the following code under the # Agents header (around line #16) to add the remote agent using the RemoteA2aAgent class from ADK:
+illustration_agent = RemoteA2aAgent(
+    name="illustration_agent",
+    description="Agent that generates illustrations.",
+    agent_card=(
+        "illustration-agent-card.json"
+    ),
+)
+
+#Add the illustration_agent as a sub-agent of the root_agent by adding the following parameter under # Add the sub_agents parameter below in the same file:
+sub_agents=[illustration_agent]
+
+
+cd ~/adk_and_a2a
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev"
+Create content for a slide about our excellent on-the-job training.
+
+zip -r adk_and_a2a.zip ~/adk_and_a2a
+
+
+gcloud config set project sparkfuture22-gemini
+gcloud storage buckets create gs://sparkfuture22-gemini-1 --location=US
+gcloud storage cp -r system-design gs://sparkfuture22-gemini-1/

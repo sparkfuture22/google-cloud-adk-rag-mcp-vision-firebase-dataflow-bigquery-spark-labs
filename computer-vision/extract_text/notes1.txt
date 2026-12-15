@@ -1,0 +1,112 @@
+Extracting Text from the Images using the Google Cloud Vision API
+https://www.skills.google/course_templates/18/labs/633134
+
+export BASE_DIR=$(pwd)
+echo $BASE_DIR
+export USER_EMAIL="student-04-698ea196119e@qwiklabs.net"
+export PROJECT_ID="qwiklabs-gcp-01-4995b484d31b"
+echo $PROJECT_ID
+export REGION="us-central1"
+echo $REGION
+
+password: o3rcbvhCg9Gk
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project $PROJECT_ID
+gcloud config set project $PROJECT_ID
+
+export PROJECT_NUMBER=$(gcloud projects describe "$PROJECT_ID" --format="value(projectNumber)")
+echo $PROJECT_NUMBER
+
+gcloud projects list
+gcloud projects describe $PROJECT_ID
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'dataproc|bigquery|compute|storage|composer'
+
+deactivate
+echo $VIRTUAL_ENV
+which python
+#python -m venv pitch_venv
+#source pitch_venv/bin/activate
+
+cd $BASE_DIR/python-docs-samples/functions/ocr/app
+python -m venv vision_env
+source vision_env/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+
+pip list | grep -Ei "dotenv"
+pip list | wc -l
+
+export YOUR_IMAGE_BUCKET_NAME=${PROJECT_ID}_image_bucket
+export YOUR_RESULT_BUCKET_NAME=${PROJECT_ID}_result_bucket
+
+gcloud storage buckets create gs://${YOUR_IMAGE_BUCKET_NAME} --location=${REGION}
+gcloud storage buckets create gs://${YOUR_RESULT_BUCKET_NAME} --location=${REGION}
+
+
+export YOUR_RESULT_TOPIC_NAME=${PROJECT_ID}_result
+export YOUR_TRANSLATE_TOPIC_NAME=${PROJECT_ID}_translate
+
+gcloud pubsub topics create ${YOUR_RESULT_TOPIC_NAME}
+gcloud pubsub topics create ${YOUR_TRANSLATE_TOPIC_NAME}
+
+gcloud beta services identity create --service=storage.googleapis.com --project="$PROJECT_ID" || \
+gcloud workload-identity service-agents generate --service="storage.googleapis.com" --location="global" --project="$PROJECT_NUMBER"
+
+SERVICE_ACCOUNT="service-${PROJECT_NUMBER}@gs-project-accounts.iam.gserviceaccount.com"
+
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
+  --member="serviceAccount:${SERVICE_ACCOUNT}" \
+  --role="roles/pubsub.publisher" \
+  --condition=None
+
+
+cd $BASE_DIR/python-docs-samples/functions/ocr/app
+export YOUR_GCP_PROJECT_ID=${PROJECT_ID}
+gcloud functions deploy ocr-extract \
+--gen2 \
+--runtime python312 \
+--region=${REGION} \
+--source=. \
+--entry-point process_image \
+--trigger-bucket ${YOUR_IMAGE_BUCKET_NAME} \
+--service-account ${PROJECT_NUMBER}-compute@developer.gserviceaccount.com \
+--allow-unauthenticated \
+--set-env-vars "^:^GCP_PROJECT=${YOUR_GCP_PROJECT_ID}:TRANSLATE_TOPIC=${YOUR_TRANSLATE_TOPIC_NAME}:RESULT_TOPIC=${YOUR_RESULT_TOPIC_NAME}:TO_LANG=es,en,fr,ja"
+
+gcloud functions deploy ocr-translate \
+--gen2 \
+--runtime python312 \
+--region=${REGION} \
+--source=. \
+--trigger-topic ${YOUR_TRANSLATE_TOPIC_NAME} \
+--entry-point translate_text \
+--service-account ${PROJECT_NUMBER}-compute@developer.gserviceaccount.com \
+--allow-unauthenticated \
+--set-env-vars "GCP_PROJECT=${YOUR_GCP_PROJECT_ID},RESULT_TOPIC=${YOUR_RESULT_TOPIC_NAME}"
+
+gcloud functions deploy ocr-save \
+--gen2 \
+--runtime python312 \
+--region=${REGION} \
+--source=. \
+--trigger-topic ${YOUR_RESULT_TOPIC_NAME} \
+--entry-point save_result \
+--service-account ${PROJECT_NUMBER}-compute@developer.gserviceaccount.com \
+--allow-unauthenticated \
+--set-env-vars "GCP_PROJECT=${YOUR_GCP_PROJECT_ID},RESULT_BUCKET=${YOUR_RESULT_BUCKET_NAME}"
+
+gcloud storage cp gs://cloud-training/OCBL307/menu.jpg .
+gcloud storage cp menu.jpg gs://${YOUR_IMAGE_BUCKET_NAME}
+gcloud storage cp gs://${YOUR_RESULT_BUCKET_NAME}/menu.jpg_en.txt .
+
+gcloud functions logs read --limit 100 --region=us-central1
+
+gcloud functions delete ocr-extract --region=us-central1
+gcloud functions delete ocr-translate --region=us-central1
+gcloud functions delete ocr-save --region=us-central1

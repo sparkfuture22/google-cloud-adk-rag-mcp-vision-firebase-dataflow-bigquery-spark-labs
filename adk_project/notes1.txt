@@ -1,0 +1,46 @@
+export PATH=$PATH:"/home/${USER}/.local/bin"
+python3 -m pip install google-adk
+
+
+gcloud auth application-default login
+
+gcloud storage cp gs://qwiklabs-gcp-04-cc3685ee1136-bucket/adk_project.zip .
+unzip adk_project.zip
+cd adk_project
+pip install -r requirements.txt
+
+my_google_search_agent/.env
+GOOGLE_GENAI_USE_ENTERPRISE=true
+GOOGLE_CLOUD_PROJECT=qwiklabs-gcp-04-cc3685ee1136
+GOOGLE_CLOUD_LOCATION=global
+MODEL=gemini-3.5-flash
+
+cd ~/adk_project
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev" --reload_agents
+
+What are some major events in Tokyo in 2025?
+
+adk run my_google_search_agent
+
+currency exchange rate for Japan.
+
+python3 geo_validator/agent.py
+
+
+cd ~/adk_project
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev" --reload_agents
+
+adk run llm_validator
+
+
+Double check this: You can take a direct train from Hawaii to Japan.
+
+Calculate the compound interest on $10,000 at 5% annual rate for 10 years
+
+cd ~
+zip -r adk_project.zip adk_project
+
+
+
+
+

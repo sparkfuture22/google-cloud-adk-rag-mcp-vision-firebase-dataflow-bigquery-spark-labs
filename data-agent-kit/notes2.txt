@@ -1,0 +1,173 @@
+Please use google data agent kit for all relevant query going forward 
+
+List the BigQuery datasets in this project.
+
+Calculate our monthly average order value from August 2024 through January 2025
+using the orders and order_items tables in BigQuery under cymbal_pets dataset.
+WITH
+  order_totals AS (
+    SELECT
+      o.order_id,
+      DATE_TRUNC(o.order_date, MONTH) AS order_month,
+      SUM(oi.price) AS total_order_value
+    FROM `qwiklabs-gcp-03-8a56a34861cf.cymbal_pets.orders` AS o
+    JOIN `qwiklabs-gcp-03-8a56a34861cf.cymbal_pets.order_items` AS oi
+      ON o.order_id = oi.order_id
+    WHERE o.order_date BETWEEN '2024-08-01' AND '2025-01-31'
+    GROUP BY o.order_id, order_month
+  )
+SELECT order_month, AVG(total_order_value) AS average_order_value
+FROM order_totals
+GROUP BY order_month
+ORDER BY order_month ASC;
+
+January looks lower than the prior months. 
+Break down January's AOV by order_type to see what's going on?
+
+
+Who are these B2B customers? Their profiles should be in our Cloud SQL database. 
+Check for:
+- Who they are
+- When they signed up
+- Whether they're new or existing customers
+
+I noticed a promo_code field on the orders table in BigQuery. 
+Check what promo codes appear on the B2B-Wholesale orders?
+
+Good catch on the promo code. 
+We might have promotional campaign data in our GCS bucket. 
+Can you check what's there?
+
+Put it all together. 
+What happened to our average order value?
+
+==============
+I want to productionize our AOV analysis so it updates automatically. Build a dbt project that:
+1. Creates staging models for the BigQuery tables (orders and order_items) and a mart called fct_order_analysis that calculates AOV by channel and month
+2. Add a uniqueness test on order_id and run dbt build
+
+Enrich fct_order_analysis with customer data and pet profile data from our Cloud SQL database. 
+Include customer type and each customer's pets and dietary needs so we can recommend products. 
+Keep the uniqueness test on order_id and run dbt build.
+
+Write an executive summary covering:
+- Main findings and the quantitative margin impact
+- Project AOV for the subsequent quarter if the B2B program continues at its current trajectory
+- A data-driven recommendation
+
+Use BigQuery's AI.FORECAST function to generate a 90-day forecast with confidence intervals.
+
+===================
+"Build a daily Managed Airflow DAG called cymbal_discount_daily. 
+Step 1: snapshot Spanner inventory and Cloud SQL product master 
+to bronze. 
+Step 2: run the silver Dataform SQLX workflow. 
+Step 3: run the gold Dataform SQLX workflow. 
+Step 4: score the discount elasticity model and write recommendations.
+Step 5: publish to the notification service. 
+Schedule daily at 4:00 AM local time for the store. 
+Send a Slack alert on failure."
+
+"Create a bronze-silver-gold pipeline for the Cymbal discount 
+initiative using Dataform SQLX. 
+Bronze: daily snapshots of Spanner inventory and
+Cloud SQL product master; append-only mirror of BigQuery POS. 
+Silver: clean, dedupe, conform. 
+Gold: discount_features and discount_recommendations. 
+Uniqueness tests on silver primary keys."
+
+"Create an incremental model named daily_inventory
+ with (store_id, sku_id, event_date) as the unique key, 
+ partitioned by event_date." 
+
+
+
+"Refactor into modular Dataform SQLX. 
+Break the CTEs into separate stg_* and int_* models. 
+Identify implicit primary keys and propose uniqueness 
+assertions for review."
+
+"Add tests: (store_id, sku_id) is unique, 
+on_hand_units >= 0, unit_cost > 0, 
+expiration_date IS NULL OR expiration_date > snapshot_date.".
+
+"Using BigQuery DataFrames, load silver.daily_inventory_snapshot. 
+Then, compute a 28-day trailing waste rate per store-category 
+and write the result to gold.store_category_waste_metrics".
+
+"Schedule at 04:00 store-local. 
+Cymbal stores span US/Central, US/Mountain, US/Pacific. 
+Account for daylight saving."
+
+"Define a dependency between this DAG 
+and the upstream 'cymbal_inventory_load' DAG."
+
+"Backfill cymbal_discount_daily for the last 14 days. 
+Limit concurrency to 3 to avoid BigQuery slot pressure."
+
+"How did the cymbal_discount_daily DAG run last night?"
+
+
+"Show task-level resource utilization for the last seven runs.
+ Highlight the tasks that consumed the most wall-clock time." 
+
+
+ "Update silver.daily_inventory to extract the numeric portion 
+ of unit_cost with a regex, then SAFE_CAST to NUMERIC. 
+ Add an assertion that fails if more than 1% of rows have a null cost.
+ Open a pull request with the change and a description of the 
+ upstream drift."
+
+ "Add this model training as a weekly task
+ to the cymbal_discount_daily DAG.
+  It should run on Sunday at 2:00 AM UTC, 
+  only after the gold models have completed successfully."
+
+"List every MCP tool the service account 
+data-agent-runtime@cymbal-prod.iam.gserviceaccount.com 
+can currently invoke. 
+Group by service. Highlight any tool that can mutate data."
+
+
+"Generate a Model Armor and IAM posture summary
+ for the cymbal_discount_daily agent. 
+ Pull the current floor settings, templates, role grants, PAB, 
+ and deny policies. 
+ Format it as a one-page, audit-ready document. 
+ Flag any gaps where the Template is weaker than industry standards."\
+
+
+=====
+For what tasks are you using the Data Agent Kit? (select all that apply) *
+
+Querying and Exploring Data with Natural Language
+
+Automating Pipelines and Notebooks
+
+Running Machine Learning and Forecasting
+
+Diagnosing and Fixing Errors Inline
+
+Browsing data catalogs, inspecting job logs, and overseeing cloud workflows without having to leave my IDE
+
+Other
+
+Which of the following areas represents your primary area of responsibility at work? *
+By "primary area" we mean the area you spend most time on relative to other areas. If none of the areas listed apply, please select "other" with a brief description.
+
+
+Application Development (this includes, but not limited to: writing application code, troubleshooting & fixing application issues etc.)
+
+Database Administration (this includes, but not limited to: creating database instances, monitoring database performance, connecting database to apps / services etc.)
+
+Data Movement / Processing (this includes, but not limited to: planning, building or monitoring data pipelines, performing data transformation, architecting / planning data strategy, etc.)
+
+Data Analytics (this includes, but not limited to: writing / running queries in data warehouse / database, cleaning data for analysis, data exploration and analysis, statistical tests, etc.)
+
+Business Intelligence (this includes, but not limited to: generating and maintaining reports & dashboards, building data visualizations, connecting BI tools to data sources, etc.)
+
+ML Development (this includes, but not limited to: (this includes, but not limited to: creating, training and deploying AI/ML models, tracking model performance)
+
+Data Security & Governance (this includes, but not limited to: establishing appropriate permissions and authentication practices, defining org policies, etc.)
+
+ 

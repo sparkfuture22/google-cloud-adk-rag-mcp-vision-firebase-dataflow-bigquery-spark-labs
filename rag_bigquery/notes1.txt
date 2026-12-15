@@ -1,0 +1,119 @@
+https://www.skills.google/focuses/117532?catalog_rank=%7B%22rank%22%3A1%2C%22num_filters%22%3A1%2C%22has_search%22%3Atrue%7D&parent=catalog&search_id=100633060
+Create a RAG Application with BigQuery
+
+bqcx-87236030061-n8qx@gcp-sa-bigquery-condel.iam.gserviceaccount.com
+
+CREATE OR REPLACE MODEL `CustomerReview.Embeddings`
+REMOTE WITH CONNECTION `us.embedding_conn`
+OPTIONS (ENDPOINT = 'gemini-embedding-2');
+
+LOAD DATA OVERWRITE CustomerReview.customer_reviews
+(
+    customer_review_id INT64,
+    customer_id INT64,
+    location_id INT64,
+    review_datetime DATETIME,
+    review_text STRING,
+    social_media_source STRING,
+    social_media_handle STRING
+)
+FROM FILES (
+    format = 'CSV',
+    uris = ['gs://spls/gsp1249/customer_reviews.csv']
+);
+
+CREATE OR REPLACE TABLE `CustomerReview.customer_reviews_embedded` AS
+SELECT *
+FROM ML.GENERATE_EMBEDDING(
+    MODEL `CustomerReview.Embeddings`,
+    (SELECT review_text AS content FROM `CustomerReview.customer_reviews`)
+);
+
+CREATE OR REPLACE TABLE `CustomerReview.vector_search_result` AS
+SELECT
+    query.query,
+    base.content
+FROM
+    VECTOR_SEARCH(
+        TABLE `CustomerReview.customer_reviews_embedded`,
+        'ml_generate_embedding_result',
+        (
+            SELECT
+                ml_generate_embedding_result,
+                content AS query
+            FROM
+                ML.GENERATE_EMBEDDING(
+                    MODEL `CustomerReview.Embeddings`,
+                    (SELECT 'service' AS content)
+                )
+        ),
+        top_k => 5,
+        options => '{"fraction_lists_to_search": 0.01}'
+    );
+
+CREATE OR REPLACE MODEL `CustomerReview.Gemini`
+REMOTE WITH CONNECTION `us.embedding_conn`
+OPTIONS (ENDPOINT = 'gemini-3.5-flash');
+
+SELECT
+    ml_generate_text_llm_result AS generated
+FROM
+    ML.GENERATE_TEXT(
+        MODEL `CustomerReview.Gemini`,
+        (
+            SELECT
+                CONCAT(
+                    'Summarize what customers think about our services based on the following reviews:\n\n',
+                    STRING_AGG(FORMAT('Review: %s', base.content), '\n')
+                ) AS prompt
+            FROM
+                `CustomerReview.vector_search_result` AS base
+        ),
+        STRUCT(
+            0.4 AS temperature,
+            1000 AS max_output_tokens,
+            TRUE AS flatten_json_output
+        )
+    );
+	
+SELECT
+    ml_generate_text_llm_result AS generated
+FROM
+    ML.GENERATE_TEXT(
+        MODEL `CustomerReview.Gemini`,
+        (
+            SELECT
+                CONCAT(
+                    'Summarize what customers think about our services based on the following reviews:\n\n',
+                    STRING_AGG(FORMAT('Review: %s', base.content), '\n')
+                ) AS prompt
+            FROM
+                ( 
+				  SELECT
+					query.query,
+					base.content
+				  FROM
+					VECTOR_SEARCH(
+						TABLE `CustomerReview.customer_reviews_embedded`,
+						'ml_generate_embedding_result',
+						(
+							SELECT
+								ml_generate_embedding_result,
+								content AS query
+							FROM
+								ML.GENERATE_EMBEDDING(
+									MODEL `CustomerReview.Embeddings`,
+									(SELECT 'service' AS content)
+								)
+						),
+						top_k => 5,
+						options => '{"fraction_lists_to_search": 0.01}'
+				   ) 
+				) AS base
+        ),
+        STRUCT(
+            0.4 AS temperature,
+            1000 AS max_output_tokens,
+            TRUE AS flatten_json_output
+        )
+    );

@@ -1,0 +1,35 @@
+Managed Service for Apache Airflow: Copying BigQuery Tables Across Different Locations
+
+cd ~
+gcloud storage cp -r gs://spls/gsp283/python-docs-samples .
+
+
+sudo apt-get install -y virtualenv
+python3 -m venv venv
+source venv/bin/activate
+
+DAGS_BUCKET="europe-west1-airflow-advanc-7cb4d09b-bucket"
+ echo $DAGS_BUCKET
+
+gcloud composer environments run airflow-advanced-lab \
+--location europe-west1 variables -- \
+set table_list_file_path /home/airflow/gcs/dags/bq_copy_eu_to_us_sample.csv
+
+gcloud composer environments run airflow-advanced-lab \
+--location europe-west1 variables -- \
+set gcs_source_bucket qwiklabs-gcp-02-36ad64d10219-us
+
+gcloud composer environments run airflow-advanced-lab \
+--location europe-west1 variables -- \
+set gcs_dest_bucket qwiklabs-gcp-02-36ad64d10219-eu
+
+gcloud composer environments run airflow-advanced-lab \
+    --location europe-west1 variables -- \
+    get gcs_source_bucket
+
+gcloud storage cp -r python-docs-samples/third_party/apache-airflow/plugins/* gs://$DAGS_BUCKET/plugins
+
+gcloud storage cp python-docs-samples/composer/workflows/bq_copy_across_locations.py gs://$DAGS_BUCKET/dags
+gcloud storage cp python-docs-samples/composer/workflows/bq_copy_eu_to_us_sample.csv gs://$DAGS_BUCKET/dags
+
+zip -r airflow.zip ~/python-docs-samples

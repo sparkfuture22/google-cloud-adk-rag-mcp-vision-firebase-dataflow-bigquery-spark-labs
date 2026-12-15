@@ -1,0 +1,145 @@
+{
+  "state": {
+    "user_profile" : {
+      "passport_nationality" : "US Citizen",
+      "seat_preference": "aisle",
+      "food_preference": "vegetarian",
+      "allergies": [],
+      "likes": ["museums", "canals", "history"],
+      "dislikes": [],
+      "price_sensitivity": [],    
+      "home":
+      {
+        "event_type": "home",
+        "address": "6420 Sequence Dr #400, San Diego, CA 92121, United States",
+        "local_prefer_mode": "drive"
+      }  
+    },
+    "itinerary": {
+      "trip_name": "San Diego to Amsterdam Cultural Trip",
+      "start_date": "2025-05-10",
+      "end_date": "2025-05-14",
+      "origin": "San Diego",
+      "destination": "Amsterdam",
+      "days": [
+        {
+          "day_number": 1,
+          "date": "2025-05-10",
+          "events": [
+            {
+              "event_type": "flight",
+              "description": "Flight from San Diego to Amsterdam",
+              "flight_number": "KL602",
+              "departure_airport": "SAN",
+              "arrival_airport": "AMS",
+              "departure_time": "13:00",
+              "boarding_time": "12:15",
+              "seat_number": "14C",
+              "booking_required": true,
+              "booking_id": "KLM-123-AMS"
+            }
+          ]
+        },
+        {
+          "day_number": 2,
+          "date": "2025-05-11",
+          "events": [
+            {
+              "event_type": "visit",
+              "description": "Visit Rijksmuseum",
+              "location": {
+                "name": "Rijksmuseum",
+                "address": "Museumstraat 1, 1071 XX Amsterdam, Netherlands",
+                "latitude": "52.3600",
+                "longitude": "4.8852"
+              },
+              "start_time": "10:00",
+              "end_time": "13:00",
+              "booking_required": true,
+              "booking_id": "RJK-456-TKT"
+            },
+            {
+              "event_type": "visit",
+              "description": "Canal Cruise",
+              "location": {
+                "name": "Central Station Pier",
+                "address": "Stationsplein, 1012 AB Amsterdam",
+                "latitude": "52.3791",
+                "longitude": "4.9003"
+              },
+              "start_time": "15:00",
+              "end_time": "16:30",
+              "booking_required": false
+            }
+          ]
+        },
+        {
+          "day_number": 3,
+          "date": "2025-05-12",
+          "events": [
+            {
+              "event_type": "visit",
+              "description": "Anne Frank House",
+              "location": {
+                "name": "Anne Frank House",
+                "address": "Prinsengracht 263-267, 1016 GV Amsterdam",
+                "latitude": "52.3752",
+                "longitude": "4.8840"
+              },
+              "start_time": "11:00",
+              "end_time": "12:30",
+              "booking_required": true,
+              "booking_id": "AFH-789-QWE"
+            },
+             {
+              "event_type": "visit",
+              "description": "Dinner at De Kas",
+              "location": {
+                "name": "De Kas",
+                "address": "Kamerlingh Onneslaan 3, 1097 DE Amsterdam",
+                "latitude": "52.3522",
+                "longitude": "4.9423"
+              },
+              "start_time": "19:00",
+              "end_time": "21:00",
+              "booking_required": true,
+              "booking_id": "DKS-DINNER"
+            }
+          ]
+        },
+        {
+          "day_number": 4,
+          "date": "2025-05-14",
+           "events": [
+            {
+              "event_type":"flight",
+              "description": "Return Flight from Amsterdam to San Diego",
+              "flight_number": "KL603",
+              "departure_airport": "AMS",
+              "arrival_airport": "SAN",
+              "departure_time": "09:50",
+              "boarding_time": "09:00",
+              "seat_number": "14C",
+              "booking_required": true,
+              "booking_id": "KLM-987-RTN"
+            }
+          ]
+        }
+      ]
+    },
+    "origin": "San Diego",
+    "destination": "Amsterdam",    
+    "start_date": "2025-05-10",
+    "end_date": "2025-05-14",    
+    "outbound_flight_selection" : "",
+    "outbound_seat_number" : "",
+    "return_flight_selection" : "",
+    "return_seat_number" : "",
+    "hotel_selection" : "",
+    "room_selection" : "",
+    "poi" : "",
+    "itinerary_datetime" : "",
+    "itinerary_start_date" : "2025-05-10",
+    "itinerary_end_date" : "2025-05-14"    
+  }
+}

@@ -1,0 +1,4 @@
+apache_beam[gcp]==2.74.0
+keras==3.15.1
+keras_nlp==0.29.1
+pyOpenSSL==26.2.0

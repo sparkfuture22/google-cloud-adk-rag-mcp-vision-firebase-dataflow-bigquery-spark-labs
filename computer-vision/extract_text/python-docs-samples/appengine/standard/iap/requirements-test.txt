@@ -1,0 +1,3 @@
+pytest==9.0.3; python_version >= "3.10"
+WebTest==2.0.35; python_version < '3.0'
+six==1.16.0

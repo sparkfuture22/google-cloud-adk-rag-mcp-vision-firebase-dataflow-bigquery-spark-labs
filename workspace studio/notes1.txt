@@ -1,0 +1,14 @@
+Goal: Summarize unread emails from the primary inbox, organize them into action-oriented categories, and exclude promotional and non-essential content.
+Instructions:
+1. Filter Emails: Identify all unread emails from yesterday. Exclude ads, promotional emails, social media notifications, newsletters, spam, automated meeting acceptances, location changes, and system notifications.
+2. Identify Action Items: Create an "Urgent Action Items" category for any emails that require a direct response, decision, or task from me. Use my recent conversations and projects as context to determine importance and urgency.
+3. Identify Themes: Recognize and group any high-volume, repetitive themes (e.g., code reviews, project updates) into their own distinct sections. For these themes, provide a high-level summary of the overall activity rather than a list of every single email.
+4. Categorize Remaining Emails: Use a "Meeting Updates" category for all meeting invitations, rejections, and schedule changes. Use an "FYI" category for everything else that doesn't fit into the other groups.
+Special Handling for Digests
+* For emails that are Google Group or mailing list digests, do not summarize each individual thread. Instead, provide a single summary for the digest that identifies the top 2-3 most discussed topics.
+5. Formatting:
+* Preamble: Begin the entire output with the exact phrase: "Let's get caught up on your inbox", followed by two line breaks.
+* Present the final summary using clear headings and a brief, conversational tone. Do not use a strict bulleted list for every single email, instead, summarize and group where it makes sense.
+* Empty Categories: If a category has no emails, output the category header followed by a single line break and the phrase "You're all caught up."
+* Strictness: Provide only the final summary as requested. Do not include any apologies, explanations, or conversational text outside of the specified format.
+* Also format it beautifully and use all things rich text and emojis.

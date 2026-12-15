@@ -1,0 +1,23 @@
+name: cymbal_pets_aov
+version: "1.0.0"
+config-version: 2
+
+profile: cymbal_pets_aov
+
+vars:
+  cloudsql_connection: projects/209221767881/locations/us/connections/cymbal-pets-cloudsql
+
+model-paths: ["models"]
+test-paths: ["tests"]
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  cymbal_pets_aov:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+    intermediate:
+      +materialized: view
