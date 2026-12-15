@@ -38,7 +38,9 @@ git remote -v
 
 du -sh .git
 git count-objects -vH
+#size-pack: 577.82 MiB
 git push --dry-run --porcelain origin main
+#Uploading LFS objects: 100% (139/139), 311 MB | 6.9 MB/s, done. 
 
 git push -u origin main
 git status 
