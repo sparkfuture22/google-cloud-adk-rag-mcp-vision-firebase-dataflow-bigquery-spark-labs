@@ -29,6 +29,7 @@ configuration, and setup instructions. Check that project's `README.md`,
 | [`calendar-app-lab/`](./calendar-app-lab/) | Flask Roman numeral converter lab |
 | [`memory_agent_starter/`](./memory_agent_starter/) | Starter project for a memory-enabled agent |
 | [`rag_bigquery/`](./rag_bigquery/) | Retrieval-augmented generation with BigQuery |
+| [`secure-agent-egress/`](./secure-agent-egress/) | Challenge lab securing an ADK mortgage agent with Agent Gateway, Model Armor, and identity-based MCP egress; includes the [lab guide](./secure-agent-egress/Secure%20Agent%20Egress%20with%20Agent%20Gateway%20and%20Model%20Armor.pdf), [Terraform configuration](./secure-agent-egress/agent-security-lab/terraform/main.tf), and [deployment script](./secure-agent-egress/agent-security-lab/src/mortgage-agent/deploy_agent.py) |
 | [`skill_lab/`](./skill_lab/) | Agent skills and skill-development experiments |
 | [`travel-concierge/`](./travel-concierge/) | Travel concierge agent project |
 
