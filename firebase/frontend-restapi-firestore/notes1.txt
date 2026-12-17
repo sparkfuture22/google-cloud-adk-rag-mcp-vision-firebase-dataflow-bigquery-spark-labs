@@ -1,0 +1,171 @@
+Develop Serverless Apps with Firebase: Challenge Lab
+https://www.skills.google/focuses/14677?catalog_rank=%7B%22rank%22%3A1%2C%22num_filters%22%3A0%2C%22has_search%22%3Atrue%7D&parent=catalog&search_id=108208881
+
+export USER_EMAIL="student-02-5005ab322bc3@qwiklabs.net"
+echo ${USER_EMAIL}
+export PROJECT_ID="qwiklabs-gcp-04-606832ce2a62"
+echo ${PROJECT_ID}
+
+password: FQVwsYYqU4E0
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+
+gcloud auth application-default set-quota-project ${PROJECT_ID}
+gcloud config set project ${PROJECT_ID}
+gcloud config get-value project
+
+#export REGION="europe-west4"
+export REGION=$(gcloud compute project-info describe \
+  --format="value(commonInstanceMetadata.items[google-compute-default-region])")
+echo ${REGION}
+
+export PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format="value(projectNumber)")
+echo ${PROJECT_NUMBER}
+
+gcloud projects list
+gcloud projects describe ${PROJECT_ID}
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'agent|dataproc|bigquery|compute|storage|composer'
+
+node --version
+npm --version
+npm install -g firebase-tools
+curl -sL https://firebase.tools | bash
+firebase --version
+
+firebase login
+firebase projects:list
+firebase init
+
+cd frontend-restapi-firestore
+export BASE_DIR=$(pwd)
+echo ${BASE_DIR}
+cd ${BASE_DIR}
+
+mkdir -p pet-theory
+gcloud storage cp -r gs://${PROJECT_ID}-lab-assets/lab06 pet-theory/
+
+cd  ${BASE_DIR}/pet-theory/lab06/firebase-import-csv/solution
+npm install
+npm audit fix --force
+
+gcloud firestore databases create \
+  --database='(default)' \
+  --location=${REGION} \
+  --type=firestore-native \
+  --project=${PROJECT_ID}
+
+node index.js netflix_titles_original.csv
+#Wrote 6234 records
+#Firestore import completed.
+
+export REST_API_REPO_NAME="rest-api-repo"
+gcloud artifacts repositories create ${REST_API_REPO_NAME} \
+  --repository-format=docker \
+  --location=${REGION} \
+  --description='Firestore REST API container images' \
+  --project=${PROJECT_ID}
+##################################
+cd ${BASE_DIR}/pet-theory/lab06/firebase-rest-api/solution-01
+gcloud builds submit \
+  --project=${PROJECT_ID} \
+  --region=${REGION} \
+  --tag=${REGION}-docker.pkg.dev/${PROJECT_ID}/${REST_API_REPO_NAME}/rest-api:0.1 \
+  .
+
+gcloud run deploy netflix-dataset-service \
+  --image=${REGION}-docker.pkg.dev/${PROJECT_ID}/${REST_API_REPO_NAME}/rest-api:0.1 \
+  --region=${REGION} \
+  --platform=managed \
+  --allow-unauthenticated \
+  --port=8080 \
+ --max-instances=1 \
+ --project=${PROJECT_ID}
+ 
+#SERVICE_URL=copy url from your netflix-dataset-service
+#curl -X GET $SERVICE_URL should respond with: {"status":"Netflix Dataset! Make a query."}
+SERVICE_URL="https://netflix-dataset-service-293719398543.europe-west4.run.app"
+curl -X GET $SERVICE_URL 
+#################################
+
+#################################
+cd ${BASE_DIR}/pet-theory/lab06/firebase-rest-api/solution-02
+gcloud builds submit \
+  --project=${PROJECT_ID} \
+  --region=${REGION} \
+  --tag=${REGION}-docker.pkg.dev/${PROJECT_ID}/${REST_API_REPO_NAME}/rest-api:0.2 \
+  .
+
+gcloud run deploy netflix-dataset-service \
+  --image=${REGION}-docker.pkg.dev/${PROJECT_ID}/${REST_API_REPO_NAME}/rest-api:0.2 \
+  --region=${REGION} \
+  --platform=managed \
+  --allow-unauthenticated \
+  --port=8080 \
+ --max-instances=1 \
+ --project=${PROJECT_ID}
+
+#SERVICE_URL=copy url from your netflix-dataset-service
+#curl -X GET $SERVICE_URL/2019 should respond with json dataset
+SERVICE_URL="https://netflix-dataset-service-356399790135.europe-west4.run.app"
+curl -X GET $SERVICE_URL/2019
+#################################
+
+export FRONTEND_REPO_NAME="frontend-repo"
+gcloud artifacts repositories create ${FRONTEND_REPO_NAME} \
+  --repository-format=docker \
+  --location=${REGION} \
+  --description='Frontend container images' \
+  --project=${PROJECT_ID}
+#################################
+cd ${BASE_DIR}/pet-theory/lab06/firebase-frontend
+gcloud builds submit \
+  --project=${PROJECT_ID} \
+  --region=${REGION} \
+  --tag=${REGION}-docker.pkg.dev/${PROJECT_ID}/${FRONTEND_REPO_NAME}/frontend-staging:0.1 \
+  .
+
+gcloud run deploy frontend-staging-service \
+  --image=${REGION}-docker.pkg.dev/${PROJECT_ID}/${FRONTEND_REPO_NAME}/frontend-staging:0.1 \
+  --region=${REGION} \
+  --platform=managed \
+  --allow-unauthenticated \
+  --port=8080 \
+ --max-instances=1 \
+ --project=${PROJECT_ID}
+
+#FRONTEND_STAGE_SERVICE_URL=copy url from your frontend-production-service
+#curl does not execute JavaScript, so it cannot render the page or fetch the JSON API. 
+#just check 200 return status
+FRONTEND_STAGE_SERVICE_URL="https://frontend-staging-service-356399790135.europe-west4.run.app"
+curl -sS -o /dev/null -w '%{http_code}\n' ${FRONTEND_STAGE_SERVICE_URL}
+########################################################
+
+#################################
+#In the ${BASE_DIR}/pet-theory/lab06/firebase-frontend/public directory, update app.js to 
+@use the REST API https://netflix-dataset-service-356399790135.europe-west4.run.app/2019
+gcloud builds submit \
+  --project=${PROJECT_ID} \
+  --region=${REGION} \
+  --tag=${REGION}-docker.pkg.dev/${PROJECT_ID}/${FRONTEND_REPO_NAME}/frontend-production:0.1 \
+  .
+
+gcloud run deploy frontend-production-service \
+  --image=${REGION}-docker.pkg.dev/${PROJECT_ID}/${FRONTEND_REPO_NAME}/frontend-production:0.1 \
+  --region=${REGION} \
+  --platform=managed \
+  --allow-unauthenticated \
+  --port=8080 \
+ --max-instances=1 \
+ --project=${PROJECT_ID}
+
+#FRONTEND_PROD_SERVICE_URL=copy url from your frontend-production-service
+#curl does not execute JavaScript, so it cannot render the page or fetch the JSON API. 
+#just check 200 return status
+FRONTEND_PROD_SERVICE_URL="https://frontend-production-service-356399790135.europe-west4.run.app"
+curl -sS -o /dev/null -w '%{http_code}\n' ${FRONTEND_PROD_SERVICE_URL}
+########################################################

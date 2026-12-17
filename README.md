@@ -55,6 +55,20 @@ configuration, and setup instructions. Check that project's `README.md`,
 | [`cloud_technical_series/`](./cloud_technical_series/) | Cloud technical series demos |
 | [`cymbal-air-toolbox-demo/`](./cymbal-air-toolbox-demo/) | Cymbal Air toolbox and data application demo |
 
+### Firebase and serverless
+
+| Directory | Purpose |
+| --- | --- |
+| [`firebase/frontend-restapi-firestore/`](./firebase/frontend-restapi-firestore/) | GSP344 Firebase and Cloud Run challenge lab for importing Netflix CSV data into Firestore, exposing it through a REST API, and consuming it from a frontend |
+
+The lab is organized under
+[`pet-theory/lab06/`](./firebase/frontend-restapi-firestore/pet-theory/lab06/):
+
+- [`firebase-import-csv/solution/`](./firebase/frontend-restapi-firestore/pet-theory/lab06/firebase-import-csv/solution/) imports CSV records into Firestore.
+- [`firebase-rest-api/solution-01/`](./firebase/frontend-restapi-firestore/pet-theory/lab06/firebase-rest-api/solution-01/) provides the initial status endpoint.
+- [`firebase-rest-api/solution-02/`](./firebase/frontend-restapi-firestore/pet-theory/lab06/firebase-rest-api/solution-02/) adds year-based Firestore queries and CORS support.
+- [`firebase-frontend/`](./firebase/frontend-restapi-firestore/pet-theory/lab06/firebase-frontend/) serves the Express/Handlebars frontend and fetches dataset JSON from the REST API.
+
 ### Course and reference content
 
 | Directory | Purpose |
