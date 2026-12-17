@@ -57,4 +57,6 @@ Confluent certificate for Data Streaming Engineer - Foundations.
 
 ---
 
+Browse the [GitHub repositories](https://github.com/sparkfuture22?tab=repositories).
+
 The standalone [HTML document](./certificates.html) is also available for local browser viewing.
