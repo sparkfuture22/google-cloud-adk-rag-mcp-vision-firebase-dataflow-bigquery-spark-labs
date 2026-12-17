@@ -1,6 +1,6 @@
 # Credential Collection
 
-> Google profiles, Credly badges, and Confluent certificates
+> Google profiles, Credly badges, Confluent certificates, and GitHub repositories
 
 ## Overview
 
@@ -12,6 +12,7 @@
 | Credly | Other Badges | [Browse other badges](https://www.credly.com/users/ritesh-sinha.e1bb65fb/badges/other) |
 | Confluent | Data Streaming Engineer - Apache Flink | [Open certificate](https://certificates.confluent.io/bbc5255f-fbf9-406b-a449-33d9ab1b9efb#acc.25gChnjV) |
 | Confluent | Data Streaming Engineer - Foundations | [Open certificate](https://certificates.confluent.io/c7d50538-62b6-4128-ac93-07a0d3b7a6a0#acc.DjkfIMXi) |
+| GitHub | GitHub Repositories | [Browse repositories](https://github.com/sparkfuture22?tab=repositories) |
 
 ## Google
 
@@ -55,8 +56,14 @@ Confluent certificate for Data Streaming Engineer - Foundations.
 
 [Open certificate →](https://certificates.confluent.io/c7d50538-62b6-4128-ac93-07a0d3b7a6a0#acc.DjkfIMXi)
 
----
+## GitHub
 
-Browse the [GitHub repositories](https://github.com/sparkfuture22?tab=repositories).
+### GitHub Repositories
+
+Browse the GitHub repositories.
+
+[Browse repositories →](https://github.com/sparkfuture22?tab=repositories)
+
+---
 
 The standalone [HTML document](./certificates.html) is also available for local browser viewing.
