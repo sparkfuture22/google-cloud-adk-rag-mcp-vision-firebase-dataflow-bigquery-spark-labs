@@ -264,6 +264,11 @@
       --accent-soft: var(--green-light);
     }
 
+    .credential--github {
+      --accent: var(--ink);
+      --accent-soft: #dde1e5;
+    }
+
     .credential-top {
       display: flex;
       align-items: flex-start;
@@ -451,17 +456,18 @@
     <section class="hero" aria-labelledby="page-title">
       <h1 id="page-title">Proof of <em>progress.</em></h1>
       <p class="hero-copy">
-        A curated collection of Google profiles, Credly badges, and Confluent certificates.
+        A curated collection of Google profiles, Credly badges, Confluent certificates,
+        and GitHub repositories.
       </p>
     </section>
 
     <section class="summary" aria-label="Collection summary">
       <div class="summary-item">
-        <span class="summary-number">06</span>
+        <span class="summary-number">07</span>
         <span class="summary-label">Credential links</span>
       </div>
       <div class="summary-item">
-        <span class="summary-number">03</span>
+        <span class="summary-number">04</span>
         <span class="summary-label">Platforms</span>
       </div>
       <div class="summary-item">
@@ -560,12 +566,28 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="github-heading">
+      <div class="section-head">
+        <div class="section-index">04 / GitHub</div>
+        <h2 id="github-heading">Repositories</h2>
+      </div>
+      <div class="credential-grid">
+        <a class="credential credential--github" href="https://github.com/sparkfuture22?tab=repositories" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="credential-top">
+              <span class="credential-type">GitHub</span>
+              <span class="credential-icon" aria-hidden="true">G</span>
+            </div>
+            <h3>GitHub Repositories</h3>
+          </div>
+          <span class="credential-action">Browse repositories <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
     <footer class="footer">
-      <span><strong>Credential collection</strong> · Google, Credly &amp; Confluent</span>
-      <span>
-        <a href="https://github.com/sparkfuture22?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub repositories</a>
-        · Links open in a new tab
-      </span>
+      <span><strong>Credential collection</strong> · Google, Credly, Confluent &amp; GitHub</span>
+      <span>Links open in a new tab</span>
     </footer>
   </main>
 </body>
