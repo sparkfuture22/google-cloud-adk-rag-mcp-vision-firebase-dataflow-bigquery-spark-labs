@@ -58,6 +58,7 @@ gh repo view sparkfuture22/google-cloud-ai-labs --json licenseInfo
 gh repo rename google-cloud-adk-rag-mcp-vision-firebase-d:\myspace\code_backup\certificates.txtbigquery-spark-labs \
  --repo sparkfuture22/google-cloud-ai-labs
 
+git clone https://github.com/sparkfuture22/certificates
 ######################################################################################
 time rsync -ahP --info=progress2 --no-o --no-g --no-perms --no-times \
   /home/user1/projects/google-cloud-ai-labs \
