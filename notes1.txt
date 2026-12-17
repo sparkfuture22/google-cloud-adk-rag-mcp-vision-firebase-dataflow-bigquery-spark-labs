@@ -13,7 +13,7 @@ git rm --cached -r -f -- .
 git gc --prune=now
 du -sh .git
 
-git init
+git init -b main
 
 sudo apt-get update && sudo -A apt-get install -y git-lfs
 git lfs install
