@@ -55,7 +55,7 @@ gh repo edit sparkfuture22/google-cloud-ai-labs --visibility public
 gh repo edit sparkfuture22/google-cloud-ai-labs --visibility private
 gh repo view sparkfuture22/google-cloud-ai-labs --json licenseInfo
 
-gh repo rename google-cloud-adk-rag-mcp-vision-firebase-d:\myspace\code_backup\certificates.txtbigquery-spark-labs \
+gh repo rename google-cloud-adk-rag-mcp-vision-firebase-dataflow-bigquery-spark-labs \
  --repo sparkfuture22/google-cloud-ai-labs
 
 git clone https://github.com/sparkfuture22/certificates
