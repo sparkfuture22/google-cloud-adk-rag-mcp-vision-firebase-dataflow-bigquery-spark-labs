@@ -1,0 +1,1 @@
+{"summary_metrics": {"row_count": 5, "trajectory_exact_match/mean": 1.0, "trajectory_exact_match/std": 0.0, "trajectory_in_order_match/mean": 1.0, "trajectory_in_order_match/std": 0.0, "safety/mean": "NaN", "safety/std": "NaN", "response_follows_trajectory/mean": "NaN", "response_follows_trajectory/std": "NaN"}}

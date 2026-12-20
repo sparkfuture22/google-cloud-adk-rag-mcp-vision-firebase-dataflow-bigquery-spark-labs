@@ -1,0 +1,1 @@
+{"summary_metrics": {"row_count": 5, "safety/mean": "NaN", "safety/std": "NaN", "coherence/mean": "NaN", "coherence/std": "NaN", "latency_in_seconds/mean": 6.0756305909999355, "latency_in_seconds/std": 5.034001067636026, "failure/mean": 0.0, "failure/std": 0.0}}

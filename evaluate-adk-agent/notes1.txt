@@ -1,0 +1,49 @@
+Evaluate ADK agent performance using the Agent Platform Generative AI Evaluation Service
+https://www.skills.google/course_templates/1782/labs/686737
+2:15 minute
+
+
+export USER_EMAIL="student-01-b0059c235aba@qwiklabs.net"
+echo ${USER_EMAIL}
+export PROJECT_ID="qwiklabs-gcp-04-33610fc2aa70"
+echo ${PROJECT_ID}
+
+password: gX3diG9hfBpm
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project ${PROJECT_ID}
+gcloud config set project ${PROJECT_ID}
+gcloud config get-value project
+
+#export REGION="us-central1"
+export REGION=$(gcloud compute project-info describe \
+  --format="value(commonInstanceMetadata.items[google-compute-default-region])")
+echo ${REGION}
+
+export PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format="value(projectNumber)")
+echo ${PROJECT_NUMBER}
+
+gcloud services enable modelarmor.googleapis.com dlp.googleapis.com --project=${PROJECT_ID}
+
+
+gcloud projects list
+gcloud projects describe ${PROJECT_ID}
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'agent|dataproc|bigquery|compute|storage|composer'
+
+
+
+cd evaluate-adk-agent
+export BASE_DIR=$(pwd)
+echo ${BASE_DIR}
+cd ${BASE_DIR}
+
+
+gcloud storage cp -r gs://${PROJECT_ID}-bucket/* .
+
+
+#open evaluating_adk_agents.ipynb
