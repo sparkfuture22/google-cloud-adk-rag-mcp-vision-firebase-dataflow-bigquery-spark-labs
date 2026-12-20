@@ -1,0 +1,48 @@
+Sanitize Prompts and Responses with Model Armor
+https://www.skills.google/course_templates/1782/labs/686746
+2:15 minutes
+
+export USER_EMAIL="student-04-416b86392378@qwiklabs.net"
+echo ${USER_EMAIL}
+export PROJECT_ID="qwiklabs-gcp-02-1a9393b69cba"
+echo ${PROJECT_ID}
+
+password: v39BjI07q06M
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project ${PROJECT_ID}
+gcloud config set project ${PROJECT_ID}
+gcloud config get-value project
+
+#export REGION="us-east4"
+export REGION=$(gcloud compute project-info describe \
+  --format="value(commonInstanceMetadata.items[google-compute-default-region])")
+echo ${REGION}
+
+export PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format="value(projectNumber)")
+echo ${PROJECT_NUMBER}
+
+gcloud services enable modelarmor.googleapis.com dlp.googleapis.com --project=${PROJECT_ID}
+
+
+gcloud projects list
+gcloud projects describe ${PROJECT_ID}
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'agent|dataproc|bigquery|compute|storage|composer'
+
+
+
+cd model_armor
+export BASE_DIR=$(pwd)
+echo ${BASE_DIR}
+cd ${BASE_DIR}
+
+export PROJECT_ID="qwiklabs-gcp-02-1a9393b69cba"
+gcloud storage cp model-armor.ipynb gs://${PROJECT_ID}-labconfig-bucket/
+gcloud storage cp gs://${PROJECT_ID}-labconfig-bucket/model-armor.ipynb .
+gcloud storage cp gs://${PROJECT_ID}-labconfig-bucket/example.pdf .
+#gcloud storage cp gs://${PROJECT_ID}-labconfig-bucket/notebook_config.sh .
