@@ -1,0 +1,105 @@
+Streaming Data to Bigtable
+https://www.skills.google/focuses/92498?catalog_rank=%7B%22rank%22%3A3%2C%22num_filters%22%3A0%2C%22has_search%22%3Atrue%7D&parent=catalog&search_id=108451681
+
+
+
+export USER_EMAIL="student-01-c0f280488cfe@qwiklabs.net"
+echo ${USER_EMAIL}
+export PROJECT_ID="qwiklabs-gcp-01-5fef4293a540"
+echo ${PROJECT_ID}
+
+password: EPhicnA1ocRd
+
+gcloud auth application-default login --no-launch-browser
+gcloud auth application-default print-access-token
+gcloud auth login --no-launch-browser
+gcloud auth application-default set-quota-project ${PROJECT_ID}
+gcloud config set project ${PROJECT_ID}
+gcloud config get-value project
+
+#export REGION="us-east1"
+export REGION=$(gcloud compute project-info describe \
+  --format="value(commonInstanceMetadata.items[google-compute-default-region])")
+echo ${REGION}
+
+export PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format="value(projectNumber)")
+echo ${PROJECT_NUMBER}
+
+
+
+gcloud projects list
+gcloud projects describe ${PROJECT_ID}
+gcloud auth list
+gcloud config get-value project
+gcloud services list
+gcloud services list | grep -Ei 'agent|dataproc|bigquery|compute|storage|composer'
+
+
+
+cd bigtable
+export BASE_DIR=$(pwd)
+echo ${BASE_DIR}
+cd ${BASE_DIR}
+
+gcloud components install cbt
+
+gcloud bigtable instances create sandiego \
+--display-name="San Diego Traffic Sensors" \
+--cluster-storage-type=SSD \
+--cluster-config=id=sandiego-traffic-sensors-c1,zone=us-east1-c,nodes=1
+
+echo project = ${PROJECT_ID} >> ${BASE_DIR}/.cbtrc
+echo instance = sandiego >> ${BASE_DIR}/.cbtrc
+
+cp /home/user1/projects/google-cloud-ai-labs/bigtable/.cbtrc ~/.cbtrc
+cbt createtable current_conditions families="lane"
+
+#cbt -instance=sandiego createtable current_conditions families="lane"
+
+git clone https://github.com/CloudVLab/lab-assets
+
+cd ${BASE_DIR}/lab-assets/labs/gsp1055/publish
+
+uv version
+uv --help
+uv venv 
+source .venv/bin/activate
+uv init
+uv add -r requirements.txt
+uv check
+
+gcloud pubsub topics create sandiego
+
+gzip -dk /home/user1/projects/google-cloud-ai-labs/bigtable/lab-assets/labs/gsp1055/publish/sensor_obs2008.csv.gz
+head -n 11 sensor_obs2008.csv > sensor_obs2008.csv
+
+python3 send_sensor_data.py --speedFactor=60 --project=${PROJECT_ID} &
+
+cd ${BASE_DIR}/lab-assets/labs/gsp1055/sandiego
+
+export REGION=$(gcloud compute project-info describe \
+  --format="value(commonInstanceMetadata.items[google-compute-default-region])")
+./run_oncloud.sh ${PROJECT_ID} ${PROJECT_ID} CurrentConditions --bigtable
+_key
+"15#S#1#9223370811291175807"
+lane
+{
+  "direction": "S",
+  "highway": "15",
+  "lane": "1.0",
+  "latitude": "32.723248",
+  "longitude": "-117.115543",
+  "sensorId": "32.723248,-117.115543,15,S,1",
+  "speed": "68.4",
+  "timestamp": "2008-11-01 18:20:00"
+}
+
+cd ${BASE_DIR}
+cbt read current_conditions count=5 columns="lane:.*"
+SELECT _key, lane, lane['direction'] as direction
+FROM `current_conditions`(WITH_HISTORY=>FALSE)
+-- WHERE _key = ''
+LIMIT 10;
+
+cbt deletetable current_conditions
+gcloud bigtable instances delete sandiego
